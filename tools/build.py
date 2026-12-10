@@ -142,7 +142,7 @@ for lg, t in T.items():
   </div>
 </div></section>
 <section class="band dark contact" id="kontakt"><div class="in">
-  <div>{K(4)}<h2>{e(t['cT'])}</h2><p class="lead">{e(t['cL'])}</p><a class="mail" href="mailto:{EMAIL}">{EMAIL}</a></div>
+  <div>{K(4)}<h2>{e(t['cT'])}</h2><p class="lead">{e(t['cL'])}</p><a class="mail" href="mailto:{EMAIL}">{EMAIL}</a><p><a class="more" href="{b}{'en/' if lg=='en' else ''}vizitka/">{'Digital business card' if lg=='en' else 'Електронна визитка'} →</a></p></div>
   <form id="form" action="https://formsubmit.co/{EMAIL}" data-ajax="https://formsubmit.co/ajax/{EMAIL}" method="POST" novalidate>
     <p class="msg" id="msg" role="status" hidden></p>
     <input type="hidden" name="_subject" value="{e(t['subj'])}">
@@ -166,6 +166,7 @@ for lg, t in T.items():
 <footer class="foot"><div class="in">
   <span>© 2026 Kodeva. {e(t['foot'])}</span>
   <a href="mailto:{EMAIL}">{EMAIL}</a>
+  <a href="{b}{'en/' if lg=='en' else ''}vizitka/">{'Business card' if lg=='en' else 'Визитка'} →</a>
   <img src="{b}assets/favicon.svg" alt="" width="28" height="28">
 </div></footer>
 </body>

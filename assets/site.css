@@ -236,3 +236,8 @@ dialog.lb::backdrop{background:rgba(10,6,3,.85)}
 .lb-count{position:absolute;bottom:22px;left:0;right:0;text-align:center;font:300 14px Jura,sans-serif;letter-spacing:.2em;color:rgba(243,230,207,.6)}
 @media(max-width:560px){.lb img{max-width:100vw;border-radius:0}.lb-p,.lb-n{top:auto;bottom:12px;margin:0}.lb-count{bottom:26px}}
 @media(prefers-reduced-motion:reduce){.ring-spin{transition:none}}
+/* archive card: one compact row for earlier work */
+.card.archive{grid-column:1/-1;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);column-gap:36px;align-items:center;padding-top:28px;border-top:1px solid rgba(227,178,106,.22);margin-top:8px}
+.card.archive .card-link{grid-row:span 3}
+.card.archive .card-n{text-transform:uppercase;letter-spacing:.3em}
+@media(max-width:860px){.card.archive{grid-template-columns:minmax(0,1fr)}.card.archive .card-link{grid-row:auto}}

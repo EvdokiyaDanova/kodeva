@@ -4,8 +4,8 @@
 	var base = root.getAttribute('data-base') || '';
 	var lang = root.lang === 'en' ? 'en' : 'bg';
 	var L = {
-		bg: { remove: 'Махни чертата', back: 'Върни чертата', client: 'Клиент', year: 'Година', role: 'Какво направих', visit: 'Отвори сайта', close: 'Затвори', open: 'Виж проекта', prev: 'Предишна', next: 'Следваща', zoom: 'Отвори на цял екран', empty: 'Скоро тук ще има проекти.', sending: 'Изпращане…', ok: 'Благодаря! Съобщението е изпратено, ще ви отговоря скоро.', err: 'Моля, попълнете име, валиден имейл и съобщение.', fail: 'Съобщението не можа да бъде изпратено. Пишете ми директно на имейла.' },
-		en: { remove: 'Remove the line', back: 'Bring it back', client: 'Client', year: 'Year', role: 'What I did', visit: 'Visit the site', close: 'Close', open: 'View project', prev: 'Previous', next: 'Next', zoom: 'Open full screen', empty: 'Projects are coming soon.', sending: 'Sending…', ok: 'Thank you! Your message was sent, I will reply soon.', err: 'Please fill in your name, a valid email and a message.', fail: 'The message could not be sent. Please email me directly.' }
+		bg: { remove: 'Махни чертата', back: 'Върни чертата', client: 'Клиент', year: 'Година', role: 'Какво направих', visit: 'Отвори сайта', close: 'Затвори', open: 'Виж проекта', old: 'Архив', prev: 'Предишна', next: 'Следваща', zoom: 'Отвори на цял екран', empty: 'Скоро тук ще има проекти.', sending: 'Изпращане…', ok: 'Благодаря! Съобщението е изпратено, ще ви отговоря скоро.', err: 'Моля, попълнете име, валиден имейл и съобщение.', fail: 'Съобщението не можа да бъде изпратено. Пишете ми директно на имейла.' },
+		en: { remove: 'Remove the line', back: 'Bring it back', client: 'Client', year: 'Year', role: 'What I did', visit: 'Visit the site', close: 'Close', open: 'View project', old: 'Archive', prev: 'Previous', next: 'Next', zoom: 'Open full screen', empty: 'Projects are coming soon.', sending: 'Sending…', ok: 'Thank you! Your message was sent, I will reply soon.', err: 'Please fill in your name, a valid email and a message.', fail: 'The message could not be sent. Please email me directly.' }
 	}[lang];
 	var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
 	var src = function (p) { return /^https?:/.test(p) ? p : base + String(p || '').replace(/^\//, ''); };
@@ -173,17 +173,17 @@
 			list = (d.projects || []).filter(function (p) { return p && p.slug; });
 			grid.innerHTML = list.length ? list.map(function (p, i) {
 				var img = p.cover ? '<span class="frame"><img class="shot" src="' + esc(src(p.cover)) + '" alt="" loading="lazy"></span>' : '<span class="shot ph"></span>';
-				return '<article class="card' + (i === 0 ? ' wide' : '') + '"><button class="card-link" type="button" data-slug="' + esc(p.slug) + '" aria-label="' + L.open + ': ' + esc(pick(p, 'title')) + '">' + img +
-					'<span class="card-n">' + pad(i + 1) + '</span><h3>' + esc(pick(p, 'title')) + '</h3></button>' +
+				return '<article class="card' + (p.archive ? ' archive' : (i === 0 ? ' wide' : '')) + '"><button class="card-link" type="button" data-slug="' + esc(p.slug) + '" aria-label="' + L.open + ': ' + esc(pick(p, 'title')) + '">' + img +
+					'<span class="card-n">' + (p.archive ? L.old : pad(i + 1)) + '</span><h3>' + esc(pick(p, 'title')) + '</h3></button>' +
 					'<p>' + esc(pick(p, 'excerpt')) + '</p>' + tags(p.tags) + '</article>';
 			}).join('') : '<p class="lead">' + L.empty + '</p>';
 			if (reel && list.length) {
-				var picks = list.filter(function (p) { return p.cover; });
-				reelRing = ring(reel, picks.map(function (p) { return { src: src(p.cover), alt: pick(p, 'title') }; }), {
-					max: 820, every: 3000, caption: function (i) { return '<span>' + esc(picks[i].client || '') + '</span><b>' + esc(pick(picks[i], 'title')) + '</b><em>' + L.open + ' →</em>'; },
-					open: function (i) { openCase(picks[i].slug); }
+				var picks = []; list.forEach(function (p) { [p.cover].concat(p.gallery || []).filter(Boolean).slice(0, p.archive ? 4 : 5).forEach(function (g) { picks.push({ p: p, img: g }); }); });
+				reelRing = ring(reel, picks.map(function (x) { return { src: src(x.img), alt: pick(x.p, 'title') }; }), {
+					max: 820, every: 3000, caption: function (i) { var p = picks[i].p; return '<span>' + esc(p.client || '') + '</span><b>' + esc(pick(p, 'title')) + '</b><em>' + L.open + ' →</em>'; },
+					open: function (i) { openCase(picks[i].p.slug); }
 				});
-				reel.addEventListener('click', function (e) { if (e.target.closest('.ring-cap')) openCase(picks[+reel.querySelector('.ring-item.front').getAttribute('data-i')].slug); });
+				reel.addEventListener('click', function (e) { if (e.target.closest('.ring-cap')) openCase(picks[+reel.querySelector('.ring-item.front').getAttribute('data-i')].p.slug); });
 			}
 			if (location.hash.indexOf('#p-') === 0) openCase(location.hash.slice(3), false);
 		}).catch(function () { grid.innerHTML = '<p class="lead">' + L.empty + '</p>'; });
