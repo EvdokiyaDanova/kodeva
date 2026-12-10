@@ -52,7 +52,7 @@
 		var count = host.querySelector('.ring-count b'), cap = host.querySelector('.ring-cap');
 		var step = 360 / Math.max(n, 1), ang = 0, r = 0, w = 0, cur = 0, timer = null, drag = null, moved = false;
 		var layout = function () {
-			w = Math.min(stage.clientWidth * (n > 1 ? .66 : .9), o.max || 760);
+			w = Math.min(stage.clientWidth * (n > 1 ? (stage.clientWidth < 600 ? .8 : .66) : .9), o.max || 760);
 			r = n > 2 ? (w / 2) / Math.tan(Math.PI / n) + 40 : (n === 2 ? w * .62 : 0);
 			stage.style.setProperty('--w', w + 'px');
 			figs.forEach(function (f, i) { f.style.transform = 'rotateY(' + (i * step) + 'deg) translateZ(' + r + 'px)'; });
