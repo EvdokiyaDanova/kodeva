@@ -3,7 +3,7 @@
 import sys, os, html, qrcode, qrcode.image.svg
 out = sys.argv[1] if len(sys.argv) > 1 else '.'
 SITE = 'https://evdokiyadanova.github.io/kodeva/'
-EMAIL = 'evdokiya.danova@gmail.com'
+EMAIL = 'kodeva.info@gmail.com'
 PHONE = '+359 898 631 482'  # e.g. '+359 888 123 456' – shown and saved to contacts only when filled in
 LINKEDIN = 'https://www.linkedin.com/in/evdokiya-danova-a33446133/'
 e = html.escape

@@ -1,7 +1,7 @@
 # Builds index.html (BG) and en/index.html (EN) from the texts below. Run: python tools/build.py .
 import sys, html
 out = sys.argv[1]
-EMAIL = 'evdokiya.danova@gmail.com'
+EMAIL = 'kodeva.info@gmail.com'
 SITE = 'https://evdokiyadanova.github.io/kodeva/'
 T = {
  'bg': dict(title='Kodeva · сайтове и онлайн решения', desc='Kodeva проектира и изработва сайтове, онлайн магазини и бизнес решения за малкия и средния бизнес. 10 години опит, проекти за Rimowa, Coca-Cola, Huawei и Pufies.',
