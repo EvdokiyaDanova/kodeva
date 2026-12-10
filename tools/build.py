@@ -45,7 +45,7 @@ T = {
   subj='Enquiry from the Kodeva website', foot='Websites and online solutions.', other='../', otherLabel='BG', base='../', path='en/'),
 }
 CLIENTS = ['Rimowa','Coca-Cola','Huawei','Honor','Hewlett Packard Enterprise','Adecco','KIA','Pufies']
-WM = '<svg class="wm" viewBox="-14 -52 766 164" role="img" aria-label="Kodeva"><path d="M0 0V100M16 50L70 0M16 50L70 100"/><circle cx="160" cy="50" r="50"/><path d="M335.36 14.64A50 50 0 1 0 335.36 85.36"/><path class="st" d="M343 100L348 -44"/><path d="M393 0H463M393 50H453M393 100H463"/><path d="M503 0L548 100L593 0"/><path d="M633 100L678 0L723 100"/><path class="st" d="M690 -14L708 -40"/></svg>'
+WM = '<svg class="wm" viewBox="-14 -60 800 172" role="img" aria-label="Kodeva"><path d="M0 0V100M70 0C40 8 18 28 16 50C18 72 40 92 70 100"/><circle cx="160" cy="50" r="50"/><path d="M335.36 14.64A50 50 0 1 0 335.36 85.36"/><path class="st" d="M343 100L348 -44"/><path d="M463 5A50 50 0 1 0 463 95M405 50H452"/><path d="M503 0C503 62 530 96 548 100C566 96 593 62 593 0"/><path d="M633 100C633 38 660 4 678 0C696 4 723 38 723 100"/><path class="st" d="M690 -14L708 -40"/></svg>'
 ICONS = ['<path d="M6 12H58V48H6Z"/><path d="M6 20H58"/><path class="a" d="M14 30H38M14 38H30"/><path d="M24 56H40M32 48V56"/>',
  '<path d="M8 14H16L22 42H50L56 22H19"/><circle cx="26" cy="51" r="3"/><circle cx="46" cy="51" r="3"/><path class="a" d="M30 30H46"/>',
  '<circle cx="32" cy="32" r="22"/><path class="a" d="M32 18V32L42 38"/><path d="M32 6V10M32 54V58M6 32H10M54 32H58"/>',
@@ -90,7 +90,7 @@ for lg, t in T.items():
   <a class="logo" href="{b}{'en/' if lg=='en' else ''}">{WM}</a>
   <button class="menu" id="menu" aria-expanded="false" aria-controls="links">{e(t['menu'])}</button>
   <div class="links" id="links">
-    <a href="#proekti">{e(t['nav'][0])}</a><a href="#uslugi">{e(t['nav'][1])}</a><a href="#za-men">{e(t['nav'][2])}</a><a href="#kontakt">{e(t['nav'][3])}</a>
+    <a href="#proekti">{e(t['nav'][0])}</a><a href="#uslugi">{e(t['nav'][1])}</a><a href="#za-men">{e(t['nav'][2])}</a><a href="#kontakt">{e(t['nav'][3])}</a><a class="nav-card" href="{b}{'en/' if lg=='en' else ''}vizitka/">{'Business card' if lg=='en' else 'Визитка'}</a>
     {langs}
   </div>
 </div></header>
@@ -104,7 +104,7 @@ for lg, t in T.items():
       <linearGradient id="d1s" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a98d6b"/><stop offset="1" stop-color="#bfa483" stop-opacity=".2"/></linearGradient>
       <linearGradient id="d2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d6c2a4"/><stop offset="1" stop-color="#b79c79"/></linearGradient>
       <linearGradient id="d2s" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9c7f5e"/><stop offset="1" stop-color="#a88b69" stop-opacity=".15"/></linearGradient>
-      <linearGradient id="d3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f6650"/><stop offset="1" stop-color="#2f2c25"/></linearGradient>
+      <linearGradient id="d3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a8068"/><stop offset="1" stop-color="#5c5642"/></linearGradient>
     </defs>
     <rect width="1440" height="900" fill="url(#sky)"/>
     <g class="sun"><circle cx="1080" cy="300" r="190" fill="url(#sunG)"/><circle cx="1080" cy="300" r="250" fill="none" stroke="#b08b62" opacity=".14"/></g>
@@ -122,6 +122,7 @@ for lg, t in T.items():
     <h1>{t['h1']}</h1>
     <p>{e(t['hero'])}</p>
     <div class="cta"><a class="btn f" href="#kontakt">{e(t['cta'])}</a><a class="btn o" href="#proekti">{e(t['cta2'])}</a></div>
+    <a class="vchip" href="{b}{'en/' if lg=='en' else ''}vizitka/"><span class="vmini"><img src="{b}assets/favicon.svg" alt=""></span><span><b>{'Digital business card' if lg=='en' else 'Електронна визитка'}</b><small>{'Save my contact in one tap, share it or scan the QR' if lg=='en' else 'Запазете контакта ми с едно докосване, споделете го или сканирайте QR'}</small></span><i>→</i></a>
   </div>
 </section>
 <section class="clients"><div class="in"><small>{e(t['cl'])}</small>{''.join(f'<span>{c}</span>' for c in CLIENTS)}</div></section>

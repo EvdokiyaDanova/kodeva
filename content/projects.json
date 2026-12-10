@@ -66,11 +66,11 @@
       "archive": true,
       "title_bg": "Стари проекти",
       "title_en": "Earlier work",
-      "excerpt_bg": "Работа от годините в Ninja Berries, Develoca и Abilitics: промо игра за Huawei, сайт за Pufies, HTML банери за Huawei, Honor, KIA, Crock-Pot и FoodSaver, лендинг страници за Adecco и Hewlett Packard Enterprise и сайтове за малкия бизнес.",
-      "excerpt_en": "Work from my years at Ninja Berries, Develoca and Abilitics: a promo game for Huawei, the Pufies website, HTML banners for Huawei, Honor, KIA, Crock-Pot and FoodSaver, landing pages for Adecco and Hewlett Packard Enterprise, and small business websites.",
-      "body_bg": "<p>Фронтенд на промоционални сайтове и игри, онлайн магазини на WordPress и WooCommerce, лендинг страници и анимирани HTML5 банери. Сред клиентите: Huawei, Honor, Pufies, KIA, Adecco, Hewlett Packard Enterprise, Pulse Cycles, Visart Clinic.</p>",
-      "body_en": "<p>Front end for promo sites and games, WordPress and WooCommerce shops, landing pages and animated HTML5 banners. Clients include Huawei, Honor, Pufies, KIA, Adecco, Hewlett Packard Enterprise, Pulse Cycles and Visart Clinic.</p>",
-      "client": "Huawei, Honor, Pufies, KIA, Adecco, HPE",
+      "excerpt_bg": "Huawei, Honor, Pufies, Adecco, Pulse Cycles, Visart Clinic, ADI 95, UNIE и още: промо игри, сайтове, лендинг страници и HTML5 банери. Проектите са поръчки на различни фирми, в които съм работила, а моята роля в тях е фронтенд разработката.",
+      "excerpt_en": "Huawei, Honor, Pufies, Adecco, Pulse Cycles, Visart Clinic, ADI 95, UNIE and more: promo games, websites, landing pages and HTML5 banners. These projects were commissioned from the different companies I worked at; my role in them was the front end.",
+      "body_bg": "<p>Проекти от годините ми в различни фирми и агенции (Ninja Berries, Develoca и други). Клиентите са на фирмите, а аз съм била <b>фронтенд разработчик</b> в екипа: превръщах дизайна в работещ сайт, игра или банер.</p><ul><li>Highway Huawei: промо игра и сайт на кампанията</li><li>Huawei P9 „Красотата е в детайла“: промо сайт</li><li>HTML5 банери за Huawei и Honor</li><li>Pufies: сайт на марката</li><li>Adecco: лендинг страница</li><li>Pulse Cycles: сайт</li><li>Visart Clinic: сайт</li><li>Елена Гекова: сайт</li><li>Соколов и Ко: сайт на автошкола</li><li>ADI 95: онлайн магазин за мото части</li><li>UNIE: сайт на клуб</li><li>Wuperwestsite: сайт за офис пространства</li></ul><p class=\"note\">Марките и логата са собственост на съответните компании. Показвам само работа, която е била публична.</p>",
+      "body_en": "<p>Work from my years at different companies and agencies (Ninja Berries, Develoca and others). The clients belonged to those companies; I was the <b>front-end developer</b> on the team, turning the design into a working site, game or banner.</p><ul><li>Highway Huawei: promo game and campaign site</li><li>Huawei P9 “Beauty in detail”: promo site</li><li>HTML5 banners for Huawei and Honor</li><li>Pufies: brand website</li><li>Adecco: landing page</li><li>Pulse Cycles: website</li><li>Visart Clinic: website</li><li>Elena Gekova: website</li><li>Sokolov & Co: driving school website</li><li>ADI 95: online shop for motorbike parts</li><li>UNIE: club website</li><li>Wuperwestsite: office space website</li></ul><p class=\"note\">Brands and logos belong to their owners. I only show work that was public.</p>",
+      "client": "Huawei, Honor, Pufies, Adecco, ADI 95, UNIE",
       "year": "",
       "url": "",
       "tags": "Промо игри / Promo games, HTML5 банери / Banners, WordPress, Лендинг / Landing pages",
@@ -86,7 +86,11 @@
         "images/projects/pufies-3.jpg",
         "images/projects/sites-visart.jpg",
         "images/projects/banners-5.jpg",
-        "images/projects/sites-gekova.jpg"
+        "images/projects/sites-gekova.jpg",
+        "images/projects/sites-sokolov.jpg",
+        "images/projects/sites-adi95.jpg",
+        "images/projects/sites-unie.jpg",
+        "images/projects/sites-wuper.jpg"
       ]
     }
   ]
