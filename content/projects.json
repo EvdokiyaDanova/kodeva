@@ -1,6 +1,25 @@
 {
   "projects": [
     {
+      "slug": "kadar-media",
+      "title_bg": "Kadar Media",
+      "title_en": "Kadar Media",
+      "excerpt_bg": "Цялостна марка и сайт за фотограф и видеограф: лого, дизайн система, визитки и двуезичен сайт, в който снимките са главният герой.",
+      "excerpt_en": "A complete brand and website for a photo and video studio: logo, design system, business cards and a bilingual site where the photos take centre stage.",
+      "body_bg": "<h3>Задачата</h3><p>Студио за фотография и видео имаше нужда от разпознаваема марка и сайт, който показва работата им без излишни неща около снимките.</p><h3>Какво направих</h3><p>Лого със знак „K“ и червена точка, която е обективът и моментът „кадър“. Дизайн система с цветове, шрифтове и правила за ползване. Визитки в светъл и тъмен вариант с QR код към електронна визитка.</p><p>Двуезичен сайт на WordPress със собствена тема и плъгин: албуми по категории, видеа, клиенти, блог, контактна форма и подробно ръководство, така че клиентът сам добавя нови снимки.</p>",
+      "body_en": "<h3>The brief</h3><p>A photo and video studio needed a recognisable brand and a website that shows their work with nothing in the way of the pictures.</p><h3>What I did</h3><p>A logo with a “K” mark and a red dot that stands for the lens and the captured moment. A design system with colours, typefaces and usage rules. Business cards in light and dark versions with a QR code to a digital card.</p><p>A bilingual WordPress site with a custom theme and plugin: albums by category, videos, clients, blog, contact form and a full guide, so the client adds new photos on their own.</p>",
+      "client": "Kadar Media",
+      "year": "2026",
+      "url": "https://kadar-media.com",
+      "tags": "Брандинг / Branding, Лого / Logo, Дизайн система / Design system, Визитки / Print, WordPress, BG / EN",
+      "cover": "images/projects/kadar-site.jpg",
+      "gallery": [
+        "images/projects/kadar-brand.jpg",
+        "images/projects/kadar-cards.jpg",
+        "images/projects/kadar-system.jpg"
+      ]
+    },
+    {
       "slug": "shturko",
       "title_bg": "Щурко",
       "title_en": "Shturko",
@@ -17,6 +36,21 @@
         "images/projects/shturko-shop.jpg",
         "images/projects/shturko-games.jpg"
       ]
+    },
+    {
+      "slug": "agency-work",
+      "title_bg": "Агенционни проекти",
+      "title_en": "Agency work",
+      "excerpt_bg": "Като фронтенд разработчик в Ninja Berries и Develoca: сайтове, онлайн магазини, промо кампании, игри и HTML банери за Rimowa, Coca-Cola, Huawei, Pufies и други.",
+      "excerpt_en": "As a front-end developer at Ninja Berries and Develoca: websites, online shops, promotions, games and HTML banners for Rimowa, Coca-Cola, Huawei, Pufies and more.",
+      "body_bg": "<h3>Какво правех</h3><p>Информационни сайтове, онлайн магазини с WordPress и WooCommerce, лендинг страници, промоционални активации и игри, HTML банери.</p><h3>За кого</h3><p>Rimowa, Coca-Cola, Huawei (онлайн игра), Pufies, Pulse Cycles, Visart Clinic, Sokolov-ko, Elena Gekova и други.</p>",
+      "body_en": "<h3>What I did</h3><p>Informative websites, online shops with WordPress and WooCommerce, landing pages, promotional activations and games, HTML banners.</p><h3>For whom</h3><p>Rimowa, Coca-Cola, Huawei (an online game), Pufies, Pulse Cycles, Visart Clinic, Sokolov-ko, Elena Gekova and more.</p>",
+      "client": "Ninja Berries, Develoca",
+      "year": "2015+",
+      "url": "",
+      "tags": "WordPress, WooCommerce, Landing pages, HTML banners, JavaScript",
+      "cover": "images/projects/agency.jpg",
+      "gallery": []
     }
   ]
 }
