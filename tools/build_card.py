@@ -11,7 +11,7 @@ import hashlib as _h
 def ver(n):
     p=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','assets',n)
     return _h.md5(open(p,'rb').read()).hexdigest()[:8]
-MONO = '<svg class="mono" viewBox="0 0 100 100" aria-hidden="true"><path d="M8 50L50 6L92 50L50 94Z"/><path d="M50 6V94"/><path d="M50 28A22 22 0 0 0 50 72"/><path class="hi" d="M50 28A22 22 0 0 1 50 72"/><path d="M50 50L71 28M50 50L71 72"/></svg>'
+MONO = '<svg class="mono" viewBox="0 0 100 100" aria-hidden="true"><path d="M8 50L50 6L92 50L50 94Z"/><path d="M50 6V94"/><path d="M50 28A22 22 0 0 0 50 72"/><path class="hi" d="M50 28A22 22 0 0 1 50 72"/><path d="M71 30C60 35 52.5 42 51 50C52.5 58 60 65 71 70"/></svg>'
 WM = '<svg class="wm" viewBox="-14 -52 766 164" role="img" aria-label="Kodeva"><path d="M0 0V100M16 50L70 0M16 50L70 100"/><circle cx="160" cy="50" r="50"/><path d="M335.36 14.64A50 50 0 1 0 335.36 85.36"/><path class="st" d="M343 100L348 -44"/><path d="M393 0H463M393 50H453M393 100H463"/><path d="M503 0L548 100L593 0"/><path d="M633 100L678 0L723 100"/><path class="st" d="M690 -14L708 -40"/></svg>'
 I = {
  'mail': '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>',
