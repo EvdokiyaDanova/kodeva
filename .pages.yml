@@ -1,0 +1,30 @@
+# Admin panel for adding projects: open https://app.pagescms.org, sign in with GitHub, choose the "kodeva" repository.
+media:
+  input: images/projects
+  output: images/projects
+
+content:
+  - name: projects
+    label: Проекти
+    type: file
+    path: content/projects.json
+    format: json
+    fields:
+      - name: projects
+        label: Проекти (първият е най-отпред)
+        type: object
+        list: true
+        fields:
+          - { name: slug, label: "Кратко име на латиница, без интервали (напр. kadar-media)", type: string, required: true }
+          - { name: title_bg, label: Заглавие (BG), type: string, required: true }
+          - { name: title_en, label: Title (EN), type: string }
+          - { name: excerpt_bg, label: Кратко описание (BG), type: text }
+          - { name: excerpt_en, label: Short description (EN), type: text }
+          - { name: cover, label: Основна снимка, type: image }
+          - { name: gallery, label: Още снимки, type: image, list: true }
+          - { name: body_bg, label: Описание на проекта (BG), type: rich-text }
+          - { name: body_en, label: Project story (EN), type: rich-text }
+          - { name: client, label: Клиент, type: string }
+          - { name: year, label: Година, type: string }
+          - { name: url, label: "Линк към сайта (https://…)", type: string }
+          - { name: tags, label: "Какво направих, разделено със запетаи", type: string }

@@ -1,0 +1,22 @@
+{
+  "projects": [
+    {
+      "slug": "shturko",
+      "title_bg": "Щурко",
+      "title_en": "Shturko",
+      "excerpt_bg": "Двуезичен онлайн магазин и образователна платформа: карти с добавена реалност, игри и работни листове за развитие на речта.",
+      "excerpt_en": "A bilingual online shop and learning platform: augmented reality cards, games and worksheets for speech development.",
+      "body_bg": "<h3>Задачата</h3><p>Марка за логопедични карти и игри за деца имаше нужда от магазин и място, където картите оживяват онлайн.</p><h3>Какво направих</h3><p>Дизайн и изработка на целия сайт: магазин с наложен платеж, игри, добавена реалност, работни листове и версия на английски.</p>",
+      "body_en": "<h3>The brief</h3><p>A brand of speech therapy cards and games for children needed a shop and a place where the cards come alive online.</p><h3>What I did</h3><p>Design and build of the whole site: a shop with cash on delivery, games, augmented reality, worksheets and an English version.</p>",
+      "client": "Щурко / Shturko",
+      "year": "2026",
+      "url": "https://shturko.com",
+      "tags": "WordPress, WooCommerce, AR, BG / EN",
+      "cover": "images/projects/shturko-home.jpg",
+      "gallery": [
+        "images/projects/shturko-shop.jpg",
+        "images/projects/shturko-games.jpg"
+      ]
+    }
+  ]
+}
