@@ -28,6 +28,7 @@ VARIANTS = [
     ('5-a-tick-round-e','А + чертичка, заоблено Е',       K,  Ec, V,  A,  'tick'),
     ('6-a-tick-float-e','А + чертичка, Е с отделена среда', K, Eb, V,  A,  'tick'),
     ('7-arches-star-round-e','Арки + звезда, заоблено Е', Ka, Ec, Va, Aa, 'star'),
+    ('8-arches-tick-round-e','Арки + чертичка, заоблено Е', Ka, Ec, Va, Aa, 'tick'),
 ]
 def svg(k, e, v, a, acc, fg, accent, glow):
     w = f'stroke="{fg}" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"'
