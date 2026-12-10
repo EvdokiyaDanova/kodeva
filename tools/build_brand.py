@@ -12,6 +12,7 @@ ST = 'M343 100L348 -44'
 E  = 'M393 0H463M393 50H453M393 100H463'
 Ec = 'M463 5A50 50 0 1 0 463 95M405 50H452'            # rounded E, like an open arc
 Eb = 'M393 0H463M413 50H463M393 100H463'               # floating middle bar
+Es = 'M463 5A50 50 0 1 0 463 95'                        # rounded E whose middle bar is a star
 V  = 'M503 0L548 100L593 0'
 Va = 'M503 0C503 62 530 96 548 100C566 96 593 62 593 0'
 A  = 'M633 100L678 0L723 100'
@@ -29,6 +30,7 @@ VARIANTS = [
     ('6-a-tick-float-e','А + чертичка, Е с отделена среда', K, Eb, V,  A,  'tick'),
     ('7-arches-star-round-e','Арки + звезда, заоблено Е', Ka, Ec, Va, Aa, 'star'),
     ('8-arches-tick-round-e','Арки + чертичка, заоблено Е', Ka, Ec, Va, Aa, 'tick'),
+    ('9-arches-tick-star-e','Арки + чертичка, Е със звезда', Ka, Es, Va, Aa, 'tick'),
 ]
 def svg(k, e, v, a, acc, fg, accent, glow):
     w = f'stroke="{fg}" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"'
@@ -38,7 +40,12 @@ def svg(k, e, v, a, acc, fg, accent, glow):
                f'<line x1="583" y1="-28" x2="773" y2="-28" stroke="{accent}" stroke-width="1.5" opacity=".5"/><path d="{star()}" fill="{"#fff6e6" if glow else accent}"/>')
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="-14 -60 800 172" role="img" aria-label="Kodeva">'
             f'<g {w}><path d="{k}"/>{O}<path d="{D}"/><path d="{e}"/><path d="{v}"/><path d="{a}"/></g>'
+            + (estar('#fff6e6' if glow else accent, accent, glow) if e == Es else '') +
             f'<path d="{ST}" stroke="{accent}" stroke-width="5" stroke-linecap="round" fill="none"/>{acc_svg}</svg>\n')
+def estar(fill, ray, glow):
+    g = ('<defs><radialGradient id="ge"><stop offset="0" stop-color="#fff6e6" stop-opacity=".85"/><stop offset="1" stop-color="#d2b48c" stop-opacity="0"/></radialGradient></defs>'
+         '<ellipse cx="428" cy="50" rx="30" ry="18" fill="url(#ge)"/>') if glow else ''
+    return g + f'<line x1="404" y1="50" x2="462" y2="50" stroke="{ray}" stroke-width="1.5" opacity=".55"/><path d="{star(428, 50, 26, 12, 1.5)}" fill="{fill}"/>'
 os.makedirs(OUT, exist_ok=True)
 rows = ''
 for slug, label, k, e, v, a, acc in VARIANTS:
