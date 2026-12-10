@@ -146,7 +146,7 @@ for lg, t in T.items():
     <p class="lead">{e(t['a2'])}</p>
     <h3 class="sub">{e(t['xpT'])}</h3><ol class="xp">{xp}</ol>
     <h3 class="sub">{e(t['skT'])}</h3><ul class="skills">{sk}</ul>
-    <div class="nameart" id="nameart">{WM}<p>{e(t['name'])}</p><button class="toggle" id="flip" type="button" aria-pressed="false">{e(t['nameBtn'])}</button></div>
+    <div class="nameart" id="nameart">{WM}<button class="toggle" id="flip" type="button" aria-pressed="false">{e(t['nameBtn'])}</button></div>
   </div>
 </div></section>
 <section class="band dark contact wv-t" id="kontakt"><div class="in">
