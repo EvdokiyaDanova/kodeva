@@ -104,7 +104,7 @@ for lg, t in T.items():
       <linearGradient id="d1s" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a98d6b"/><stop offset="1" stop-color="#bfa483" stop-opacity=".2"/></linearGradient>
       <linearGradient id="d2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d6c2a4"/><stop offset="1" stop-color="#b79c79"/></linearGradient>
       <linearGradient id="d2s" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9c7f5e"/><stop offset="1" stop-color="#a88b69" stop-opacity=".15"/></linearGradient>
-      <linearGradient id="d3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a8068"/><stop offset="1" stop-color="#5c5642"/></linearGradient>
+      <linearGradient id="d3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f6650"/><stop offset="1" stop-color="#2f2c25"/></linearGradient>
     </defs>
     <rect width="1440" height="900" fill="url(#sky)"/>
     <g class="sun"><circle cx="1080" cy="300" r="190" fill="url(#sunG)"/><circle cx="1080" cy="300" r="250" fill="none" stroke="#b08b62" opacity=".14"/></g>
