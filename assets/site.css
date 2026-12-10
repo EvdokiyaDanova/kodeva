@@ -152,3 +152,17 @@ dialog.case::backdrop{background:rgba(10,6,3,.78)}
 .case .gal img{width:100%;border-radius:12px}
 .msg[hidden]{display:none}
 body.lock{overflow:hidden}
+/* clean section labels, experience and tools (borrowed from the old portfolio) */
+.num{display:flex;align-items:baseline;gap:14px;margin-bottom:14px;font:400 13px/1 Jura,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:var(--mute)}
+.num b{font-weight:600;font-size:15px;letter-spacing:.12em;color:var(--spice)}
+.num::after{content:"";flex:0 0 48px;height:1px;background:currentColor;opacity:.5;align-self:center}
+.head h2,.about h2,.contact h2{text-transform:uppercase;letter-spacing:.08em;font-weight:300}
+.sub{margin:44px 0 18px;font:400 13px/1 Jura,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:var(--mute)}
+.xp{list-style:none;margin:0;padding:0;border-top:1px solid rgba(227,178,106,.25)}
+.xp li{display:grid;grid-template-columns:140px minmax(0,1fr);gap:4px 28px;padding:18px 0;border-bottom:1px solid rgba(227,178,106,.25)}
+.xp time{grid-row:span 2;font:400 14px/1.6 Jura,sans-serif;letter-spacing:.1em;color:var(--spice)}
+.xp h3{margin:0;font-size:20px}
+.xp p{margin:0;color:var(--mute)}
+.skills{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.skills li{padding:8px 16px;border:1px solid rgba(227,178,106,.4);border-radius:999px;font:400 14px/1 Jura,sans-serif;letter-spacing:.08em}
+@media(max-width:560px){.xp li{grid-template-columns:minmax(0,1fr)}.xp time{grid-row:auto}}

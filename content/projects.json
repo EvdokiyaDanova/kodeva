@@ -50,7 +50,12 @@
       "url": "",
       "tags": "WordPress, WooCommerce, Landing pages, HTML banners, JavaScript",
       "cover": "images/projects/agency.jpg",
-      "gallery": []
+      "gallery": [
+        "images/projects/agency-huawei.jpg",
+        "images/projects/agency-pufies.jpg",
+        "images/projects/agency-visart.jpg",
+        "images/projects/agency-banners.jpg"
+      ]
     }
   ]
 }
