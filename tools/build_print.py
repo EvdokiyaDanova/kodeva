@@ -1,5 +1,5 @@
 # Builds print-ready business cards: brand/print/kodeva-vizitka-{bg,en}.pdf (page 1 front, page 2 back)
-# and brand/print/preview.png. Size 90x50 mm + 3 mm bleed on every side (page 96x56 mm), text kept 4 mm inside the cut.
+# and brand/print/preview.png; colour variants -blue and -beige go to kodeva-vizitka-{bg,en}-{blue,beige}.pdf and compare.png. Size 90x50 mm + 3 mm bleed on every side (page 96x56 mm), text kept 4 mm inside the cut.
 # Run: python tools/build_print.py   (needs playwright; logo and texts come from tools/build_card.py)
 import os, re, base64
 from playwright.sync_api import sync_playwright
@@ -34,11 +34,22 @@ ul{list-style:none;padding:0;font-size:6.8pt;line-height:1.6;color:rgba(242,236,
 figure{display:grid;justify-items:center;gap:1.4mm}
 .qr{width:19mm;height:19mm;background:#f2ece2;border-radius:1.6mm;padding:1.6mm}.qr img{width:100%;height:100%;display:block}
 figcaption{font:600 4.6pt/1 Jura,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:rgba(242,236,226,.6)}'''
-def page(lg):
+THEMES = {
+    '': '',
+    'blue': '''.p{background:radial-gradient(120% 95% at 88% 115%,rgba(210,180,140,.28),transparent 60%),linear-gradient(150deg,#4b6072,#1f2a33 78%)}
+.p.b{background:radial-gradient(120% 95% at 10% -15%,rgba(210,180,140,.25),transparent 60%),linear-gradient(150deg,#1f2a33 20%,#4b6072)}''',
+    'beige': '''body{color:#2b2720}
+.p{background:radial-gradient(120% 95% at 88% 115%,rgba(210,180,140,.55),transparent 60%),linear-gradient(150deg,#f2ece2,#e2d6c2 80%)}
+.p.b{background:radial-gradient(120% 95% at 10% -15%,rgba(210,180,140,.5),transparent 60%),linear-gradient(150deg,#e2d6c2 15%,#f2ece2)}
+.mono path{stroke:#9a6a40}.mono .hi{stroke:#2b2720}.wm path,.wm circle{stroke:#2b2720}.wm .st{stroke:#9a6a40}
+.tag,.m{color:#9a6a40}.r{color:rgba(43,39,32,.62)}ul{color:rgba(43,39,32,.9)}figcaption{color:rgba(43,39,32,.55)}
+.m{border-top-color:rgba(154,106,64,.35)}.qr{background:#fffaf2;box-shadow:inset 0 0 0 .2mm rgba(43,39,32,.15)}''',
+}
+def page(lg, th=''):
     t = T[lg]
     qr = base64.b64encode(open(os.path.join(ROOT, 'assets', f'card-qr-{lg}.svg'), 'rb').read()).decode()
     return f'''<!DOCTYPE html><html lang="{lg}"><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Jura:wght@300;400;600&family=Manrope:wght@400;500;600&display=block" rel="stylesheet"><style>{CSS}</style></head><body>
+<link href="https://fonts.googleapis.com/css2?family=Jura:wght@300;400;600&family=Manrope:wght@400;500;600&display=block" rel="stylesheet"><style>{CSS}{THEMES[th]}</style></head><body>
 <section class="p f"><div class="safe">{MONO}<div>{WM}<span class="tag">{t['tag']}</span></div></div></section>
 <section class="p b"><div class="safe"><div><div class="n">{t['name']}</div><div class="r">{t['role']}</div>
 <ul><li>{PHONE}</li><li>{EMAIL}</li><li>{SITE}</li></ul><i class="m">{t['motto']}</i></div>
@@ -48,11 +59,15 @@ out = os.path.join(ROOT, 'brand', 'print'); os.makedirs(out, exist_ok=True)
 with sync_playwright() as p:
     b = p.chromium.launch(); pg = b.new_page(viewport={'width': 363, 'height': 212}, device_scale_factor=4)
     shots = []
-    for lg in T:
-        pg.set_content(page(lg), wait_until='networkidle'); pg.evaluate('document.fonts.ready')
-        pg.pdf(path=os.path.join(out, f'kodeva-vizitka-{lg}.pdf'), prefer_css_page_size=True, print_background=True)
-        for i, el in enumerate(pg.query_selector_all('.p')):
-            f = os.path.join(out, f'_{lg}{i}.png'); el.screenshot(path=f); shots.append(f)
+    cmp = []
+    for th in THEMES:
+        for lg in T:
+            pg.set_content(page(lg, th), wait_until='networkidle'); pg.evaluate('document.fonts.ready')
+            pg.pdf(path=os.path.join(out, f'kodeva-vizitka-{lg}{"-" + th if th else ""}.pdf'), prefer_css_page_size=True, print_background=True)
+            for i, el in enumerate(pg.query_selector_all('.p')):
+                f = os.path.join(out, f'_{th}{lg}{i}.png'); el.screenshot(path=f)
+                (shots if not th else []).append(f)
+                if lg == 'bg': cmp.append(f)
     b.close()
 from PIL import Image
 ims = [Image.open(f).convert('RGB') for f in shots]
@@ -60,5 +75,11 @@ w, h = ims[0].size; g = 40
 sheet = Image.new('RGB', (2 * w + 3 * g, 2 * h + 3 * g), '#ebe3d6')
 for i, im in enumerate(ims): sheet.paste(im, (g + (i % 2) * (w + g), g + (i // 2) * (h + g)))
 sheet.save(os.path.join(out, 'preview.png'))
-for f in shots: os.remove(f)
+rows = [cmp[i:i + 2] for i in range(0, len(cmp), 2)]
+sheet = Image.new('RGB', (2 * w + 3 * g, len(rows) * (h + g) + g), '#c9bba5')
+for r, row in enumerate(rows):
+    for c, f in enumerate(row): sheet.paste(Image.open(f).convert('RGB'), (g + c * (w + g), g + r * (h + g)))
+sheet.save(os.path.join(out, 'compare.png'))
+for f in os.listdir(out):
+    if f.startswith('_'): os.remove(os.path.join(out, f))
 print('ok')
