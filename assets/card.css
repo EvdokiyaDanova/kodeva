@@ -6,7 +6,7 @@ body.kc{margin:0;min-height:100svh;display:flex;flex-direction:column;background
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit}
 svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;stroke:none}
 .sky .sun{fill:var(--spice);opacity:.35}
 .sky .d1{fill:#2b1c10}.sky .d2{fill:#24170d}
 .top,.main{position:relative;z-index:1}
