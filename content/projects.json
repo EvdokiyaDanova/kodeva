@@ -4,19 +4,28 @@
       "slug": "kadar-media",
       "title_bg": "Kadar Media",
       "title_en": "Kadar Media",
-      "excerpt_bg": "Цялостна марка и сайт за фотограф и видеограф: лого, дизайн система, визитки и двуезичен сайт, в който снимките са главният герой.",
-      "excerpt_en": "A complete brand and website for a photo and video studio: logo, design system, business cards and a bilingual site where the photos take centre stage.",
-      "body_bg": "<h3>Задачата</h3><p>Студио за фотография и видео имаше нужда от разпознаваема марка и сайт, който показва работата им без излишни неща около снимките.</p><h3>Какво направих</h3><p>Лого със знак „K“ и червена точка, която е обективът и моментът „кадър“. Дизайн система с цветове, шрифтове и правила за ползване. Визитки в светъл и тъмен вариант с QR код към електронна визитка.</p><p>Двуезичен сайт на WordPress със собствена тема и плъгин: албуми по категории, видеа, клиенти, блог, контактна форма и подробно ръководство, така че клиентът сам добавя нови снимки.</p>",
-      "body_en": "<h3>The brief</h3><p>A photo and video studio needed a recognisable brand and a website that shows their work with nothing in the way of the pictures.</p><h3>What I did</h3><p>A logo with a “K” mark and a red dot that stands for the lens and the captured moment. A design system with colours, typefaces and usage rules. Business cards in light and dark versions with a QR code to a digital card.</p><p>A bilingual WordPress site with a custom theme and plugin: albums by category, videos, clients, blog, contact form and a full guide, so the client adds new photos on their own.</p>",
+      "excerpt_bg": "Двуезичен сайт за фотограф и видеограф, в който снимките са главният герой. Плюс подредени файлове за марката: SVG лого, визитки и дизайн система.",
+      "excerpt_en": "A bilingual website for a photo and video studio where the photos take centre stage. Plus tidy brand files: SVG logo, business cards and a design system.",
+      "body_bg": "<h3>Задачата</h3><p>Студио за фотография и видео имаше нужда от сайт, който показва работата им без нищо излишно около снимките, и от подредени файлове за марката.</p><h3>Какво направих</h3><p>Двуезичен сайт на WordPress със собствена тема и плъгин: лента със снимки по категории, lightbox с вход към албума, видео, светъл и тъмен дизайн, клиенти, контакти с карта и електронна визитка с QR код.</p><p>Админ панел, направен за клиента: ръководство, подсказка до всяко поле и подредба на снимките с влачене направо на сайта.</p><p>Логото начертах като чист SVG, подготвих файловете за печат на визитките и събрах дизайн система с цветове, шрифтове и правила.</p><p class=\"note\">При запитване изработвам и лого, дизайн система, визитки и всякакви други материали, които са нужни на марката.</p><video src=\"images/projects/kadar-light-dark.mp4\" poster=\"images/projects/kadar-light-dark.jpg\" controls muted playsinline preload=\"none\"></video>",
+      "body_en": "<h3>The brief</h3><p>A photo and video studio needed a website that shows their work with nothing in the way of the pictures, and tidy files for the brand.</p><h3>What I did</h3><p>A bilingual WordPress site with a custom theme and plugin: a strip of photos by category, a lightbox that leads into the album, video, light and dark designs, clients, contacts with a map and a digital business card with a QR code.</p><p>An admin built for the client: a guide, a hint next to every field and drag-and-drop photo ordering right on the site.</p><p>I redrew the logo as clean SVG, prepared the print files for the business cards and put together a design system with colours, typefaces and rules.</p><p class=\"note\">On request I also design logos, design systems, business cards and any other materials a brand needs.</p><video src=\"images/projects/kadar-light-dark.mp4\" poster=\"images/projects/kadar-light-dark.jpg\" controls muted playsinline preload=\"none\"></video>",
       "client": "Kadar Media",
       "year": "2026",
       "url": "https://kadar-media.com",
-      "tags": "Брандинг / Branding, Лого / Logo, Дизайн система / Design system, Визитки / Print, WordPress, BG / EN",
-      "cover": "images/projects/kadar-site.jpg",
+      "tags": "WordPress, Собствена тема / Custom theme, Плъгин / Plugin, Дизайн система / Design system, Визитки / Print, BG / EN",
+      "cover": "images/projects/kadar-m-home.jpg",
       "gallery": [
+        "images/projects/kadar-m-dark.jpg",
+        "images/projects/kadar-m-gallery.jpg",
+        "images/projects/kadar-m-lightbox.jpg",
+        "images/projects/kadar-m-albums.jpg",
+        "images/projects/kadar-m-clients.jpg",
+        "images/projects/kadar-m-contacts.jpg",
+        "images/projects/kadar-m-ecard.jpg",
+        "images/projects/kadar-m-ecard-back.jpg",
+        "images/projects/kadar-admin-reorder.jpg",
+        "images/projects/kadar-admin-guide.jpg",
         "images/projects/kadar-brand.jpg",
-        "images/projects/kadar-cards.jpg",
-        "images/projects/kadar-system.jpg"
+        "images/projects/kadar-cards.jpg"
       ]
     },
     {
@@ -38,23 +47,105 @@
       ]
     },
     {
-      "slug": "agency-work",
-      "title_bg": "Агенционни проекти",
-      "title_en": "Agency work",
-      "excerpt_bg": "Като фронтенд разработчик в Ninja Berries и Develoca: сайтове, онлайн магазини, промо кампании, игри и HTML банери за Rimowa, Coca-Cola, Huawei, Pufies и други.",
-      "excerpt_en": "As a front-end developer at Ninja Berries and Develoca: websites, online shops, promotions, games and HTML banners for Rimowa, Coca-Cola, Huawei, Pufies and more.",
-      "body_bg": "<h3>Какво правех</h3><p>Информационни сайтове, онлайн магазини с WordPress и WooCommerce, лендинг страници, промоционални активации и игри, HTML банери.</p><h3>За кого</h3><p>Rimowa, Coca-Cola, Huawei (онлайн игра), Pufies, Pulse Cycles, Visart Clinic, Sokolov-ko, Elena Gekova и други.</p>",
-      "body_en": "<h3>What I did</h3><p>Informative websites, online shops with WordPress and WooCommerce, landing pages, promotional activations and games, HTML banners.</p><h3>For whom</h3><p>Rimowa, Coca-Cola, Huawei (an online game), Pufies, Pulse Cycles, Visart Clinic, Sokolov-ko, Elena Gekova and more.</p>",
-      "client": "Ninja Berries, Develoca",
-      "year": "2015 – 2017",
+      "slug": "huawei",
+      "title_bg": "Huawei",
+      "title_en": "Huawei",
+      "excerpt_bg": "Промоционален сайт с онлайн игра „Highway Huawei“: участниците пътуват по света срещу часовника и печелят Huawei P9 Lite и Huawei A1. Плюс кампания за Huawei P9.",
+      "excerpt_en": "A promo site with the online game “Highway Huawei”: players travel the world against the clock and win a Huawei P9 Lite and Huawei A1. Plus a campaign for the Huawei P9.",
+      "body_bg": "<h3>Какво направих</h3><p>Фронтенд на промоционалната игра: карта на света, таймер, регистрация, страници за наградите и победителите, общи условия. Кампанийна страница за Huawei P9 със снимки и награди.</p>",
+      "body_en": "<h3>What I did</h3><p>The front end of the promo game: a world map, a timer, sign-up, prize and winner pages, terms. A campaign page for the Huawei P9 with photos and prizes.</p>",
+      "client": "Huawei",
+      "year": "",
       "url": "",
-      "tags": "WordPress, WooCommerce, Landing pages, HTML banners, JavaScript",
-      "cover": "images/projects/agency.jpg",
+      "tags": "Промо игра / Promo game, Кампания / Campaign, HTML5, JavaScript",
+      "cover": "images/projects/huawei-1.jpg",
       "gallery": [
-        "images/projects/agency-huawei.jpg",
-        "images/projects/agency-pufies.jpg",
-        "images/projects/agency-visart.jpg",
-        "images/projects/agency-banners.jpg"
+        "images/projects/huawei-2.jpg",
+        "images/projects/huawei-3.jpg",
+        "images/projects/huawei-4.jpg",
+        "images/projects/huawei-5.jpg",
+        "images/projects/huawei-6.jpg"
+      ]
+    },
+    {
+      "slug": "pufies",
+      "title_bg": "Pufies",
+      "title_en": "Pufies",
+      "excerpt_bg": "Сайт за марката бебешки пелени Pufies: продукти, дизайни на пелените, размери, магазини на картата и новини.",
+      "excerpt_en": "A website for the Pufies baby diaper brand: products, diaper designs, sizes, a store map and news.",
+      "body_bg": "<h3>Какво направих</h3><p>Фронтенд на целия сайт: продуктови страници с интерактивен избор на дизайн и размер, видео, карта с магазини, новини и адаптивна версия за телефон.</p>",
+      "body_en": "<h3>What I did</h3><p>The front end of the whole site: product pages with interactive design and size pickers, video, a store map, news and a mobile version.</p>",
+      "client": "Pufies",
+      "year": "",
+      "url": "",
+      "tags": "Уеб сайт / Website, Front-end, Responsive, JavaScript",
+      "cover": "images/projects/pufies-1.jpg",
+      "gallery": [
+        "images/projects/pufies-2.jpg",
+        "images/projects/pufies-3.jpg",
+        "images/projects/pufies-4.jpg",
+        "images/projects/pufies-5.jpg",
+        "images/projects/pufies-6.jpg"
+      ]
+    },
+    {
+      "slug": "banners",
+      "title_bg": "HTML банери",
+      "title_en": "HTML banners",
+      "excerpt_bg": "Анимирани HTML5 банери за Huawei, Honor, KIA, Crock-Pot и FoodSaver във всички стандартни размери.",
+      "excerpt_en": "Animated HTML5 banners for Huawei, Honor, KIA, Crock-Pot and FoodSaver in all standard sizes.",
+      "body_bg": "<h3>Какво направих</h3><p>Анимирани банери по дизайн на агенцията: леки, в стандартните размери за рекламните мрежи и с проследяване на кликовете.</p>",
+      "body_en": "<h3>What I did</h3><p>Animated banners from the agency designs: lightweight, in the standard ad network sizes and with click tracking.</p>",
+      "client": "Huawei, Honor, KIA, Crock-Pot, FoodSaver",
+      "year": "",
+      "url": "",
+      "tags": "HTML5 банери / Banners, Анимация / Animation",
+      "cover": "images/projects/banners-1.jpg",
+      "gallery": [
+        "images/projects/banners-2.jpg",
+        "images/projects/banners-3.jpg",
+        "images/projects/banners-4.jpg",
+        "images/projects/banners-5.jpg"
+      ]
+    },
+    {
+      "slug": "adecco",
+      "title_bg": "Adecco × Hewlett Packard Enterprise",
+      "title_en": "Adecco × Hewlett Packard Enterprise",
+      "excerpt_bg": "Лендинг страници за подбор на кадри: „Започни работа като Technical Support Specialist за Hewlett Packard Enterprise“.",
+      "excerpt_en": "Recruitment landing pages: “Start working as a Technical Support Specialist for Hewlett Packard Enterprise”.",
+      "body_bg": "<h3>Какво направих</h3><p>Лендинг страници с форма за кандидатстване, илюстрации, раздели за позициите и „Какво ти дава Адеко?“.</p>",
+      "body_en": "<h3>What I did</h3><p>Landing pages with an application form, illustrations, job sections and “What Adecco gives you”.</p>",
+      "client": "Adecco, Hewlett Packard Enterprise",
+      "year": "",
+      "url": "",
+      "tags": "Лендинг / Landing page, Форма / Form, Responsive",
+      "cover": "images/projects/adecco-1.jpg",
+      "gallery": [
+        "images/projects/adecco-2.jpg",
+        "images/projects/adecco-3.jpg"
+      ]
+    },
+    {
+      "slug": "business-sites",
+      "title_bg": "Сайтове за бизнеса",
+      "title_en": "Business websites",
+      "excerpt_bg": "Онлайн магазин за велосипеди Pulse Cycles, очна клиника Visart, психотерапевт Елена Гекова, мото части ADI 95 и автошкола „Соколов и Ко“.",
+      "excerpt_en": "The Pulse Cycles bike shop, the Visart eye clinic, therapist Elena Gekova, ADI 95 motorbike parts and the Sokolov & Co driving school.",
+      "body_bg": "<h3>Какво направих</h3><p>Информационни сайтове и онлайн магазини на WordPress и WooCommerce: каталог, количка, блог, контактни форми, карти и версия за телефон.</p>",
+      "body_en": "<h3>What I did</h3><p>Informative websites and online shops on WordPress and WooCommerce: catalogue, cart, blog, contact forms, maps and mobile versions.</p>",
+      "client": "Pulse Cycles, Visart Clinic, Elena Gekova, ADI 95, Sokolov & Co",
+      "year": "",
+      "url": "",
+      "tags": "WordPress, WooCommerce, Онлайн магазин / Shop, Responsive",
+      "cover": "images/projects/sites-pulse.jpg",
+      "gallery": [
+        "images/projects/sites-visart.jpg",
+        "images/projects/sites-gekova.jpg",
+        "images/projects/sites-pulse-2.jpg",
+        "images/projects/sites-visart-2.jpg",
+        "images/projects/sites-adi.jpg",
+        "images/projects/sites-sokolov.jpg"
       ]
     }
   ]
