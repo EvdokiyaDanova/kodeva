@@ -78,3 +78,5 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke
 @media(max-width:1040px){.main{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.acts{grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:720px){.main{grid-template-columns:minmax(0,1fr);gap:30px;padding-top:0}.acts{grid-template-columns:minmax(0,1fr)}.mid{text-align:left}.home .wm{width:100px}}
 @media(prefers-reduced-motion:reduce){.card,.panel,.sheet{transition:none;animation:none}}
+.sheet[hidden],.toast[hidden]{display:none}
+.toast{pointer-events:none}

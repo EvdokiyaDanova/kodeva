@@ -178,7 +178,7 @@
 					'<p>' + esc(pick(p, 'excerpt')) + '</p>' + tags(p.tags) + '</article>';
 			}).join('') : '<p class="lead">' + L.empty + '</p>';
 			if (reel && list.length) {
-				var picks = []; list.forEach(function (p) { [p.cover].concat(p.gallery || []).filter(Boolean).slice(0, p.archive ? 4 : 5).forEach(function (g) { picks.push({ p: p, img: g }); }); });
+				var picks = []; list.forEach(function (p) { [p.cover].concat(p.gallery || []).filter(Boolean).slice(0, p.archive ? 1 : 5).forEach(function (g) { picks.push({ p: p, img: g }); }); });
 				reelRing = ring(reel, picks.map(function (x) { return { src: src(x.img), alt: pick(x.p, 'title') }; }), {
 					max: 820, every: 3000, caption: function (i) { var p = picks[i].p; return '<span>' + esc(p.client || '') + '</span><b>' + esc(pick(p, 'title')) + '</b><em>' + L.open + ' →</em>'; },
 					open: function (i) { openCase(picks[i].p.slug); }
