@@ -1,0 +1,8 @@
+:root{--paper:#ece2d4;--pale:#f4eee6;--night:#5d544b;--night2:#2b2420;--sand:#b0cad5;--spice:#8a6a4f;--ink:#2b2420;--mute:#5f6366;--line:#cdbfae}
+.foot{background:#2b2420}dialog.case{background:#4d463f}.ring-item,.card .frame{background:#3d3731}
+.clients span{color:#ddae9a}.btn.f{background:#b0cad5;color:#2b2420}.btn.o{border-color:#8297a4}
+.dark .lead,.steps p{color:rgba(244,238,230,.85)}.chips input:checked+span{background:#ddae9a;border-color:#ddae9a;color:#2b2420}
+.dot{border-color:#8297a4}.wm .st{stroke:#8297a4}.nav.over .wm .st{stroke:#8297a4}
+.vchip i{color:#9c795b}.vmini{background:linear-gradient(150deg,#8297a4,#2b2420)}
+.route{background:linear-gradient(160deg,#8297a4 0%,#6c7d89 55%,#5b6870 100%)!important}
+.route .dot{background:#5b6870;border-color:#b0cad5;color:#f4eee6}.route .lead,.route p{color:#eef3f5}
