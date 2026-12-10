@@ -1,5 +1,8 @@
 # Builds index.html (BG) and en/index.html (EN) from the texts below. Run: python tools/build.py .
-import sys, html
+import sys, html, os, hashlib
+def ver(n):
+    p=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','assets',n)
+    return hashlib.md5(open(p,'rb').read()).hexdigest()[:8]
 out = sys.argv[1]
 EMAIL = 'kodeva.info@gmail.com'
 SITE = 'https://evdokiyadanova.github.io/kodeva/'
@@ -10,9 +13,9 @@ T = {
   hero='Аз съм Евдокия Коцева. 10 години създавам дигитални проекти, а с Kodeva (кодева́) правя сайтове, онлайн магазини и бизнес решения за малкия и средния бизнес.',
   cta='Да поговорим', cta2='Вижте проектите', cl='Работила съм по проекти за', work='Избрани проекти',
   svcT='Какво правя', svcL='От първата страница до работещ онлайн бизнес. Започваме с това, което ви трябва днес, и оставяме място за растеж.',
-  svc=[('Уеб сайтове','Представителни сайтове, които се зареждат бързо и изглеждат добре на телефон.'),('Онлайн магазини','Каталог, количка, плащане и доставка, готови да продават.'),('Бизнес решения','Онлайн записване на часове, форми, автоматични имейли и връзка между системите ви.'),('Поддръжка и растеж','Обновления, резервни копия, статистика и нови функции при нужда.')],
+  svc=[('Уеб сайтове','Представителни сайтове, които се зареждат бързо и изглеждат добре на телефон.'),('Онлайн магазини','Каталог, количка, плащане и доставка, готови да продават.'),('Бизнес решения','Онлайн записване на часове, форми, автоматични имейли и връзка между системите ви.'),('Лого и визуална идентичност','Лого, дизайн система, визитки и всички материали, с които марката ви изглежда цялостно.')],
   procT='Как работим', procL='Четири ясни стъпки, без изненади. Във всеки момент знаете какво следва и колко ще струва.',
-  proc=[('Разговор','Изслушвам идеята, целите и бюджета ви и предлагам решение с ясна цена.'),('Дизайн','Показвам как ще изглежда сайтът, преди да започна да програмирам.'),('Изработка','Изграждам сайта и ви показвам напредъка. Вие одобрявате всяка част.'),('Пускане','Публикувам, обучавам ви да го ползвате и оставам насреща.')],
+  proc=[('Разговор','Изслушвам идеята, целите и бюджета ви и предлагам решение с ясна цена.'),('Дизайн','Показвам как ще изглежда сайтът, преди да започна да програмирам.'),('Изработка','Изграждам сайта и ви показвам напредъка. Вие одобрявате всяка част.'),('Пускане','Публикувам сайта и ви показвам как да го управлявате сами.')],
   aboutT='За мен', years='години опит', secs=['Проекти','Услуги','Процес','За мен','Контакт'], xpT='Опит', skT='Инструменти',
   xp=[('2015 – 2016','Ninja Berries','Фронтенд разработчик: сайтове, лендинг страници и HTML банери.'),('2016 – 2017','Develoca','Фронтенд разработчик: WordPress, WooCommerce, промо кампании и игри за международни марки.'),('от 2017','Abilitics','Фронтенд разработчик: проекти за международни марки. Сертификати по UX и UI дизайн.'),('днес','Kodeva','Собствено студио: марки, сайтове и онлайн решения от идеята до пускането.')],
   sk=['WordPress','WooCommerce','PHP','JavaScript','HTML & CSS','SASS / LESS','Photoshop','UX / UI дизайн','Брандинг'],
@@ -20,7 +23,7 @@ T = {
   a2='Днес с Kodeva съчетавам този опит с дизайн на марки и работа директно с клиента: един човек от логото и идеята до пускането на сайта, с внимание към всеки детайл.',
   name='Kodeva се чете кодева́, с ударение накрая, както в „синева́“. Не е фамилия, а име на студио: код и Ева. Буквата d е c с една тънка черта. Махнете чертата и името става Koceva, фамилията зад студиото.', nameBtn='Махни чертата',
   cT='Да поговорим', cL='Разкажете накратко за идеята си. Отговарям до един работен ден, а първата консултация е безплатна.',
-  f=['Име','Имейл','Какво ви трябва','Съобщение','Изпрати запитване'], types=['Уеб сайт','Онлайн магазин','Бизнес решение','Поддръжка','Още не знам'],
+  f=['Име','Имейл','Какво ви трябва','Съобщение','Изпрати запитване'], types=['Уеб сайт','Онлайн магазин','Бизнес решение','Лого и дизайн','Още не знам'],
   subj='Запитване от сайта Kodeva', foot='Сайтове и онлайн решения.', other='en/', otherLabel='EN', base='', path=''),
  'en': dict(title='Kodeva · websites and online solutions', desc='Kodeva designs and builds websites, online shops and business tools for small and medium businesses. 10 years of experience, projects for Rimowa, Coca-Cola, Huawei and Pufies.',
   skip='Skip to content', menu='Menu', nav=['Work','Services','About','Contact'], avail='Available for new projects',
@@ -28,9 +31,9 @@ T = {
   hero="I'm Evdokiya Koceva. For 10 years I have been creating digital projects, and with Kodeva (ko-de-VA) I build websites, online shops and business tools for small and medium businesses.",
   cta="Let's talk", cta2='See the work', cl='I have worked on projects for', work='Selected work',
   svcT='What I do', svcL='From the first page to a working online business. We start with what you need today and leave room to grow.',
-  svc=[('Websites','Polished websites that load fast and look great on a phone.'),('Online shops','Catalogue, cart, payments and delivery, ready to sell.'),('Business tools','Online bookings, forms, automatic emails and connecting your systems.'),('Care and growth','Updates, backups, analytics and new features when you need them.')],
+  svc=[('Websites','Polished websites that load fast and look great on a phone.'),('Online shops','Catalogue, cart, payments and delivery, ready to sell.'),('Business tools','Online bookings, forms, automatic emails and connecting your systems.'),('Logo and identity','Logo, design system, business cards and every material your brand needs to look whole.')],
   procT='How we work', procL='Four clear steps, no surprises. You always know what comes next and what it costs.',
-  proc=[('Talk','I listen to your idea, goals and budget, then propose a solution with a clear price.'),('Design','I show you how the site will look before any code is written.'),('Build','I build the site and show you progress. You approve every part.'),('Launch','I publish it, show you how to use it and stay on hand.')],
+  proc=[('Talk','I listen to your idea, goals and budget, then propose a solution with a clear price.'),('Design','I show you how the site will look before any code is written.'),('Build','I build the site and show you progress. You approve every part.'),('Launch','I publish the site and show you how to run it yourself.')],
   aboutT='About me', years='years of experience', secs=['Work','Services','Process','About','Contact'], xpT='Experience', skT='Tools',
   xp=[('2015 – 2016','Ninja Berries','Front-end developer: websites, landing pages and HTML banners.'),('2016 – 2017','Develoca','Front-end developer: WordPress, WooCommerce, promotions and games for international brands.'),('since 2017','Abilitics','Front-end developer: projects for international brands. Certificates in UX and UI design.'),('today','Kodeva','My own studio: brands, websites and online solutions from idea to launch.')],
   sk=['WordPress','WooCommerce','PHP','JavaScript','HTML & CSS','SASS / LESS','Photoshop','UX / UI design','Branding'],
@@ -38,15 +41,15 @@ T = {
   a2='Today, with Kodeva, I combine that experience with brand design and work straight with the client: one person from the logo and the idea to the launch, with care for every detail.',
   name='Say it ko-de-VA, with the stress at the end, like the Bulgarian word sinevá (the blue of the sky). It is not a family name but a studio name: code plus Eva. The letter d is a c with one thin line. Remove the line and it reads Koceva, the family name behind the studio.', nameBtn='Remove the line',
   cT="Let's talk", cL='Tell me briefly about your idea. I reply within one working day, and the first consultation is free.',
-  f=['Name','Email','What do you need','Message','Send enquiry'], types=['Website','Online shop','Business tool','Care','Not sure yet'],
+  f=['Name','Email','What do you need','Message','Send enquiry'], types=['Website','Online shop','Business tool','Logo and design','Not sure yet'],
   subj='Enquiry from the Kodeva website', foot='Websites and online solutions.', other='../', otherLabel='BG', base='../', path='en/'),
 }
 CLIENTS = ['Rimowa','Coca-Cola','Huawei','Honor','Hewlett Packard Enterprise','Adecco','KIA','Pufies']
-WM = '<svg class="wm" viewBox="-14 -52 766 164" role="img" aria-label="Kodeva"><path d="M0 0V100M16 50L70 0M16 50L70 100"/><circle cx="160" cy="50" r="50"/><path d="M335.36 14.64A50 50 0 1 0 335.36 85.36"/><path class="st" d="M341 100L352 -44"/><path d="M393 0H463M393 50H453M393 100H463"/><path d="M503 0L548 100L593 0"/><path d="M633 100L678 0L723 100"/></svg>'
+WM = '<svg class="wm" viewBox="-14 -52 766 164" role="img" aria-label="Kodeva"><path d="M0 0V100M16 50L70 0M16 50L70 100"/><circle cx="160" cy="50" r="50"/><path d="M335.36 14.64A50 50 0 1 0 335.36 85.36"/><path class="st" d="M343 100L348 -44"/><path d="M393 0H463M393 50H453M393 100H463"/><path d="M503 0L548 100L593 0"/><path d="M633 100L678 0L723 100"/><path class="st" d="M690 -14L708 -40"/></svg>'
 ICONS = ['<path d="M6 12H58V48H6Z"/><path d="M6 20H58"/><path class="a" d="M14 30H38M14 38H30"/><path d="M24 56H40M32 48V56"/>',
  '<path d="M8 14H16L22 42H50L56 22H19"/><circle cx="26" cy="51" r="3"/><circle cx="46" cy="51" r="3"/><path class="a" d="M30 30H46"/>',
  '<circle cx="32" cy="32" r="22"/><path class="a" d="M32 18V32L42 38"/><path d="M32 6V10M32 54V58M6 32H10M54 32H58"/>',
- '<path d="M8 50L24 34L34 42L56 16"/><path class="a" d="M44 16H56V28"/><path d="M8 58H56"/>']
+ '<path d="M32 6L58 32L32 58L6 32Z"/><path d="M32 6V58"/><path class="a" d="M32 20A12 12 0 0 1 32 44"/>']
 e = html.escape
 for lg, t in T.items():
     b = t['base']
@@ -78,8 +81,8 @@ for lg, t in T.items():
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jura:wght@300;400;600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{b}assets/site.css">
-<script defer src="{b}assets/site.js"></script>
+<link rel="stylesheet" href="{b}assets/site.css?v={ver("site.css")}">
+<script defer src="{b}assets/site.js?v={ver("site.js")}"></script>
 </head>
 <body>
 <a class="skip" href="#main">{e(t['skip'])}</a>

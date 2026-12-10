@@ -7,8 +7,12 @@ EMAIL = 'kodeva.info@gmail.com'
 PHONE = '+359 898 631 482'  # e.g. '+359 888 123 456' – shown and saved to contacts only when filled in
 LINKEDIN = 'https://www.linkedin.com/in/evdokiya-danova-a33446133/'
 e = html.escape
+import hashlib as _h
+def ver(n):
+    p=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','assets',n)
+    return _h.md5(open(p,'rb').read()).hexdigest()[:8]
 MONO = '<svg class="mono" viewBox="0 0 100 100" aria-hidden="true"><path d="M8 50L50 6L92 50L50 94Z"/><path d="M50 6V94"/><path d="M50 28A22 22 0 0 0 50 72"/><path class="hi" d="M50 28A22 22 0 0 1 50 72"/><path d="M50 50L71 28M50 50L71 72"/></svg>'
-WM = '<svg class="wm" viewBox="-14 -52 766 164" role="img" aria-label="Kodeva"><path d="M0 0V100M16 50L70 0M16 50L70 100"/><circle cx="160" cy="50" r="50"/><path d="M335.36 14.64A50 50 0 1 0 335.36 85.36"/><path class="st" d="M341 100L352 -44"/><path d="M393 0H463M393 50H453M393 100H463"/><path d="M503 0L548 100L593 0"/><path d="M633 100L678 0L723 100"/></svg>'
+WM = '<svg class="wm" viewBox="-14 -52 766 164" role="img" aria-label="Kodeva"><path d="M0 0V100M16 50L70 0M16 50L70 100"/><circle cx="160" cy="50" r="50"/><path d="M335.36 14.64A50 50 0 1 0 335.36 85.36"/><path class="st" d="M343 100L348 -44"/><path d="M393 0H463M393 50H453M393 100H463"/><path d="M503 0L548 100L593 0"/><path d="M633 100L678 0L723 100"/><path class="st" d="M690 -14L708 -40"/></svg>'
 I = {
  'mail': '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>',
  'web': '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg>',
@@ -21,11 +25,11 @@ I = {
  'copy': '<svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>',
 }
 T = {
- 'bg': dict(path='vizitka/', base='../', home='../', name='Евдокия Коцева', role='Уеб дизайнер и фронтенд разработчик', studio='Kodeva · сайтове и онлайн решения',
+ 'bg': dict(path='vizitka/', base='../', home='../', name='Евдокия Коцева', motto='Всяка линия има смисъл.', role='Уеб дизайнер и фронтенд разработчик', studio='Kodeva · сайтове и онлайн решения',
    slogan='Сайтове и онлайн решения, изградени с прецизност', turn='Докоснете картата, за да я обърнете', scan='Сканирайте', save='Запази в контактите', share='Сподели', qr='QR код',
    copy='Копирай линка', copied='Линкът е копиран', close='Затвори', shareT='Сподели визитката', qrT='Сканирайте с телефона', site='Сайт', mail='Имейл', tel='Телефон', li='LinkedIn',
    title='Евдокия Коцева · Kodeva – електронна визитка', desc='Електронна визитка на Евдокия Коцева, Kodeva: сайтове, онлайн магазини, лого и брандинг.', back='Към сайта', other='en/vizitka/'),
- 'en': dict(path='en/vizitka/', base='../../', home='../', name='Evdokiya Koceva', role='Web designer and front-end developer', studio='Kodeva · websites and online solutions',
+ 'en': dict(path='en/vizitka/', base='../../', home='../', name='Evdokiya Koceva', motto='Every line has a purpose.', role='Web designer and front-end developer', studio='Kodeva · websites and online solutions',
    slogan='Websites and online solutions built with precision', turn='Tap the card to turn it over', scan='Scan me', save='Save to contacts', share='Share', qr='QR code',
    copy='Copy link', copied='Link copied', close='Close', shareT='Share this card', qrT='Scan with your phone', site='Website', mail='Email', tel='Phone', li='LinkedIn',
    title='Evdokiya Koceva · Kodeva – digital business card', desc='Digital business card of Evdokiya Koceva, Kodeva: websites, online shops, logos and branding.', back='To the website', other='vizitka/'),
@@ -58,9 +62,9 @@ for lg, t in T.items():
 <link rel="icon" type="image/svg+xml" href="{b}assets/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jura:wght@300;400;600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{b}assets/card.css">
+<link rel="stylesheet" href="{b}assets/card.css?v={ver("card.css")}">
 <script>window.KC={{url:{url!r},name:{t['name']!r},role:{t['role']!r},org:'Kodeva',email:{EMAIL!r},phone:{PHONE!r},site:{SITE!r},li:{LINKEDIN!r},copied:{t['copied']!r}}};</script>
-<script defer src="{b}assets/card.js"></script>
+<script defer src="{b}assets/card.js?v={ver("card.js")}"></script>
 </head>
 <body class="kc">
 <svg class="sky" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle class="sun" cx="1080" cy="560" r="150"/><path class="d1" d="M0 640C220 560 420 600 640 660S1080 720 1440 600V900H0Z"/><path class="d2" d="M0 760C260 690 520 720 760 780S1180 820 1440 740V900H0Z"/></svg>
@@ -71,7 +75,7 @@ for lg, t in T.items():
       <div class="card">
         <div class="face front">{MONO}<div class="fwm">{WM}<span>{e(t['studio'].split(' · ')[1])}</span></div></div>
         <div class="face back">
-          <div><b>{e(t['name'])}</b><span>{e(t['role'])}</span><ul>{back_rows}</ul></div>
+          <div><b>{e(t['name'])}</b><span>{e(t['role'])}</span><ul>{back_rows}</ul><i class="motto">{e(t['motto'])}</i></div>
           <figure><img src="{b}assets/card-qr-{lg}.svg" alt="QR"><figcaption>{e(t['scan'])}</figcaption></figure>
         </div>
       </div>
