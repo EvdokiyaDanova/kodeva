@@ -4,7 +4,7 @@ import sys, os, html, qrcode, qrcode.image.svg
 out = sys.argv[1] if len(sys.argv) > 1 else '.'
 SITE = 'https://evdokiyadanova.github.io/kodeva/'
 EMAIL = 'evdokiya.danova@gmail.com'
-PHONE = ''  # e.g. '+359 888 123 456' – shown and saved to contacts only when filled in
+PHONE = '+359 898 631 482'  # e.g. '+359 888 123 456' – shown and saved to contacts only when filled in
 LINKEDIN = 'https://www.linkedin.com/in/evdokiya-danova-a33446133/'
 e = html.escape
 MONO = '<svg class="mono" viewBox="0 0 100 100" aria-hidden="true"><path d="M8 50L50 6L92 50L50 94Z"/><path d="M50 6V94"/><path d="M50 28A22 22 0 0 0 50 72"/><path class="hi" d="M50 28A22 22 0 0 1 50 72"/><path d="M50 50L71 28M50 50L71 72"/></svg>'
