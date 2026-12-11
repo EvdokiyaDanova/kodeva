@@ -7,7 +7,7 @@ out = sys.argv[1]
 EMAIL = 'kodeva.info@gmail.com'
 SITE = 'https://evdokiyadanova.github.io/kodeva/'
 T = {
- 'bg': dict(title='Kodeva · сайтове и онлайн решения', desc='Kodeva проектира и изработва сайтове, онлайн магазини и бизнес решения за малкия и средния бизнес. 10 години опит, проекти за Rimowa, Coca-Cola, Huawei и Pufies.',
+ 'bg': dict(title='Kodeva · сайтове и онлайн решения', desc='Kodeva проектира и изработва сайтове, онлайн магазини и бизнес решения за малкия и средния бизнес. 10 години опит в уеб разработката.',
   skip='Към съдържанието', menu='Меню', nav=['Проекти','Услуги','За мен','Контакт'], avail='Свободна за нови проекти',
   h1='Сайтове и онлайн решения, <b>изградени с прецизност</b>',
   hero='Аз съм Евдокия Коцева. 10 години създавам дигитални проекти, а с Kodeva (кодева́) правя сайтове, онлайн магазини и бизнес решения за малкия и средния бизнес.',
@@ -21,13 +21,13 @@ T = {
   ed=[('ТУ София','Технически университет – София','Бакалавър по машиностроене и уредостроене, магистър по инженерна логистика.'),('СофтУни','Софтуерен университет','JavaScript пътека, UX и UI дизайн, QA и основи на дизайна.')],
   xp=[('2015 – 2016','Ninja Berries','Фронтенд разработчик: сайтове, лендинг страници и HTML банери.'),('2016 – 2017','Develoca (Ninja Berries)','Същият екип като Ninja Berries, с ново име. Фронтенд разработчик: WordPress, WooCommerce, промо кампании и игри за международни марки.'),('от 2017','Abilitics','Фронтенд разработчик: проекти за международни марки.'),('днес','Kodeva','Собствено студио: марки, сайтове и онлайн решения от идеята до пускането.')],
   sk=['WordPress','WooCommerce','PHP','JavaScript','HTML & CSS','SASS / LESS','Photoshop','UX / UI дизайн','Брандинг'],
-  a1='Фронтенд разработчик съм от 2015 г. В Ninja Berries, Develoca и Abilitics създавам сайтове, онлайн магазини, лендинг страници, промо игри и HTML банери за марки като Rimowa, Coca-Cola, Huawei, Honor, Hewlett Packard Enterprise, Adecco, KIA и Pufies.',
+  a1='Фронтенд разработчик съм от 2015 г. В Ninja Berries и Develoca работих по сайтове, промо игри и HTML банери за марки като Huawei, Honor, Adecco, KIA и Pufies. В Abilitics правя уеб проекти за международни компании.',
   a2='Днес с Kodeva съчетавам този опит с дизайн на марки и работа директно с клиента: един човек от логото и идеята до пускането на сайта, с внимание към всеки детайл.',
   name='Kodeva се чете кодева́, с ударение накрая, както в „синева́“. Не е фамилия, а име на студио: код и Ева. Буквата d е c с една тънка черта. Махнете чертата и името става Koceva, фамилията зад студиото.', nameBtn='Махни чертата',
   cT='Да поговорим', cL='Разкажете накратко за идеята си. Отговарям до един работен ден, а първата консултация е безплатна.',
   f=['Име','Имейл','Какво ви трябва','Съобщение','Изпрати запитване'], types=['Уеб сайт','Онлайн магазин','Бизнес решение','Лого и дизайн','Още не знам'],
   subj='Запитване от сайта Kodeva', foot='Сайтове и онлайн решения.', other='en/', otherLabel='EN', base='', path=''),
- 'en': dict(title='Kodeva · websites and online solutions', desc='Kodeva designs and builds websites, online shops and business tools for small and medium businesses. 10 years of experience, projects for Rimowa, Coca-Cola, Huawei and Pufies.',
+ 'en': dict(title='Kodeva · websites and online solutions', desc='Kodeva designs and builds websites, online shops and business tools for small and medium businesses. 10 years of experience in web development.',
   skip='Skip to content', menu='Menu', nav=['Work','Services','About','Contact'], avail='Available for new projects',
   h1='Websites and online solutions <b>built with precision</b>',
   hero="I'm Evdokiya Koceva. For 10 years I have been creating digital projects, and with Kodeva (ko-de-VA) I build websites, online shops and business tools for small and medium businesses.",
@@ -41,14 +41,13 @@ T = {
   ed=[('TU Sofia','Technical University of Sofia','Bachelor in Mechanical and Instrument Engineering, Master in Engineering Logistics.'),('SoftUni','Software University','JavaScript path, UX and UI design, QA and design basics.')],
   xp=[('2015 – 2016','Ninja Berries','Front-end developer: websites, landing pages and HTML banners.'),('2016 – 2017','Develoca (Ninja Berries)','The same team as Ninja Berries under a new name. Front-end developer: WordPress, WooCommerce, promotions and games for international brands.'),('since 2017','Abilitics','Front-end developer: projects for international brands.'),('today','Kodeva','My own studio: brands, websites and online solutions from idea to launch.')],
   sk=['WordPress','WooCommerce','PHP','JavaScript','HTML & CSS','SASS / LESS','Photoshop','UX / UI design','Branding'],
-  a1='I have been a front-end developer since 2015. At Ninja Berries, Develoca and Abilitics I build websites, online shops, landing pages, promo games and HTML banners for brands such as Rimowa, Coca-Cola, Huawei, Honor, Hewlett Packard Enterprise, Adecco, KIA and Pufies.',
+  a1='I have been a front-end developer since 2015. At Ninja Berries and Develoca I worked on websites, promo games and HTML banners for brands such as Huawei, Honor, Adecco, KIA and Pufies. At Abilitics I build web projects for international companies.',
   a2='Today, with Kodeva, I combine that experience with brand design and work straight with the client: one person from the logo and the idea to the launch, with care for every detail.',
   name='Say it ko-de-VA, with the stress at the end, like the Bulgarian word sinevá (the blue of the sky). It is not a family name but a studio name: code plus Eva. The letter d is a c with one thin line. Remove the line and it reads Koceva, the family name behind the studio.', nameBtn='Remove the line',
   cT="Let's talk", cL='Tell me briefly about your idea. I reply within one working day, and the first consultation is free.',
   f=['Name','Email','What do you need','Message','Send enquiry'], types=['Website','Online shop','Business tool','Logo and design','Not sure yet'],
   subj='Enquiry from the Kodeva website', foot='Websites and online solutions.', other='../', otherLabel='BG', base='../', path='en/'),
 }
-CLIENTS = ['Rimowa','Coca-Cola','Huawei','Honor','Hewlett Packard Enterprise','Adecco','KIA','Pufies']
 WM = '<svg class="wm" viewBox="-14 -60 800 172" role="img" aria-label="Kodeva"><path d="M0 0V100M70 0C40 8 18 28 16 50C18 72 40 92 70 100"/><circle cx="160" cy="50" r="50"/><path d="M335.36 14.64A50 50 0 1 0 335.36 85.36"/><path class="st" d="M343 100L348 -44"/><path d="M463 5A50 50 0 1 0 463 95M405 50H452"/><path d="M503 0C503 62 530 96 548 100C566 96 593 62 593 0"/><path d="M633 100C633 38 660 4 678 0C696 4 723 38 723 100"/><path class="st" d="M690 -14L708 -40"/></svg>'
 ICONS = ['<path d="M6 12H58V48H6Z"/><path d="M6 20H58"/><path class="a" d="M14 30H38M14 38H30"/><path d="M24 56H40M32 48V56"/>',
  '<path d="M8 14H16L22 42H50L56 22H19"/><circle cx="26" cy="51" r="3"/><circle cx="46" cy="51" r="3"/><path class="a" d="M30 30H46"/>',
