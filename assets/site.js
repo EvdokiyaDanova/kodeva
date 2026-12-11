@@ -328,7 +328,7 @@
 			if (reel && list.length) {
 				var picks = []; list.forEach(function (p) { [p.cover].concat(p.gallery || []).filter(Boolean).slice(0, p.archive ? 1 : 5).forEach(function (g) { picks.push({ p: p, img: g }); }); });
 				reelRing = ring(reel, picks.map(function (x) { return { src: src(x.img), alt: pick(x.p, 'title') }; }), {
-					max: 820, every: 3000, caption: function (i) { var p = picks[i].p; return '<span>' + esc(p.client || '') + '</span><b>' + esc(pick(p, 'title')) + '</b><em>' + L.open + ' →</em>'; },
+					max: 820, every: 3000, caption: function (i) { var p = picks[i].p; return '<span>' + esc(p.client || '') + '</span><b>' + esc(pick(p, 'title')) + '</b><em class="lk"><span>' + L.open + '</span><i class="ax" aria-hidden="true">→</i></em>'; },
 					open: function (i) {
 						var f = reel.querySelector('.ring-item.front img');
 						lbOpen(picks.map(function (x) { return src(x.img); }), i, f, function (k) { var p = picks[k].p; return '<span>' + esc(p.client || '') + '</span><b>' + esc(pick(p, 'title')) + '</b><button type="button" class="lb-go" data-slug="' + esc(p.slug) + '">' + L.open + ' →</button>'; });

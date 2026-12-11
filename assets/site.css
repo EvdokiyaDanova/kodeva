@@ -574,3 +574,14 @@ html.a11y-contrast .dl,html.a11y-contrast .dl.o{color:#000}
 .cta:has(.dl:hover) .dl:not(:hover){opacity:.45}
 @media(prefers-reduced-motion:reduce){.dl span,.dl::before{transition:none}}
 html.a11y-contrast .dl span{color:#000}
+
+/* one hover for the sand "→" links (project caption, business card links): a glowing gold line runs under, the arrow moves on */
+.lk{position:relative;display:inline-flex;align-items:baseline;gap:8px;padding-bottom:6px;text-decoration:none!important;cursor:pointer;transition:color .25s}
+.lk::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1.5px;background:linear-gradient(90deg,var(--sand),#fff0d4 60%,rgba(255,240,212,0));box-shadow:0 0 10px rgba(226,191,138,.75);transition:width .45s cubic-bezier(.2,.8,.2,1)}
+.lk .ax{font-style:normal;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.lk:hover,.lk:focus-visible,.ring-cap:hover .lk{color:#f3d6a6}
+.lk:hover::after,.lk:focus-visible::after,.ring-cap:hover .lk::after{width:100%}
+.lk:hover .ax,.lk:focus-visible .ax,.ring-cap:hover .lk .ax{transform:translateX(6px)}
+.ring-cap{cursor:pointer}
+@media(prefers-reduced-motion:reduce){.lk::after,.lk .ax{transition:none}}
+.ring-cap .lk span{font:inherit;letter-spacing:normal;text-transform:none;color:inherit}
