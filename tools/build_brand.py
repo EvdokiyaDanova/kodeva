@@ -38,7 +38,7 @@ VARIANTS = [
 ]
 def svg(k, e, v, a, acc, fg, accent, glow):
     w = f'stroke="{fg}" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"'
-    tick_col = fg if (e == Ew and not glow) else accent   # logo 11 on light: dark accent balances the bronze d and star
+    tick_col = fg if e == Ew else accent   # logo 11: the accent takes the letter colour (ink on light, pale on dark) to balance the bronze d and star
     acc_svg = (f'<path d="{TICK if acc == "tick" else CTICK}" stroke="{tick_col}" stroke-width="5" stroke-linecap="round" fill="none"/>' if acc in ('tick', 'ctick') else
                (f'<defs><radialGradient id="g"><stop offset="0" stop-color="#fff6e6" stop-opacity=".9"/><stop offset="1" stop-color="{SAND}" stop-opacity="0"/></radialGradient></defs>'
                 f'<ellipse cx="678" cy="-28" rx="34" ry="22" fill="url(#g)"/>' if glow else '') +

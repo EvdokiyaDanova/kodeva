@@ -460,4 +460,4 @@ html.a11y-motion .scene .glint{display:none}
 
 /* logo 11 on light: the accent is dark like the letters; on dark (menu open, name box) it stays sand */
 .wm .ac,.nav.over .wm .ac{stroke:currentColor}
-body.menu-open .nav .wm .ac,.nameart .wm .ac{stroke:var(--sand)}
+body.menu-open .nav .wm .ac,.nameart .wm .ac{stroke:currentColor}
