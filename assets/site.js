@@ -81,7 +81,7 @@
 		};
 		var go = function (k, smooth) { spin.classList.toggle('free', smooth === false); ang = k * step; paint(); };
 		var by = function (d) { go(Math.round(ang / step) + d); };
-		var auto = function () { stop(); if (!still && n > 1 && o.auto !== false) timer = setInterval(function () { by(1); }, o.every || 3400); };
+		var auto = function () { stop(); if (!still && !document.documentElement.classList.contains('a11y-motion') && n > 1 && o.auto !== false) timer = setInterval(function () { by(1); }, o.every || 3400); };
 		var stop = function () { clearInterval(timer); timer = null; };
 		host.addEventListener('click', function (e) {
 			var b = e.target.closest('.ring-btn'); if (b) { by(+b.getAttribute('data-d')); auto(); return; }

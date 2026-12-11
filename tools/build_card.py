@@ -63,9 +63,12 @@ for lg, t in T.items():
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jura:wght@300;400;600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{b}assets/card.css?v={ver("card.css")}">
+<link rel="stylesheet" href="{b}assets/a11y.css?v={ver("a11y.css")}">
+<script>try{{var a=JSON.parse(localStorage.getItem("kA11y"))||{{}};["contrast","font","links","space","motion"].forEach(function(k){{a[k]&&document.documentElement.classList.add("a11y-"+k)}});a.size&&document.documentElement.classList.add("a11y-z"+a.size)}}catch(e){{}}</script>
 <script>window.KC={{url:{url!r},name:{t['name']!r},role:{t['role']!r},org:'Kodeva',email:{EMAIL!r},phone:{PHONE!r},site:{SITE!r},li:{LINKEDIN!r},copied:{t['copied']!r}}};</script>
 <script defer src="{b}assets/card.js?v={ver("card.js")}"></script>
 <script defer src="{b}assets/contact-sheet.js?v={ver("contact-sheet.js")}"></script>
+<script defer src="{b}assets/a11y.js?v={ver("a11y.js")}"></script>
 </head>
 <body class="kc">
 <svg class="sky" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle class="sun" cx="1080" cy="560" r="150"/><circle class="orbit" cx="1080" cy="560" r="150" pathLength="100"/><path class="d1" d="M0 640C220 560 420 600 640 660S1080 720 1440 600V900H0Z"/><path class="d2" d="M0 760C260 690 520 720 760 780S1180 820 1440 740V900H0Z"/></svg>

@@ -93,10 +93,13 @@ for lg, t in T.items():
 <link rel="icon" type="image/svg+xml" href="{b}assets/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jura:wght@300;400;600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jura:wght@300;400;500;600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{b}assets/site.css?v={ver("site.css")}">
+<link rel="stylesheet" href="{b}assets/a11y.css?v={ver("a11y.css")}">
+<script>try{{var a=JSON.parse(localStorage.getItem("kA11y"))||{{}};["contrast","font","links","space","motion"].forEach(function(k){{a[k]&&document.documentElement.classList.add("a11y-"+k)}});a.size&&document.documentElement.classList.add("a11y-z"+a.size)}}catch(e){{}}</script>
 <script defer src="{b}assets/site.js?v={ver("site.js")}"></script>
 <script defer src="{b}assets/contact-sheet.js?v={ver("contact-sheet.js")}"></script>
+<script defer src="{b}assets/a11y.js?v={ver("a11y.js")}"></script>
 </head>
 <body>
 <a class="skip" href="#main">{e(t['skip'])}</a>

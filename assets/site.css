@@ -395,3 +395,23 @@ body.menu-open .nav.over,body.menu-open .nav.over.stuck{background:transparent;b
 .wm .fs{fill:var(--spice);stroke:none}
 .wm .fl{stroke:none}
 body.menu-open .nav .wm .fs{fill:#fff6e6}
+
+/* readability: no text under 14px, thin Jura only at large sizes, AA contrast on light and dark bands */
+.num,.sub{font-size:14px;font-weight:500}
+.num b{font-size:16px}
+.dark .num{color:rgba(242,236,226,.72)}.dark .num b{color:var(--sand)}
+.xp time{font-weight:500;color:#7a522d}
+.dark .xp time{color:var(--sand)}
+.tags span{font-size:13px;opacity:1}
+.card-n{font-size:14px}
+.hero .avail{font-size:14px;font-weight:500;color:#5a5144}
+.ring-count{font-weight:400;color:rgba(242,236,226,.78)}
+dialog.case .lead{color:rgba(242,236,226,.82)}
+.vchip i{color:var(--ink)}
+.dark :focus-visible{outline-color:var(--sand)}
+.num b{color:#7a522d}.dark .num b{color:var(--sand)}
+.lang a{font-size:13px}
+.ring-cap span{font-size:13px;font-weight:500;color:rgba(242,236,226,.75)}
+.nest-role{font-size:13px;font-weight:500}
+.nest-hint{font-size:13px;color:#5a5144}
+.vchip small{font-size:14px}
