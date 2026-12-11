@@ -14,7 +14,7 @@ def ver(n):
     p=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','assets',n)
     return _h.md5(open(p,'rb').read()).hexdigest()[:8]
 MONO = '<svg class="mono" viewBox="0 0 100 100" aria-hidden="true"><path d="M8 50L50 6L92 50L50 94Z"/><path d="M50 6V94"/><path d="M50 28A22 22 0 0 0 50 72"/><path class="hi" d="M50 28A22 22 0 0 1 50 72"/><path d="M71 30C60 35 52.5 42 51 50C52.5 58 60 65 71 70"/></svg>'
-WM = '<svg class="wm" viewBox="-14 -60 800 172" role="img" aria-label="Kodeva"><defs><radialGradient id="gw"><stop offset="0" stop-color="#fff6e6" stop-opacity=".85"/><stop offset="1" stop-color="#d2b48c" stop-opacity="0"/></radialGradient><linearGradient id="lw" x1="0" x2="1"><stop offset="0" stop-color="#d2b48c" stop-opacity="0"/><stop offset=".5" stop-color="#fff6e6" stop-opacity=".95"/><stop offset="1" stop-color="#d2b48c" stop-opacity="0"/></linearGradient></defs><path d="M0 0V100M70 0C40 8 18 28 16 50C18 72 40 92 70 100"/><circle cx="160" cy="50" r="50"/><path d="M335.36 14.64A50 50 0 1 0 335.36 85.36"/><path d="M463 5A50 50 0 1 0 463 95"/><path d="M503 0C503 62 530 96 548 100C566 96 593 62 593 0"/><path d="M633 100C633 38 660 4 678 0C696 4 723 38 723 100"/><ellipse class="fl" cx="428" cy="50" rx="95" ry="11" fill="url(#gw)"/><rect class="fl" x="236" y="49.2" width="384" height="1.6" fill="url(#lw)"/><path class="fs" d="M428 37C429 47.8 429 47.8 506 50C429 52.2 429 52.2 428 63C427 52.2 427 52.2 350 50C427 47.8 427 47.8 428 37Z"/><path class="st" d="M343 100L348 -44"/><path class="st ac" d="M671 -14L689 -40"/></svg>'
+WM = '<svg class="wm" viewBox="-14 -60 800 172" role="img" aria-label="Kodevá"><defs><radialGradient id="gw"><stop offset="0" stop-color="#fff6e6" stop-opacity=".85"/><stop offset="1" stop-color="#d2b48c" stop-opacity="0"/></radialGradient><linearGradient id="lw" x1="0" x2="1"><stop offset="0" stop-color="#d2b48c" stop-opacity="0"/><stop offset=".5" stop-color="#fff6e6" stop-opacity=".95"/><stop offset="1" stop-color="#d2b48c" stop-opacity="0"/></linearGradient></defs><path d="M0 0V100M70 0C40 8 18 28 16 50C18 72 40 92 70 100"/><circle cx="160" cy="50" r="50"/><path d="M335.36 14.64A50 50 0 1 0 335.36 85.36"/><path d="M463 5A50 50 0 1 0 463 95"/><path d="M503 0C503 62 530 96 548 100C566 96 593 62 593 0"/><path d="M633 100C633 38 660 4 678 0C696 4 723 38 723 100"/><ellipse class="fl" cx="428" cy="50" rx="95" ry="11" fill="url(#gw)"/><rect class="fl" x="236" y="49.2" width="384" height="1.6" fill="url(#lw)"/><path class="fs" d="M428 37C429 47.8 429 47.8 506 50C429 52.2 429 52.2 428 63C427 52.2 427 52.2 350 50C427 47.8 427 47.8 428 37Z"/><path class="st" d="M343 100L348 -44"/><path class="st ac" d="M671 -14L689 -40"/></svg>'
 I = {
  'mail': '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>',
  'web': '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg>',
@@ -27,14 +27,14 @@ I = {
  'copy': '<svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>',
 }
 T = {
- 'bg': dict(path='vizitka/', base='../', home='../', name='Евдокия Коцева', motto='Всяка линия има смисъл.', role='Уеб дизайнер и фронтенд разработчик', studio='Kodeva · сайтове и онлайн решения',
+ 'bg': dict(path='vizitka/', base='../', home='../', name='Евдокия Коцева', motto='Всяка линия има смисъл.', role='Уеб дизайнер и фронтенд разработчик', studio='Kodevá · сайтове и онлайн решения',
    slogan='Сайтове и онлайн решения, изградени с прецизност', turn='Докоснете картата, за да я обърнете', scan='Сканирайте', save='Запази в контактите', share='Сподели', qr='QR код',
    copy='Копирай линка', copied='Линкът е копиран', close='Затвори', shareT='Сподели визитката', qrT='Сканирайте с телефона', site='Сайт', mail='Имейл', tel='Телефон', li='LinkedIn',
-   title='Евдокия Коцева · Kodeva – електронна визитка', desc='Електронна визитка на Евдокия Коцева, Kodeva: сайтове, онлайн магазини, лого и брандинг.', back='Към сайта', other='en/vizitka/'),
- 'en': dict(path='en/vizitka/', base='../../', home='../', name='Evdokiya Koceva', motto='Every line has a purpose.', role='Web designer and front-end developer', studio='Kodeva · websites and online solutions',
+   title='Евдокия Коцева · Kodevá – електронна визитка', desc='Електронна визитка на Евдокия Коцева, Kodevá: сайтове, онлайн магазини, лого и брандинг.', back='Към сайта', other='en/vizitka/'),
+ 'en': dict(path='en/vizitka/', base='../../', home='../', name='Evdokiya Koceva', motto='Every line has a purpose.', role='Web designer and front-end developer', studio='Kodevá · websites and online solutions',
    slogan='Websites and online solutions built with precision', turn='Tap the card to turn it over', scan='Scan me', save='Save to contacts', share='Share', qr='QR code',
    copy='Copy link', copied='Link copied', close='Close', shareT='Share this card', qrT='Scan with your phone', site='Website', mail='Email', tel='Phone', li='LinkedIn',
-   title='Evdokiya Koceva · Kodeva – digital business card', desc='Digital business card of Evdokiya Koceva, Kodeva: websites, online shops, logos and branding.', back='To the website', other='vizitka/'),
+   title='Evdokiya Koceva · Kodevá – digital business card', desc='Digital business card of Evdokiya Koceva, Kodevá: websites, online shops, logos and branding.', back='To the website', other='vizitka/'),
 }
 def qr(url, name):
     img = qrcode.make(url, image_factory=qrcode.image.svg.SvgPathImage, border=0, box_size=10, error_correction=qrcode.constants.ERROR_CORRECT_M)
@@ -68,7 +68,7 @@ for lg, t in T.items():
 <link rel="stylesheet" href="{b}assets/card.css?v={ver("card.css")}">
 <link rel="stylesheet" href="{b}assets/a11y.css?v={ver("a11y.css")}">
 <script>try{{var a=JSON.parse(localStorage.getItem("kA11y"))||{{}};["contrast","font","links","space","motion","speak"].forEach(function(k){{a[k]&&document.documentElement.classList.add("a11y-"+k)}});a.size&&document.documentElement.classList.add("a11y-z"+a.size)}}catch(e){{}}</script>
-<script>window.KC={{url:{url!r},name:{t['name']!r},role:{t['role']!r},org:'Kodeva',email:{EMAIL!r},phone:{PHONE!r},site:{SITE!r},li:{LINKEDIN!r},copied:{t['copied']!r}}};</script>
+<script>window.KC={{url:{url!r},name:{t['name']!r},role:{t['role']!r},org:'Kodevá',email:{EMAIL!r},phone:{PHONE!r},site:{SITE!r},li:{LINKEDIN!r},copied:{t['copied']!r}}};</script>
 <script defer src="{b}assets/card.js?v={ver("card.js")}"></script>
 <script defer src="{b}assets/contact-sheet.js?v={ver("contact-sheet.js")}"></script>
 <script defer src="{b}assets/consent.js?v={ver("consent.js")}" data-ga="{GA}"></script>
@@ -91,7 +91,7 @@ for lg, t in T.items():
     <p class="hint">{e(t['turn'])}</p>
   </div>
   <div class="mid">
-    <p class="kick">Kodeva</p>
+    <p class="kick">Kodevá</p>
     <h1>{e(t['name'])}</h1>
     <p class="role">{e(t['role'])}</p>
     <p class="slogan">{e(t['slogan'])}</p>

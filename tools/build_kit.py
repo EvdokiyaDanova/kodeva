@@ -53,7 +53,7 @@ for n, s in MONOS.items(): W(os.path.join(D['mono'], n), s)
 for n in ('kodeva-vizitka-bg.pdf', 'kodeva-vizitka-en.pdf'):
     shutil.copy(os.path.join(ROOT, 'brand/print', n), D['card'])
 shutil.copy(os.path.join(ROOT, 'brand/print/preview.png'), os.path.join(D['card'], 'kodeva-vizitka-pregled.png'))
-W(os.path.join(D['card'], 'Как да се печатат.txt'), '''Kodeva - визитки за печат
+W(os.path.join(D['card'], 'Как да се печатат.txt'), '''Kodevá - визитки за печат
 
 kodeva-vizitka-bg.pdf  - български (стр. 1 лице, стр. 2 гръб)
 kodeva-vizitka-en.pdf  - английски (стр. 1 лице, стр. 2 гръб)
@@ -96,7 +96,7 @@ figcaption{{margin-top:18px;font:500 13px Jura;letter-spacing:.14em;text-transfo
 ul.rules{{margin:0;padding-left:20px}}ul.rules li{{margin:6px 0}}
 .dune{{height:130px;border-radius:22px;background:linear-gradient(#f1ebe1,#dccdb7);position:relative;overflow:hidden}}
 </style></head><body>
-<section class="pg"><div class="kick"><b>00</b>Дизайн система</div><h1>Kodeva<br><b>визуален език</b></h1>
+<section class="pg"><div class="kick"><b>00</b>Дизайн система</div><h1>Kodevá<br><b>визуален език</b></h1>
 <p class="lead">Тънки линии, пясъчни тонове и много въздух. Пустинна нощ, вдъхновена от дюните: топъл пясък, маслинен камък и бронзови акценти.</p>
 <div class="grid g2" style="margin-top:40px">{cell(LOGOS['kodeva-logo-cvetno-za-svetal-fon.svg'], '#f2ece2', 'Лого · светъл фон')}{cell(LOGOS['kodeva-logo-cvetno-za-tamen-fon.svg'], '#2f2c25;color:#f2ece2', 'Лого · тъмен фон')}</div></section>
 
@@ -104,7 +104,7 @@ ul.rules{{margin:0;padding-left:20px}}ul.rules li{{margin:6px 0}}
 <div class="grid g2">{cell(LOGOS['kodeva-logo-cherno.svg'], '#ffffff', 'Черно · за едноцветен печат')}{cell(LOGOS['kodeva-logo-byalo.svg'], '#111;color:#fff', 'Бяло · върху снимки и тъмно')}</div>
 <div class="grid g5" style="margin-top:22px">
 {''.join(f'<figure style="background:{bg};padding:28px"><div class="art" style="height:130px;display:grid;place-items:center">{MONOS[n].replace("<svg ", "<svg style=height:120px;width:auto ")}</div><figcaption>{t}</figcaption></figure>' for n, bg, t in [('kodeva-monogram-cvetno-za-svetal-fon.svg', '#f2ece2', 'Монограм · светло'), ('kodeva-monogram-cvetno-za-tamen-fon.svg', '#2f2c25;color:#f2ece2', 'Монограм · тъмно'), ('kodeva-monogram-cherno.svg', '#fff', 'Черно'), ('kodeva-monogram-byalo.svg', '#111;color:#fff', 'Бяло'), ('kodeva-ikonka-tamna.svg', '#ebe3d6', 'Иконка за приложение')])}</div>
-<div class="grid g2" style="margin-top:30px"><div><div class="lab">Име</div><p>Kodeva се чете <b>кодева́</b>, с ударение накрая. Код + Ева. Буквата d е c с една тънка черта: махнете чертата и името става Koceva.</p></div>
+<div class="grid g2" style="margin-top:30px"><div><div class="lab">Име</div><p>Kodevá се чете <b>кодева́</b>, с ударение накрая. Код + Ева. Буквата d е c с една тънка черта: махнете чертата и името става Koceva.</p></div>
 <div><div class="lab">Правила</div><ul class="rules"><li>Около логото оставяйте празно поле поне колкото височината на буквата o.</li><li>Логото не се разтяга, завърта и не се оцветява в други цветове.</li><li>Под 120 px ширина ползвайте монограма вместо цялото лого.</li></ul></div></div></section>
 
 <section class="pg"><div class="kick"><b>02</b>Цветове</div><h2>Палитра „Дюна“</h2>
@@ -127,7 +127,7 @@ ul.rules{{margin:0;padding-left:20px}}ul.rules li{{margin:6px 0}}
 </body></html>'''
 
 ALL = f'''<!DOCTYPE html><html><head><meta charset="utf-8">{FONTS}<style>body{{margin:0;background:#1f1d18;color:#d2b48c;font:500 20px Jura;padding:50px 60px;width:1800px}}h1{{font:400 26px Jura;letter-spacing:.2em;margin:0 0 24px}}h2{{font:400 18px Jura;letter-spacing:.2em;margin:40px 0 14px;opacity:.8}}img{{display:block;width:100%;border-radius:14px}}</style></head><body>
-<h1>KODEVA · ВСИЧКИ ЛОГА И МОНОГРАМИ</h1><h2>ЛОГА 1–11 (НА САЙТА Е № 11)</h2><img src="file:///{ROOT.replace(os.sep, '/')}/brand/logos.png"><h2>МОНОГРАМИ (НА САЙТА Е m4)</h2><img src="file:///{ROOT.replace(os.sep, '/')}/brand/icons.png"></body></html>'''
+<h1>KODEVÁ · ВСИЧКИ ЛОГА И МОНОГРАМИ</h1><h2>ЛОГА 1–11 (НА САЙТА Е № 11)</h2><img src="file:///{ROOT.replace(os.sep, '/')}/brand/logos.png"><h2>МОНОГРАМИ (НА САЙТА Е m4)</h2><img src="file:///{ROOT.replace(os.sep, '/')}/brand/icons.png"></body></html>'''
 
 class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass

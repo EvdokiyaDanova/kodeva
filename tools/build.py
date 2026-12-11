@@ -20,7 +20,7 @@ def _tx(lg):
 T = {lg: _tx(lg) for lg in ('bg', 'en')}
 def wm(i):
     # logo 11: arches, Dune-style wide flare as the middle of the E, accent centred over the A
-    return ('<svg class="wm" viewBox="-14 -60 800 172" role="img" aria-label="Kodeva">'
+    return ('<svg class="wm" viewBox="-14 -60 800 172" role="img" aria-label="Kodevá">'
             '<defs><radialGradient id="gw%s"><stop offset="0" stop-color="#d2b48c" stop-opacity=".45"/><stop offset="1" stop-color="#d2b48c" stop-opacity="0"/></radialGradient>'
             '<linearGradient id="lw%s" x1="0" x2="1"><stop offset="0" stop-color="#9a6a40" stop-opacity="0"/><stop offset=".5" stop-color="#9a6a40" stop-opacity=".9"/><stop offset="1" stop-color="#9a6a40" stop-opacity="0"/></linearGradient></defs>'
             '<path d="M0 0V100M70 0C40 8 18 28 16 50C18 72 40 92 70 100"/><circle cx="160" cy="50" r="50"/><path d="M335.36 14.64A50 50 0 1 0 335.36 85.36"/>'
@@ -43,7 +43,7 @@ SERVICES = {'bg': ['Изработка на сайтове', 'Изработка
                    'Design system', 'Banners and marketing materials', 'Business cards and print design', 'Business tools and automation']}
 def ldjson(lg, t):
     url = SITE + t['path']
-    biz = {'@type': 'ProfessionalService', '@id': SITE + '#kodeva', 'name': 'Kodeva', 'url': url, 'logo': SITE + 'assets/favicon.svg', 'image': SITE + 'images/og-kodeva.jpg',
+    biz = {'@type': 'ProfessionalService', '@id': SITE + '#kodeva', 'name': 'Kodevá', 'alternateName': 'Kodeva', 'url': url, 'logo': SITE + 'assets/favicon.svg', 'image': SITE + 'images/og-kodeva.jpg',
            'description': t['desc'], 'email': EMAIL, 'telephone': PHONE, 'priceRange': '$$', 'areaServed': [{'@type': 'Country', 'name': 'Bulgaria'}, 'Europe'],
            'address': {'@type': 'PostalAddress', 'addressCountry': 'BG'}, 'availableLanguage': ['bg', 'en'], 'sameAs': [LINKEDIN],
            'founder': {'@type': 'Person', '@id': SITE + '#evdokiya', 'name': 'Евдокия Коцева' if lg == 'bg' else 'Evdokiya Koceva',
@@ -55,7 +55,7 @@ def ldjson(lg, t):
              'image': SITE + p['cover'] if p.get('cover') else None, 'creator': {'@id': SITE + '#evdokiya'}} for p in _PROJ if p.get('slug')]
     for w in work:
         if not w['image']: del w['image']
-    site = {'@type': 'WebSite', '@id': SITE + '#site', 'url': SITE, 'name': 'Kodeva', 'inLanguage': ['bg', 'en'], 'publisher': {'@id': SITE + '#kodeva'}}
+    site = {'@type': 'WebSite', '@id': SITE + '#site', 'url': SITE, 'name': 'Kodevá', 'inLanguage': ['bg', 'en'], 'publisher': {'@id': SITE + '#kodeva'}}
     page = {'@type': 'WebPage', 'url': url, 'name': t['title'], 'description': t['desc'], 'inLanguage': lg, 'isPartOf': {'@id': SITE + '#site'}, 'about': {'@id': SITE + '#kodeva'},
             'hasPart': work}
     return _json.dumps({'@context': 'https://schema.org', '@graph': [biz, site, page]}, ensure_ascii=False).replace('</', '<\\/')
@@ -93,7 +93,7 @@ for lg, t in T.items():
 <meta property="og:image" content="{SITE}images/og-kodeva.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:site_name" content="Kodeva">
+<meta property="og:site_name" content="Kodevá">
 <meta property="og:locale" content="{'bg_BG' if lg=='bg' else 'en_GB'}">
 <meta property="og:locale:alternate" content="{'en_GB' if lg=='bg' else 'bg_BG'}">
 <meta name="twitter:card" content="summary_large_image">
@@ -117,7 +117,7 @@ for lg, t in T.items():
 <body>
 <a class="skip" href="#main">{e(t['skip'])}</a>
 <header class="nav over"><div class="in">
-  <a class="logo" href="{b}{'en/' if lg=='en' else ''}" aria-label="Kodeva">{wm('h')}</a>
+  <a class="logo" href="{b}{'en/' if lg=='en' else ''}" aria-label="Kodevá">{wm('h')}</a>
   <div class="nav-r">{langs.replace('class="lang"','class="lang hlang"').replace('aria-label="Language"','aria-label="Language switch"')}
   <button class="menu" id="menu" aria-expanded="false" aria-controls="links"><span class="mi" aria-hidden="true"><i></i><i></i></span><span class="ml">{e(t['menu'])}</span></button></div>
   <div class="links" id="links">
@@ -128,6 +128,7 @@ for lg, t in T.items():
 </div></header>
 <main id="main">
 <section class="hero" id="top">
+  <span class="avail avail-top">{e(t['avail'])}</span>
   <svg class="scene" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
     <defs>
       <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1ebe1"/><stop offset=".6" stop-color="#e8ddcd"/><stop offset="1" stop-color="#dccdb7"/></linearGradient>
@@ -206,7 +207,7 @@ for lg, t in T.items():
 <dialog class="case" id="case" aria-label="{e(t['work'])}"></dialog>
 <dialog class="lb" id="lb" aria-label="{e(t['work'])}"></dialog>
 <footer class="foot"><div class="in">
-  <span>© 2026 Kodeva. {e(t['foot'])}</span>
+  <span>© 2026 Kodevá. {e(t['foot'])}</span>
   <a href="mailto:{EMAIL}">{EMAIL}</a>
   <a class="lk" href="{b}{'en/' if lg=='en' else ''}vizitka/"><span>{e(t['cardLink'])}</span><i class="ax" aria-hidden="true">→</i></a>
   <img src="{b}assets/favicon.svg" alt="" width="40" height="40">

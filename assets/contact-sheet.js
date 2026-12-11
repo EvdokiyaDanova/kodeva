@@ -4,8 +4,8 @@
 (function () {
 	var bg = document.documentElement.lang !== 'en';
 	var T = bg
-		? { call: 'Обади се', mail: 'Пиши имейл', gmail: 'Пиши в Gmail', share: 'Сподели', copy: 'Копирай', copied: 'Копирано', close: 'Затвори', back: 'Назад', tel: 'Телефон', email: 'Имейл', shareT: 'Сподели контакта', more: 'Още', sms: 'SMS', name: 'Евдокия Коцева · Kodeva' }
-		: { call: 'Call', mail: 'Write an email', gmail: 'Write in Gmail', share: 'Share', copy: 'Copy', copied: 'Copied', close: 'Close', back: 'Back', tel: 'Phone', email: 'Email', shareT: 'Share the contact', more: 'More', sms: 'SMS', name: 'Evdokiya Kotseva · Kodeva' };
+		? { call: 'Обади се', mail: 'Пиши имейл', gmail: 'Пиши в Gmail', share: 'Сподели', copy: 'Копирай', copied: 'Копирано', close: 'Затвори', back: 'Назад', tel: 'Телефон', email: 'Имейл', shareT: 'Сподели контакта', more: 'Още', sms: 'SMS', name: 'Евдокия Коцева · Kodevá' }
+		: { call: 'Call', mail: 'Write an email', gmail: 'Write in Gmail', share: 'Share', copy: 'Copy', copied: 'Copied', close: 'Close', back: 'Back', tel: 'Phone', email: 'Email', shareT: 'Share the contact', more: 'More', sms: 'SMS', name: 'Evdokiya Kotseva · Kodevá' };
 	var mobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 	var css = '.cs{margin:auto auto 0;width:min(460px,100%);max-width:100%;padding:0;border:0;border-radius:26px 26px 0 0;background:radial-gradient(120% 70% at 100% 110%,rgba(154,106,64,.38),transparent 60%),linear-gradient(160deg,#3a362c,#25231d 70%);color:#f2ece2;font:16px/1.4 Manrope,system-ui,sans-serif;box-shadow:0 -20px 60px rgba(0,0,0,.4),inset 0 0 0 1px rgba(210,180,140,.28);overflow:hidden}' +
 		'.cs::backdrop{background:rgba(22,20,16,.62);backdrop-filter:blur(4px)}' +

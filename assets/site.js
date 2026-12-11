@@ -361,4 +361,18 @@
 			.catch(function () { show(L.fail, 'bad'); })
 			.then(function () { btn.disabled = false; });
 	});
+
+	/* back to top: round arrow button, shows after the first screen */
+	(function () {
+		var en = document.documentElement.lang === 'en';
+		var b = document.createElement('button'); b.type = 'button'; b.className = 'to-top'; b.setAttribute('aria-label', en ? 'Back to top' : 'Към началото');
+		b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12L12 5L19 12"/></svg>';
+		document.body.appendChild(b);
+		var tick = false, upd = function () { tick = false; b.classList.toggle('on', scrollY > innerHeight * .9); };
+		addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true }); upd();
+		b.addEventListener('click', function () {
+			scrollTo({ top: 0, behavior: calm() ? 'auto' : 'smooth' });
+			var t = document.getElementById('top') || document.body; if (t) { t.setAttribute('tabindex', '-1'); t.focus({ preventScroll: true }); }
+		});
+	})();
 })();
