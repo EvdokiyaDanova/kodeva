@@ -98,3 +98,8 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke
 .back::after{animation-delay:5s}
 @keyframes cardSheen{0%{transform:translateX(-160%) skewX(-18deg)}22%,100%{transform:translateX(380%) skewX(-18deg)}}
 @media(prefers-reduced-motion:reduce){.face::after{animation:none;display:none}}
+
+/* a gold line running round the sun behind the buttons */
+.sky .orbit{fill:none;stroke:var(--sand);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:22 78;filter:drop-shadow(0 0 6px rgba(255,230,190,.8));animation:orbit 6s linear infinite}
+@keyframes orbit{to{stroke-dashoffset:-100}}
+@media(prefers-reduced-motion:reduce){.sky .orbit{animation:none;stroke-dasharray:none;opacity:.5}}

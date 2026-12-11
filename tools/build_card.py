@@ -68,7 +68,7 @@ for lg, t in T.items():
 <script defer src="{b}assets/contact-sheet.js?v={ver("contact-sheet.js")}"></script>
 </head>
 <body class="kc">
-<svg class="sky" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle class="sun" cx="1080" cy="560" r="150"/><path class="d1" d="M0 640C220 560 420 600 640 660S1080 720 1440 600V900H0Z"/><path class="d2" d="M0 760C260 690 520 720 760 780S1180 820 1440 740V900H0Z"/></svg>
+<svg class="sky" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle class="sun" cx="1080" cy="560" r="150"/><circle class="orbit" cx="1080" cy="560" r="150" pathLength="100"/><path class="d1" d="M0 640C220 560 420 600 640 660S1080 720 1440 600V900H0Z"/><path class="d2" d="M0 760C260 690 520 720 760 780S1180 820 1440 740V900H0Z"/></svg>
 <header class="top"><a class="home" href="{b}{'en/' if lg=='en' else ''}" aria-label="{e(t['back'])}">{WM}</a>{langs}<a class="x" href="{b}{'en/' if lg=='en' else ''}" data-exit aria-label="{e(t['back'])}">{I['x']}</a></header>
 <main class="main">
   <div class="left">
