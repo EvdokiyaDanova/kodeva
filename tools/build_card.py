@@ -65,6 +65,7 @@ for lg, t in T.items():
 <link rel="stylesheet" href="{b}assets/card.css?v={ver("card.css")}">
 <script>window.KC={{url:{url!r},name:{t['name']!r},role:{t['role']!r},org:'Kodeva',email:{EMAIL!r},phone:{PHONE!r},site:{SITE!r},li:{LINKEDIN!r},copied:{t['copied']!r}}};</script>
 <script defer src="{b}assets/card.js?v={ver("card.js")}"></script>
+<script defer src="{b}assets/contact-sheet.js?v={ver("contact-sheet.js")}"></script>
 </head>
 <body class="kc">
 <svg class="sky" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle class="sun" cx="1080" cy="560" r="150"/><path class="d1" d="M0 640C220 560 420 600 640 660S1080 720 1440 600V900H0Z"/><path class="d2" d="M0 760C260 690 520 720 760 780S1180 820 1440 740V900H0Z"/></svg>

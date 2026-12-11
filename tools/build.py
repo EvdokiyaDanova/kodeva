@@ -87,6 +87,7 @@ for lg, t in T.items():
 <link href="https://fonts.googleapis.com/css2?family=Jura:wght@300;400;600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{b}assets/site.css?v={ver("site.css")}">
 <script defer src="{b}assets/site.js?v={ver("site.js")}"></script>
+<script defer src="{b}assets/contact-sheet.js?v={ver("contact-sheet.js")}"></script>
 </head>
 <body>
 <a class="skip" href="#main">{e(t['skip'])}</a>
