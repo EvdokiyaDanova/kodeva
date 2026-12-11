@@ -557,3 +557,20 @@ html.a11y-contrast .dl,html.a11y-contrast .dl.o{color:#000}
 .dl.o{color:var(--ink)}
 .dl span{text-shadow:0 0 12px rgba(244,239,230,.9)}
 .dl{backdrop-filter:none}
+
+/* hero links like the menu: small number, light Jura word; on hover the word turns bronze and slides, a glowing gold line runs under it, the other link dims */
+.hero .cta{gap:6px 30px}
+.dl{gap:12px;align-items:baseline;padding:10px 20px 16px;font:300 clamp(20px,2vw,26px)/1.1 Jura,sans-serif;letter-spacing:.04em;text-transform:none;color:var(--ink);transition:opacity .35s}
+.dl.f,.dl.o{font-weight:400;color:var(--ink)}
+.dl small{font:500 12px/1 Jura,sans-serif;letter-spacing:.2em;color:#7a522d;transform:translateY(-.5em)}
+.dl span{display:inline-block;transition:transform .35s cubic-bezier(.2,.8,.2,1),color .25s}
+.dl i{display:none}
+.dl::after{display:none}
+.dl::before{left:12px!important;right:auto!important;width:0;bottom:8px;height:1.5px!important;background:linear-gradient(90deg,var(--spice),#e8c48c 60%,transparent)!important;box-shadow:0 0 10px rgba(226,191,138,.8);transform:none!important;transition:width .45s cubic-bezier(.2,.8,.2,1)}
+.dl.f::before{width:34px}
+.dl:hover::before,.dl:focus-visible::before{width:calc(100% - 24px)}
+.dl:hover span,.dl:focus-visible span{transform:translateX(10px);color:#7a522d}
+.dl:hover small{color:var(--ink)}
+.cta:has(.dl:hover) .dl:not(:hover){opacity:.45}
+@media(prefers-reduced-motion:reduce){.dl span,.dl::before{transition:none}}
+html.a11y-contrast .dl span{color:#000}
