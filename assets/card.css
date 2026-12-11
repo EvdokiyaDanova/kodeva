@@ -90,3 +90,5 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke
 /* button labels stay on one line */
 .act{white-space:nowrap;justify-content:center;padding:0 16px;font-size:clamp(13px,1.15vw,16px)}
 .act svg{flex:none}
+
+.wm .fs{fill:#fff6e6;stroke:none}.wm .fl{stroke:none}

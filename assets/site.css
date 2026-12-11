@@ -390,3 +390,8 @@ dialog.case::backdrop{background:rgba(22,20,16,.94);-webkit-backdrop-filter:blur
 .nav.over.stuck{background:rgba(242,236,226,.88);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(43,39,32,.1);padding-block:calc(8px + env(safe-area-inset-top,0px)) 8px}
 body.menu-open .nav.over,body.menu-open .nav.over.stuck{background:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;transition:none}
 @media(min-width:861px){.links>a,.nav.over .links>a{font-size:clamp(44px,5.4vw,76px)}.links,.links.open,.nav.over .links.open{padding:120px 12vw 30vh}}
+
+/* logo 11: Dune flare in the E */
+.wm .fs{fill:var(--spice);stroke:none}
+.wm .fl{stroke:none}
+body.menu-open .nav .wm .fs{fill:#fff6e6}

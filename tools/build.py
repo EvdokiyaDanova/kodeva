@@ -48,7 +48,16 @@ T = {
   f=['Name','Email','What do you need','Message','Send enquiry'], types=['Website','Online shop','Business tool','Logo and design','Not sure yet'],
   subj='Enquiry from the Kodeva website', foot='Websites and online solutions.', other='../', otherLabel='BG', base='../', path='en/'),
 }
-WM = '<svg class="wm" viewBox="-14 -60 800 172" role="img" aria-label="Kodeva"><path d="M0 0V100M70 0C40 8 18 28 16 50C18 72 40 92 70 100"/><circle cx="160" cy="50" r="50"/><path d="M335.36 14.64A50 50 0 1 0 335.36 85.36"/><path class="st" d="M343 100L348 -44"/><path d="M463 5A50 50 0 1 0 463 95M405 50H452"/><path d="M503 0C503 62 530 96 548 100C566 96 593 62 593 0"/><path d="M633 100C633 38 660 4 678 0C696 4 723 38 723 100"/><path class="st" d="M690 -14L708 -40"/></svg>'
+def wm(i):
+    # logo 11: arches, Dune-style wide flare as the middle of the E, accent centred over the A
+    return ('<svg class="wm" viewBox="-14 -60 800 172" role="img" aria-label="Kodeva">'
+            '<defs><radialGradient id="gw%s"><stop offset="0" stop-color="#d2b48c" stop-opacity=".45"/><stop offset="1" stop-color="#d2b48c" stop-opacity="0"/></radialGradient>'
+            '<linearGradient id="lw%s" x1="0" x2="1"><stop offset="0" stop-color="#9a6a40" stop-opacity="0"/><stop offset=".5" stop-color="#9a6a40" stop-opacity=".9"/><stop offset="1" stop-color="#9a6a40" stop-opacity="0"/></linearGradient></defs>'
+            '<path d="M0 0V100M70 0C40 8 18 28 16 50C18 72 40 92 70 100"/><circle cx="160" cy="50" r="50"/><path d="M335.36 14.64A50 50 0 1 0 335.36 85.36"/>'
+            '<path d="M463 5A50 50 0 1 0 463 95"/><path d="M503 0C503 62 530 96 548 100C566 96 593 62 593 0"/><path d="M633 100C633 38 660 4 678 0C696 4 723 38 723 100"/>'
+            '<ellipse class="fl" cx="428" cy="50" rx="95" ry="11" fill="url(#gw%s)"/><rect class="fl" x="236" y="49.2" width="384" height="1.6" fill="url(#lw%s)"/>'
+            '<path class="fs" d="M428 37C429 48.8 429 48.8 506 50C429 51.2 429 51.2 428 63C427 51.2 427 51.2 350 50C427 48.8 427 48.8 428 37Z"/>'
+            '<path class="st" d="M343 100L348 -44"/><path class="st" d="M671 -14L689 -40"/></svg>') % (i, i, i, i)
 ICONS = ['<path d="M6 12H58V48H6Z"/><path d="M6 20H58"/><path class="a" d="M14 30H38M14 38H30"/><path d="M24 56H40M32 48V56"/>',
  '<path d="M8 14H16L22 42H50L56 22H19"/><circle cx="26" cy="51" r="3"/><circle cx="46" cy="51" r="3"/><path class="a" d="M30 30H46"/>',
  '<circle cx="32" cy="32" r="22"/><path class="a" d="M32 18V32L42 38"/><path d="M32 6V10M32 54V58M6 32H10M54 32H58"/>',
@@ -92,7 +101,7 @@ for lg, t in T.items():
 <body>
 <a class="skip" href="#main">{e(t['skip'])}</a>
 <header class="nav over"><div class="in">
-  <a class="logo" href="{b}{'en/' if lg=='en' else ''}">{WM}</a>
+  <a class="logo" href="{b}{'en/' if lg=='en' else ''}" aria-label="Kodeva">{wm('h')}</a>
   <button class="menu" id="menu" aria-expanded="false" aria-controls="links"><span class="mi" aria-hidden="true"><i></i><i></i></span><span class="ml">{e(t['menu'])}</span></button>
   <div class="links" id="links">
     <a href="#proekti">{e(t['nav'][0])}</a><a href="#uslugi">{e(t['nav'][1])}</a><a href="#za-men">{e(t['nav'][2])}</a><a href="#kontakt">{e(t['nav'][3])}</a><a class="nav-card" href="{b}{'en/' if lg=='en' else ''}vizitka/">{'Business card' if lg=='en' else 'Визитка'}</a>
@@ -153,7 +162,7 @@ for lg, t in T.items():
     <h3 class="sub">{e(t['xpT'])}</h3><ol class="xp">{xp}</ol>
     <h3 class="sub">{e(t['edT'])}</h3><ol class="xp">{ed}</ol>
     <h3 class="sub">{e(t['skT'])}</h3><ul class="skills">{sk}</ul>
-    <div class="nameart" id="nameart">{WM}<button class="toggle" id="flip" type="button" aria-pressed="false">{e(t['nameBtn'])}</button></div>
+    <div class="nameart" id="nameart">{wm('n')}<button class="toggle" id="flip" type="button" aria-pressed="false">{e(t['nameBtn'])}</button></div>
   </div>
 </div></section>
 <section class="band dark contact wv-t" id="kontakt"><div class="in">

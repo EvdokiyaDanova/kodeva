@@ -12,7 +12,7 @@ def ver(n):
     p=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','assets',n)
     return _h.md5(open(p,'rb').read()).hexdigest()[:8]
 MONO = '<svg class="mono" viewBox="0 0 100 100" aria-hidden="true"><path d="M8 50L50 6L92 50L50 94Z"/><path d="M50 6V94"/><path d="M50 28A22 22 0 0 0 50 72"/><path class="hi" d="M50 28A22 22 0 0 1 50 72"/><path d="M71 30C60 35 52.5 42 51 50C52.5 58 60 65 71 70"/></svg>'
-WM = '<svg class="wm" viewBox="-14 -60 800 172" role="img" aria-label="Kodeva"><path d="M0 0V100M70 0C40 8 18 28 16 50C18 72 40 92 70 100"/><circle cx="160" cy="50" r="50"/><path d="M335.36 14.64A50 50 0 1 0 335.36 85.36"/><path class="st" d="M343 100L348 -44"/><path d="M463 5A50 50 0 1 0 463 95M405 50H452"/><path d="M503 0C503 62 530 96 548 100C566 96 593 62 593 0"/><path d="M633 100C633 38 660 4 678 0C696 4 723 38 723 100"/><path class="st" d="M690 -14L708 -40"/></svg>'
+WM = '<svg class="wm" viewBox="-14 -60 800 172" role="img" aria-label="Kodeva"><defs><radialGradient id="gw"><stop offset="0" stop-color="#fff6e6" stop-opacity=".85"/><stop offset="1" stop-color="#d2b48c" stop-opacity="0"/></radialGradient><linearGradient id="lw" x1="0" x2="1"><stop offset="0" stop-color="#d2b48c" stop-opacity="0"/><stop offset=".5" stop-color="#fff6e6" stop-opacity=".95"/><stop offset="1" stop-color="#d2b48c" stop-opacity="0"/></linearGradient></defs><path d="M0 0V100M70 0C40 8 18 28 16 50C18 72 40 92 70 100"/><circle cx="160" cy="50" r="50"/><path d="M335.36 14.64A50 50 0 1 0 335.36 85.36"/><path d="M463 5A50 50 0 1 0 463 95"/><path d="M503 0C503 62 530 96 548 100C566 96 593 62 593 0"/><path d="M633 100C633 38 660 4 678 0C696 4 723 38 723 100"/><ellipse class="fl" cx="428" cy="50" rx="95" ry="11" fill="url(#gw)"/><rect class="fl" x="236" y="49.2" width="384" height="1.6" fill="url(#lw)"/><path class="fs" d="M428 37C429 48.8 429 48.8 506 50C429 51.2 429 51.2 428 63C427 51.2 427 51.2 350 50C427 48.8 427 48.8 428 37Z"/><path class="st" d="M343 100L348 -44"/><path class="st" d="M671 -14L689 -40"/></svg>'
 I = {
  'mail': '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>',
  'web': '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg>',
@@ -74,7 +74,7 @@ for lg, t in T.items():
   <div class="left">
     <div class="scene" tabindex="0" role="button" aria-label="{e(t['turn'])}">
       <div class="card">
-        <div class="face front">{MONO}<div class="fwm">{WM}<span>{e(t['studio'].split(' · ')[1])}</span></div></div>
+        <div class="face front">{MONO}<div class="fwm">{WM.replace('id="gw"','id="gw2"').replace('id="lw"','id="lw2"').replace('#gw)','#gw2)').replace('#lw)','#lw2)')}<span>{e(t['studio'].split(' · ')[1])}</span></div></div>
         <div class="face back">
           <div><b>{e(t['name'])}</b><span>{e(t['role'])}</span><ul>{back_rows}</ul><i class="motto">{e(t['motto'])}</i></div>
           <figure><img src="{b}assets/card-qr-{lg}.svg" alt="QR"><figcaption>{e(t['scan'])}</figcaption></figure>
