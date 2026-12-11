@@ -227,7 +227,7 @@
 		dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
 	}
 	if (grid) {
-		fetch(base + 'content/projects.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (d) {
+		fetch(base + 'content/projects.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
 			list = (d.projects || []).filter(function (p) { return p && p.slug; });
 			grid.innerHTML = list.length ? list.map(function (p, i) {
 				var img = p.cover ? '<span class="frame"><img class="shot" src="' + esc(src(p.cover)) + '" alt="" loading="lazy"></span>' : '<span class="shot ph"></span>';
