@@ -2,7 +2,7 @@
 import sys, html, os, hashlib
 def ver(n):
     p=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','assets',n)
-    return hashlib.md5(open(p,'rb').read()).hexdigest()[:8]
+    return hashlib.md5(open(p,'rb').read().replace(b'\r\n', b'\n')).hexdigest()[:8]  # same id on Windows and on GitHub (line endings)
 out = sys.argv[1]
 EMAIL = 'kodeva.info@gmail.com'
 SITE = 'https://evdokiyadanova.github.io/kodeva/'
@@ -32,10 +32,10 @@ ICONS = ['<path d="M6 12H58V48H6Z"/><path d="M6 20H58"/><path class="a" d="M14 3
  '<path d="M32 6L58 32L32 58L6 32Z"/><path d="M32 6V58"/><path class="a" d="M32 20A12 12 0 0 1 32 44"/>']
 e = html.escape
 # one id for this build (texts + all assets); written to version.txt so an old cached page can tell it is old
-_h = hashlib.md5(open(os.path.abspath(__file__), 'rb').read())
+_h = hashlib.md5(open(os.path.abspath(__file__), 'rb').read().replace(b'\r\n', b'\n'))
 for _n in sorted(os.listdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'assets'))):
     _f = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'assets', _n)
-    if os.path.isfile(_f): _h.update(open(_f, 'rb').read())
+    if os.path.isfile(_f): _h.update(open(_f, 'rb').read().replace(b'\r\n', b'\n'))
 BUILD = _h.hexdigest()[:8]
 for lg, t in T.items():
     b = t['base']
