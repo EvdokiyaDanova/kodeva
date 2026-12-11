@@ -531,3 +531,14 @@ html.a11y-contrast .dl,html.a11y-contrast .dl.o{color:#000}
 /* bigger mark on the hero business card */
 .vmini img{width:40px;height:40px}
 @media(min-width:980px){.vmini img{width:110px;height:110px;border-radius:18px}}
+
+/* language switch = "sun in the dune": a soft sun sets behind the active language, on a horizon line */
+.nav .hlang{padding:0 6px 8px;gap:10px}
+.nav .hlang::after{bottom:8px;height:1px;background:linear-gradient(90deg,transparent,#9a6a40 25%,#9a6a40 75%,transparent);opacity:.7}
+.nav .hlang a+a::before{display:none}
+.nav .hlang a,.nav.over .hlang a{padding:12px 8px 9px 10px;font-weight:600;color:#5a5144;z-index:0}
+.nav .hlang a::after{left:50%;bottom:0;width:46px;height:23px;margin-left:-23px;border-radius:46px 46px 0 0;background:radial-gradient(circle at 50% 100%,#f7e3c0,#e0b77c 55%,rgba(201,151,79,0) 72%);box-shadow:none;z-index:-1;transform:scaleY(0);transition:transform .5s cubic-bezier(.2,.8,.2,1),width .5s,margin .5s,height .5s}
+.nav .hlang a[aria-current]::after{transform:scaleY(1);box-shadow:none}
+.nav .hlang a[aria-current]:hover::after{width:56px;height:28px;margin-left:-28px}
+.nav .hlang a:not([aria-current]):hover::after{transform:scaleY(.7)}
+.nav .hlang a[aria-current],.nav.over .hlang a[aria-current]{color:var(--ink)}
