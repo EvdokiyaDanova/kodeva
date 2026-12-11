@@ -6,9 +6,15 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Kodeva · Админ</title>
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jura:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="admin.css">
 </head>
 <body>
-<!-- Content admin (Sveltia CMS, a Decap-compatible editor). It edits content/projects.json and images/projects in the GitHub repo. Settings: admin/config.yml -->
-<script src="https://unpkg.com/@sveltia/cms@5/dist/sveltia-cms.js"></script>
+<!-- Kodeva content admin: edits content/projects.json, content/site.json and images/projects in the GitHub repo through the GitHub API.
+     Field labels, hints and help pictures are set in admin.js; help pictures are in admin/help/. -->
+<div id="app"></div>
+<script src="admin.js"></script>
 </body>
 </html>

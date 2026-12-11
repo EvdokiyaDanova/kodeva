@@ -8,7 +8,10 @@
 
 ## Content admin
 
-`admin/` is a content editor (Sveltia CMS) at https://evdokiyadanova.github.io/kodeva/admin/. It edits `content/projects.json` and uploads pictures to `images/projects/`. Settings are in `admin/config.yml`.
-Sign in with **Sign In Using Access Token**: a fine-grained GitHub token for the kodeva repo only, with Contents set to read and write. On the PC, **Work with Local Repository** (Chrome or Edge) works without a token; then commit and push the changes.
-"Sign In with GitHub" does not work here, because it needs an OAuth server.
-Site texts (hero, services, about) are still in `tools/build.py`.
+`admin/` is Kodeva's own content editor (in Bulgarian) at https://evdokiyadanova.github.io/kodeva/admin/.
+- **Проекти**: edits `content/projects.json` and uploads pictures to `images/projects/`. The site reads this file when a page opens, so changes show about a minute after saving.
+- **Текстове на сайта**: edits `content/site.json`. `tools/build.py` builds the pages from it. `.github/workflows/build.yml` rebuilds and commits them after each save (1-2 min).
+- Sign in: a fine-grained GitHub token for the kodeva repo only, with Contents set to read and write. It is kept in the browser.
+- Field labels, hints and help texts are in `admin/admin.js`. The help pictures in `admin/help/` are screenshots of the site with the field outlined; retake them after big layout changes.
+- Local test without saving: run `python -m http.server` in this folder and open `/admin/?local=1`.
+- Because the admin commits to `main`, run `git pull` before editing locally.

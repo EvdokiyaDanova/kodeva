@@ -6,48 +6,16 @@ def ver(n):
 out = sys.argv[1]
 EMAIL = 'kodeva.info@gmail.com'
 SITE = 'https://evdokiyadanova.github.io/kodeva/'
-T = {
- 'bg': dict(title='Kodeva · сайтове и онлайн решения', desc='Kodeva проектира и изработва сайтове, онлайн магазини и бизнес решения за малкия и средния бизнес. 10 години опит в уеб разработката.',
-  skip='Към съдържанието', menu='Меню', nav=['Проекти','Услуги','За мен','Контакт'], avail='Свободна за нови проекти',
-  h1='Сайтове и онлайн решения, <b>изградени с прецизност</b>',
-  hero='Аз съм Евдокия Коцева. 10 години създавам дигитални проекти, а с Kodeva (кодева́) правя сайтове, онлайн магазини и бизнес решения за малкия и средния бизнес.',
-  cta='Да поговорим', cta2='Вижте проектите', cl='Работила съм по проекти за', work='Избрани проекти',
-  svcT='Какво правя', svcL='От първата страница до работещ онлайн бизнес. Започваме с това, което ви трябва днес, и оставяме място за растеж.',
-  svc=[('Уеб сайтове','Представителни сайтове, които се зареждат бързо и изглеждат добре на телефон.'),('Онлайн магазини','Каталог, количка, плащане и доставка, готови да продават.'),('Бизнес решения','Онлайн записване на часове, форми, автоматични имейли и връзка между системите ви.'),('Лого и визуална идентичност','Лого, дизайн система, визитки и всички материали, с които марката ви изглежда цялостно.')],
-  procT='Как работим', procL='Четири ясни стъпки, без изненади. Във всеки момент знаете какво следва и колко ще струва.',
-  proc=[('Разговор','Изслушвам идеята, целите и бюджета ви и предлагам решение с ясна цена.'),('Дизайн','Показвам как ще изглежда сайтът, преди да започна да програмирам.'),('Изработка','Изграждам сайта и ви показвам напредъка. Вие одобрявате всяка част.'),('Пускане','Публикувам сайта и ви показвам как да го управлявате сами.')],
-  aboutT='За мен', years='години опит', secs=['Проекти','Услуги','Процес','За мен','Контакт'], xpT='Опит в ИТ', skT='Инструменти',
-  a3='Преди ИТ работих в логистиката. Ежедневната работа с най-различни фирми ми даде възможност да опозная потребностите на различни бизнеси и да видя, че всеки има свой ритъм и свои нужди. Създадох и ръководих отдел, изграден изцяло за един клиент, който ни повери логистиката на целия си бизнес. Затова гледам на всеки проект през очите на бизнеса, а не само през техническото задание.', edT='Образование',
-  ed=[('ТУ София','Технически университет – София','Бакалавър по машиностроене и уредостроене, магистър по инженерна логистика.'),('СофтУни','Софтуерен университет','JavaScript пътека, UX и UI дизайн, QA и основи на дизайна.')],
-  xp=[('2015 – 2016','Ninja Berries','Фронтенд разработчик: сайтове, лендинг страници и HTML банери.'),('2016 – 2017','Develoca (Ninja Berries)','Същият екип като Ninja Berries, с ново име. Фронтенд разработчик: WordPress, WooCommerce, промо кампании и игри за международни марки.'),('от 2017','Abilitics','Фронтенд разработчик: проекти за международни марки.'),('днес','Kodeva','Собствено студио: марки, сайтове и онлайн решения от идеята до пускането.')],
-  sk=['WordPress','WooCommerce','PHP','JavaScript','HTML & CSS','SASS / LESS','Photoshop','UX / UI дизайн','Брандинг'],
-  a1='Фронтенд разработчик съм от 2015 г. В Ninja Berries и Develoca работих по сайтове, промо игри и HTML банери за марки като Huawei, Honor, Adecco, KIA и Pufies. В Abilitics работя по уеб проекти за клиенти на фирмата като Rimowa, Coca-Cola HBC и Hewlett Packard Enterprise.',
-  a2='Днес с Kodeva съчетавам този опит с дизайн на марки и работа директно с клиента: един човек от логото и идеята до пускането на сайта, с внимание към всеки детайл.',
-  name='Kodeva се чете кодева́, с ударение накрая, както в „синева́“. Не е фамилия, а име на студио: код и Ева. Буквата d е c с една тънка черта. Махнете чертата и името става Koceva, фамилията зад студиото.', nameBtn='Махни чертата',
-  cT='Да поговорим', cL='Разкажете накратко за идеята си. Отговарям до един работен ден, а първата консултация е безплатна.',
-  f=['Име','Имейл','Какво ви трябва','Съобщение','Изпрати запитване'], types=['Уеб сайт','Онлайн магазин','Бизнес решение','Лого и дизайн','Още не знам'],
-  subj='Запитване от сайта Kodeva', foot='Сайтове и онлайн решения.', other='en/', otherLabel='EN', base='', path=''),
- 'en': dict(title='Kodeva · websites and online solutions', desc='Kodeva designs and builds websites, online shops and business tools for small and medium businesses. 10 years of experience in web development.',
-  skip='Skip to content', menu='Menu', nav=['Work','Services','About','Contact'], avail='Available for new projects',
-  h1='Websites and online solutions <b>built with precision</b>',
-  hero="I'm Evdokiya Koceva. For 10 years I have been creating digital projects, and with Kodeva (ko-de-VA) I build websites, online shops and business tools for small and medium businesses.",
-  cta="Let's talk", cta2='See the work', cl='I have worked on projects for', work='Selected work',
-  svcT='What I do', svcL='From the first page to a working online business. We start with what you need today and leave room to grow.',
-  svc=[('Websites','Polished websites that load fast and look great on a phone.'),('Online shops','Catalogue, cart, payments and delivery, ready to sell.'),('Business tools','Online bookings, forms, automatic emails and connecting your systems.'),('Logo and identity','Logo, design system, business cards and every material your brand needs to look whole.')],
-  procT='How we work', procL='Four clear steps, no surprises. You always know what comes next and what it costs.',
-  proc=[('Talk','I listen to your idea, goals and budget, then propose a solution with a clear price.'),('Design','I show you how the site will look before any code is written.'),('Build','I build the site and show you progress. You approve every part.'),('Launch','I publish the site and show you how to run it yourself.')],
-  aboutT='About me', years='years of experience', secs=['Work','Services','Process','About','Contact'], xpT='IT experience', skT='Tools',
-  a3='Before IT I worked in logistics. Working every day with many different companies let me learn what different businesses need and see that each has its own rhythm and its own needs. I set up and ran a department built entirely for one client, who trusted us with the logistics of their whole business. That is why I look at every project through the eyes of the business, not just the technical brief.', edT='Education',
-  ed=[('TU Sofia','Technical University of Sofia','Bachelor in Mechanical and Instrument Engineering, Master in Engineering Logistics.'),('SoftUni','Software University','JavaScript path, UX and UI design, QA and design basics.')],
-  xp=[('2015 – 2016','Ninja Berries','Front-end developer: websites, landing pages and HTML banners.'),('2016 – 2017','Develoca (Ninja Berries)','The same team as Ninja Berries under a new name. Front-end developer: WordPress, WooCommerce, promotions and games for international brands.'),('since 2017','Abilitics','Front-end developer: projects for international brands.'),('today','Kodeva','My own studio: brands, websites and online solutions from idea to launch.')],
-  sk=['WordPress','WooCommerce','PHP','JavaScript','HTML & CSS','SASS / LESS','Photoshop','UX / UI design','Branding'],
-  a1='I have been a front-end developer since 2015. At Ninja Berries and Develoca I worked on websites, promo games and HTML banners for brands such as Huawei, Honor, Adecco, KIA and Pufies. At Abilitics I work on web projects for the company\'s clients, such as Rimowa, Coca-Cola HBC and Hewlett Packard Enterprise.',
-  a2='Today, with Kodeva, I combine that experience with brand design and work straight with the client: one person from the logo and the idea to the launch, with care for every detail.',
-  name='Say it ko-de-VA, with the stress at the end, like the Bulgarian word sinevá (the blue of the sky). It is not a family name but a studio name: code plus Eva. The letter d is a c with one thin line. Remove the line and it reads Koceva, the family name behind the studio.', nameBtn='Remove the line',
-  cT="Let's talk", cL='Tell me briefly about your idea. I reply within one working day, and the first consultation is free.',
-  f=['Name','Email','What do you need','Message','Send enquiry'], types=['Website','Online shop','Business tool','Logo and design','Not sure yet'],
-  subj='Enquiry from the Kodeva website', foot='Websites and online solutions.', other='../', otherLabel='BG', base='../', path='en/'),
-}
+# Site texts live in content/site.json (edited in the admin at /admin/). Only fixed per-language settings stay here.
+import json as _json
+_SITE = _json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'content', 'site.json'), encoding='utf-8'))
+_FIX = {'bg': dict(other='en/', otherLabel='EN', base='', path=''), 'en': dict(other='../', otherLabel='BG', base='../', path='en/')}
+def _tx(lg):
+    t = dict(_SITE[lg], **_FIX[lg])
+    t['svc'] = [(x['title'], x['text']) for x in t['svc']]; t['proc'] = [(x['title'], x['text']) for x in t['proc']]
+    t['xp'] = [(x['when'], x['title'], x['text']) for x in t['xp']]; t['ed'] = [(x['when'], x['title'], x['text']) for x in t['ed']]
+    return t
+T = {lg: _tx(lg) for lg in ('bg', 'en')}
 def wm(i):
     # logo 11: arches, Dune-style wide flare as the middle of the E, accent centred over the A
     return ('<svg class="wm" viewBox="-14 -60 800 172" role="img" aria-label="Kodeva">'
@@ -115,7 +83,7 @@ for lg, t in T.items():
   <div class="nav-r">{langs.replace('class="lang"','class="lang hlang"').replace('aria-label="Language"','aria-label="Language switch"')}
   <button class="menu" id="menu" aria-expanded="false" aria-controls="links"><span class="mi" aria-hidden="true"><i></i><i></i></span><span class="ml">{e(t['menu'])}</span></button></div>
   <div class="links" id="links">
-    <a href="#proekti">{e(t['nav'][0])}</a><a href="#uslugi">{e(t['nav'][1])}</a><a href="#za-men">{e(t['nav'][2])}</a><a href="#kontakt">{e(t['nav'][3])}</a><a class="nav-card" href="{b}{'en/' if lg=='en' else ''}vizitka/">{'Business card' if lg=='en' else 'Визитка'}</a>
+    <a href="#proekti">{e(t['nav'][0])}</a><a href="#uslugi">{e(t['nav'][1])}</a><a href="#za-men">{e(t['nav'][2])}</a><a href="#kontakt">{e(t['nav'][3])}</a><a class="nav-card" href="{b}{'en/' if lg=='en' else ''}vizitka/">{e(t['cardLink'])}</a>
     {langs}
     <a class="m-mail" href="mailto:{EMAIL}">{EMAIL}</a>
   </div>
@@ -149,7 +117,7 @@ for lg, t in T.items():
     <h1>{t['h1']}</h1>
     <p>{e(t['hero'])}</p>
     <div class="cta"><a class="btn f" href="#kontakt">{e(t['cta'])}</a><a class="btn o" href="#proekti">{e(t['cta2'])}</a></div>
-    <a class="vchip" href="{b}{'en/' if lg=='en' else ''}vizitka/"><span class="vmini"><img src="{b}assets/favicon.svg" alt=""></span><span><b>{'Digital business card' if lg=='en' else 'Електронна визитка'}</b><small>{'Save my contact in one tap, share it or scan the QR' if lg=='en' else 'Запазете контакта ми с едно докосване, споделете го или сканирайте QR'}</small></span><i>→</i></a>
+    <a class="vchip" href="{b}{'en/' if lg=='en' else ''}vizitka/"><span class="vmini"><img src="{b}assets/favicon.svg" alt=""></span><span><b>{e(t['card'])}</b><small>{e(t['cardSub'])}</small></span><i>→</i></a>
   </div>
 </section>
 <section class="band dark wv-b" id="proekti"><div class="in">
@@ -178,7 +146,7 @@ for lg, t in T.items():
   </div>
 </div></section>
 <section class="band dark contact wv-t" id="kontakt"><div class="in">
-  <div>{K(4)}<h2>{e(t['cT'])}</h2><p class="lead">{e(t['cL'])}</p><a class="mail" href="mailto:{EMAIL}">{EMAIL}</a><p><a class="more lk" href="{b}{'en/' if lg=='en' else ''}vizitka/"><span>{'Digital business card' if lg=='en' else 'Електронна визитка'}</span><i class="ax" aria-hidden="true">→</i></a></p></div>
+  <div>{K(4)}<h2>{e(t['cT'])}</h2><p class="lead">{e(t['cL'])}</p><a class="mail" href="mailto:{EMAIL}">{EMAIL}</a><p><a class="more lk" href="{b}{'en/' if lg=='en' else ''}vizitka/"><span>{e(t['card'])}</span><i class="ax" aria-hidden="true">→</i></a></p></div>
   <form id="form" action="https://formsubmit.co/{EMAIL}" data-ajax="https://formsubmit.co/ajax/{EMAIL}" method="POST" novalidate>
     <p class="msg" id="msg" role="status" hidden></p>
     <input type="hidden" name="_subject" value="{e(t['subj'])}">
@@ -202,7 +170,7 @@ for lg, t in T.items():
 <footer class="foot"><div class="in">
   <span>© 2026 Kodeva. {e(t['foot'])}</span>
   <a href="mailto:{EMAIL}">{EMAIL}</a>
-  <a class="lk" href="{b}{'en/' if lg=='en' else ''}vizitka/"><span>{'Business card' if lg=='en' else 'Визитка'}</span><i class="ax" aria-hidden="true">→</i></a>
+  <a class="lk" href="{b}{'en/' if lg=='en' else ''}vizitka/"><span>{e(t['cardLink'])}</span><i class="ax" aria-hidden="true">→</i></a>
   <img src="{b}assets/favicon.svg" alt="" width="40" height="40">
 </div></footer>
 </body>
