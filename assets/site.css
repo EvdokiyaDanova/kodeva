@@ -600,3 +600,17 @@ dialog.lb[open]{background:#16140f}
 .nameart.c .wm .st.ac{opacity:1;d:path("M641 64L715 64")}
 @media(prefers-reduced-motion:reduce){.nameart .wm .st.ac{transition:none}}
 html.a11y-motion .nameart .wm .st.ac{transition:none}
+
+/* email links: same hover as the other sand links - brighter text, a glowing gold line runs under */
+.mail,.foot a[href^="mailto"]{position:relative}
+.mail::after,.foot a[href^="mailto"]::after,.nav .links>a.m-mail::after{content:"";position:absolute;left:0;bottom:-2px;width:0;height:1.5px;background:linear-gradient(90deg,var(--sand),#fff0d4 60%,rgba(255,240,212,0));box-shadow:0 0 10px rgba(226,191,138,.75);transition:width .45s cubic-bezier(.2,.8,.2,1)}
+.mail:hover,.mail:focus-visible,.foot a[href^="mailto"]:hover,.foot a[href^="mailto"]:focus-visible,.nav .links>a.m-mail:hover,.nav.over .links.open>a.m-mail:hover{color:#f3d6a6!important}
+.mail:hover::after,.mail:focus-visible::after,.foot a[href^="mailto"]:hover::after,.foot a[href^="mailto"]:focus-visible::after,.nav .links>a.m-mail:hover::after,.nav .links>a.m-mail:focus-visible::after{width:100%}
+@media(prefers-reduced-motion:reduce){.mail::after,.foot a[href^="mailto"]::after,.nav .links>a.m-mail::after{transition:none}}
+
+/* language switch inside the open menu: same as the header - plain letters, gold underline under the active one */
+.nav .links .lang,.nav.over .links .lang,.nav .links.open .lang,.nav.over .links.open .lang{border:0;border-radius:0;overflow:visible;gap:14px;background:none}
+.nav .links .lang a,.nav.over .links .lang a{position:relative;background:none!important;color:rgba(242,236,226,.75)!important;padding:8px 4px;font:500 14px/1 Jura,sans-serif;letter-spacing:.2em}
+.nav .links .lang a[aria-current],.nav.over .links .lang a[aria-current],.nav .links .lang a:hover{color:var(--pale)!important}
+.nav .links .lang a::before{content:"";position:absolute;left:4px;right:4px;bottom:2px;height:1.5px;background:linear-gradient(90deg,#9a6a40,#e2bf8a);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.nav .links .lang a[aria-current]::before,.nav .links .lang a:hover::before,.nav .links .lang a:focus-visible::before{transform:scaleX(1)}

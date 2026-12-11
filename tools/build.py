@@ -203,7 +203,7 @@ for lg, t in T.items():
   <span>© 2026 Kodeva. {e(t['foot'])}</span>
   <a href="mailto:{EMAIL}">{EMAIL}</a>
   <a class="lk" href="{b}{'en/' if lg=='en' else ''}vizitka/"><span>{'Business card' if lg=='en' else 'Визитка'}</span><i class="ax" aria-hidden="true">→</i></a>
-  <img src="{b}assets/favicon.svg" alt="" width="28" height="28">
+  <img src="{b}assets/favicon.svg" alt="" width="40" height="40">
 </div></footer>
 </body>
 </html>
