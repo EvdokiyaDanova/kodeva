@@ -54,6 +54,18 @@
 	/* 3D ring slider: items stand on a circle that turns; drag, arrows, keys, auto-turn */
 	var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 	var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+	/* sideways scroll (trackpad two-finger swipe, or Shift + mouse wheel) turns a slider; plain up/down wheel keeps scrolling the page */
+	var hwheel = function (el, fn) {
+		var acc = 0, lock = 0;
+		el.addEventListener('wheel', function (e) {
+			var dx = e.shiftKey && !e.deltaX ? e.deltaY : e.deltaX;
+			if (Math.abs(dx) <= Math.abs(e.shiftKey ? 0 : e.deltaY)) return;
+			e.preventDefault();
+			var now = Date.now(); if (now < lock) return;
+			acc += dx * (e.deltaMode === 1 ? 30 : 1);
+			if (Math.abs(acc) > 60) { fn(acc > 0 ? 1 : -1); acc = 0; lock = now + 450; }
+		}, { passive: false });
+	};
 	var ring = function (host, items, o) {
 		o = o || {};
 		var n = items.length; if (!n) return null;
@@ -105,6 +117,7 @@
 			if (e.key === 'ArrowLeft') { by(-1); auto(); e.preventDefault(); }
 			if (e.key === 'Enter' && o.open) o.open(cur);
 		});
+		hwheel(stage, function (d) { by(d); auto(); });
 		stage.addEventListener('pointerdown', function (e) { if (e.button) return; drag = { x: e.clientX, y: e.clientY, a: ang, id: e.pointerId }; moved = false; spin.classList.add('free'); stop(); });
 		var end = function () { if (!drag) return; drag = null; spin.classList.remove('free'); go(Math.round(ang / step)); auto(); setTimeout(function () { moved = false; }, 0); };
 		window.addEventListener('pointermove', function (e) {
@@ -214,6 +227,7 @@
 			if (e.key === 'ArrowRight') { lbGo(1); e.preventDefault(); }
 			if (e.key === 'ArrowLeft') { lbGo(-1); e.preventDefault(); }
 		});
+		hwheel(lb, lbGo);
 		var sw = null;
 		lb.addEventListener('pointerdown', function (e) { if (e.target.closest('.lb-stage')) sw = { x: e.clientX, y: e.clientY }; });
 		lb.addEventListener('pointerup', function (e) {
@@ -257,6 +271,7 @@
 		};
 		var inner = function (d) { var k = groups[gi].images.length; ii = (ii + d + k) % k; show(); };
 		var outer = function (d) { gi = (gi + d + n) % n; ii = 0; show(); };
+		hwheel(host.querySelector('.nest-view'), inner);
 		host.addEventListener('click', function (e) {
 			var t = e.target.closest('[data-g]'); if (t) { gi = +t.getAttribute('data-g'); ii = 0; return show(); }
 			t = e.target.closest('[data-gd]'); if (t) return outer(+t.getAttribute('data-gd'));
