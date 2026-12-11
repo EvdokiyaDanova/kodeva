@@ -26,7 +26,7 @@
 	var ico = function (k) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + I[k] + '</svg>'; };
 	var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
 	var dlg = null;
-	var sheet = function (href) {
+	var sheet = function (href, shown) {
 		if (!window.HTMLDialogElement) return false;
 		var tel = href.indexOf('tel:') === 0, value = decodeURIComponent(href.replace(/^(mailto|tel):/, '').split('?')[0]);
 		if (!dlg) {
@@ -35,7 +35,7 @@
 			dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
 		}
 		var canShare = !!navigator.share;
-		dlg.innerHTML = '<div class="cs-in"><span class="cs-k">' + (tel ? T.tel : T.email) + '</span><p class="cs-v">' + esc(value) + '</p>' +
+		dlg.innerHTML = '<div class="cs-in"><span class="cs-k">' + (tel ? T.tel : T.email) + '</span><p class="cs-v">' + esc(shown || value) + '</p>' +
 			'<a class="cs-main" href="' + esc(href) + '">' + ico(tel ? 'call' : 'mail') + (tel ? T.call : T.mail) + '</a>' +
 			(canShare ? '<button type="button" data-a="share">' + ico('share') + T.share + '</button>' : '') +
 			'<button type="button" data-a="copy">' + ico('copy') + '<span>' + T.copy + '</span></button>' +
@@ -59,6 +59,9 @@
 	document.addEventListener('click', function (e) {
 		var a = e.target.closest && e.target.closest('a[href^="mailto:"],a[href^="tel:"]');
 		if (!a || a.closest('.cs') || e.ctrlKey || e.metaKey || e.shiftKey) return;
-		if (sheet(a.getAttribute('href'))) e.preventDefault();
+		var h = a.getAttribute('href');
+		if (!/^(mailto|tel):[^?]/.test(h)) return; /* share-by-email links have no address */
+		var m = (a.textContent || '').match(/[\w.+-]+@[\w.-]+\.\w+|\+?\d[\d\s]{6,}\d/);
+		if (sheet(h, m ? m[0] : '')) e.preventDefault();
 	});
 })();
