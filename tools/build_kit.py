@@ -155,4 +155,9 @@ with sync_playwright() as p:
     pg.pdf(path=os.path.join(OUT, 'Ръководство за админ панела.pdf'), format='A4', print_background=True, margin={'top': '14mm', 'bottom': '16mm', 'left': '14mm', 'right': '14mm'})
     b.close()
 srv.shutdown(); os.remove(tmp)
+# list of files for the admin tab "Лого и файлове" (next to the kit folder)
+import json
+PARENT = os.path.dirname(OUT)
+LIST = sorted(os.path.relpath(os.path.join(r, f), PARENT).replace(os.sep, '/') for r, _, fs in os.walk(OUT) for f in fs)
+json.dump({'files': LIST}, open(os.path.join(PARENT, 'files.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
 print('ok', OUT)

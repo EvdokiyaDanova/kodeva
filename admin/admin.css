@@ -122,3 +122,19 @@ dialog.help .x{position:absolute;right:12px;top:12px;width:40px;height:40px;bord
  .pc .grip{bottom:14px}
  main{padding-left:12px!important;padding-right:12px!important}
 }
+
+/* tab "Лого и файлове" */
+.bk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:12px}
+.bk{margin:0;border:1.5px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.bk-pv{display:grid;place-items:center;height:160px;padding:16px;background:#f2ece2 repeating-conic-gradient(#ebe3d6 0 25%,transparent 0 50%) 0 0/18px 18px}
+.bk-pv.dark{background:#2f2c25 repeating-conic-gradient(#3a362e 0 25%,transparent 0 50%) 0 0/18px 18px}
+.bk-pv img{max-width:100%;max-height:128px;object-fit:contain}
+.bk-pv.doc span{font:600 28px Jura,sans-serif;letter-spacing:.12em;color:var(--spice);border:2px solid currentColor;border-radius:10px;padding:18px 16px}
+.bk figcaption{padding:12px 14px 14px;display:grid;gap:10px;flex:1;align-content:space-between}
+.bk figcaption b{font-size:15px}
+.bk-btns{display:flex;flex-wrap:wrap;gap:6px}
+.bk-dl{font-size:13px;font-weight:700;text-decoration:none;color:#f2ece2;background:var(--night);border-radius:999px;padding:7px 12px}
+.bk-dl.ghost{background:none;color:var(--ink);border:1.5px solid var(--line)}
+.bk-dl:hover{background:var(--spice);color:#fff}
+@media(max-width:760px){.bk-grid{grid-template-columns:1fr 1fr;gap:10px}.bk-pv{height:120px;padding:10px}.bk-pv img{max-height:96px}}
+@media(max-width:760px){.tabs button{font-size:13.5px;white-space:nowrap;padding:9px 6px}}

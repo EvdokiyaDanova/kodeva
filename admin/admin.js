@@ -232,10 +232,9 @@
 		var tab = function (id, t) { return h('button', { type: 'button', 'aria-current': view === id ? 'page' : null, text: t, onclick: function () { view = id; editing = null; render(); scrollTo(0, 0); } }); };
 		app.appendChild(h('header', { class: 'top' }, [
 			h('div', { class: 'brand' }, [h('img', { src: '../assets/favicon.svg', alt: '' }), h('span', { text: 'KODEVA · АДМИН' })]),
-			h('nav', { class: 'tabs', 'aria-label': 'Раздели' }, [tab('projects', 'Проекти'), tab('texts', 'Текстове на сайта')]),
+			h('nav', { class: 'tabs', 'aria-label': 'Раздели' }, [tab('projects', 'Проекти'), tab('texts', 'Текстове на сайта'), tab('brand', 'Лого и файлове')]),
 			h('span', { class: 'sp' }),
 			h('a', { class: 'site', href: 'guide.html', target: '_blank', rel: 'noopener', text: '📘 Ръководство', title: 'Ръководство за ползване' }),
-			h('a', { class: 'site', href: '../dizain-i-brandirane/kodeva-dizain-i-brandirane.zip', download: '', title: 'Лого, монограм, визитки за печат, дизайн система и това ръководство', text: '⬇ Лого и визитки' }),
 			h('a', { class: 'site', href: SITE, target: '_blank', rel: 'noopener', text: 'Виж сайта ↗' }),
 			LOCAL ? null : h('button', { class: 'out', type: 'button', text: 'Изход', onclick: function () { if (saveBar.classList.contains('on') && !confirm('Има незапазени промени. Изход все пак?')) return; localStorage.removeItem('kAdminToken'); location.reload(); } })
 		]));
@@ -402,7 +401,45 @@
 		shell([h('h1', { text: 'Текстове на сайта' }), h('p', { class: 'intro', text: 'Всички текстове на сайта, подредени по секции, на двата езика. Бутонът ⓘ показва къде се вижда текстът. След „Запази“ сайтът се обновява сам до 2 минути.' })].concat(secs));
 	};
 
-	var render = function () { if (view === 'texts') texts(); else if (editing != null) projectEdit(); else projectList(); };
+	/* ---------- logo and files: look at each file and download only what you need ---------- */
+	var KIT = '../dizain-i-brandirane/';
+	var WORDS = [['vsichki-loga-i-monogrami', 'всички лога и монограми'], ['dizain-sistema', 'дизайн система'], ['za-svetal-fon', 'за светъл фон'], ['za-tamen-fon', 'за тъмен фон'],
+		['monogram', 'монограм'], ['ikonka', 'иконка'], ['vizitka', 'визитка'], ['pregled', 'как изглежда'], ['cherno', 'черно'], ['byalo', 'бяло'], ['cvetno', 'цветно'],
+		['tamna', 'тъмна'], ['svetla', 'светла'], ['logo', 'лого'], ['-bg', ' · български'], ['-en', ' · английски']];
+	var nice = function (stem) { var t = stem.replace(/^kodeva-/, '-'); WORDS.forEach(function (w) { t = t.split(w[0]).join(' ' + w[1]); }); t = t.replace(/-/g, ' ').replace(/\s+/g, ' ').trim(); return t.charAt(0).toUpperCase() + t.slice(1); };
+	var kitUrl = function (p) { return KIT + p.split('/').map(encodeURIComponent).join('/'); };
+	var brand = function () {
+		var box = h('div', {}, [h('p', { class: 'muted', text: 'Зареждане…' })]);
+		shell([h('h1', { text: 'Лого и файлове' }),
+			h('p', { class: 'intro', text: 'Логото, монограмът, визитките за печат и дизайн системата. Разгледайте ги и свалете само това, което ви трябва. SVG е за печатница и дизайнер (без загуба при уголемяване), PNG е за Word, имейл и социални мрежи.' }),
+			h('div', { class: 'row', style: 'gap:10px;flex-wrap:wrap;margin:6px 0 22px' }, [
+				h('a', { class: 'btn', href: KIT + 'kodeva-dizain-i-brandirane.zip', download: '', text: '⬇ Свали всичко (ZIP)' }),
+				h('a', { class: 'btn ghost', href: 'guide.html', target: '_blank', rel: 'noopener', text: '📘 Ръководство' })]),
+			box]);
+		fetch(KIT + 'files.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
+			var folders = {};
+			j.files.forEach(function (p) {
+				var parts = p.split('/'), name = parts.pop(), folder = parts.length > 1 ? parts[parts.length - 1] : '99 Ръководство', m = name.match(/^(.*)\.([a-z0-9]+)$/i);
+				var stem = m ? m[1] : name, ext = m ? m[2].toLowerCase() : '';
+				(folders[folder] = folders[folder] || {});
+				var g = folders[folder][stem] = folders[folder][stem] || { stem: stem, f: {} }; g.f[ext] = p;
+			});
+			box.innerHTML = '';
+			Object.keys(folders).sort().forEach(function (folder) {
+				var grid = h('div', { class: 'bk-grid' });
+				Object.keys(folders[folder]).sort().forEach(function (k) {
+					var g = folders[folder][k], f = g.f, img = f.png || f.svg, dark = /byalo|tamen|tamna/.test(g.stem);
+					var pv = img ? h('a', { class: 'bk-pv' + (dark ? ' dark' : ''), href: kitUrl(img), target: '_blank', rel: 'noopener', title: 'Отвори в голям размер' }, [h('img', { src: kitUrl(img), alt: nice(g.stem), loading: 'lazy' })])
+						: h('a', { class: 'bk-pv doc', href: kitUrl(f.pdf || f.txt), target: '_blank', rel: 'noopener' }, [h('span', { text: f.pdf ? 'PDF' : 'TXT' })]);
+					var btns = ['svg', 'png', 'pdf', 'txt'].filter(function (x) { return f[x]; }).map(function (x) { return h('a', { class: 'bk-dl', href: kitUrl(f[x]), download: '', text: '⬇ ' + x.toUpperCase() }); });
+					if (f.pdf) btns.unshift(h('a', { class: 'bk-dl ghost', href: kitUrl(f.pdf), target: '_blank', rel: 'noopener', text: 'Отвори' }));
+					grid.appendChild(h('figure', { class: 'bk' }, [pv, h('figcaption', {}, [h('b', { text: /[а-я]/i.test(g.stem) && !/^kodeva/.test(g.stem) ? g.stem : nice(g.stem) }), h('div', { class: 'bk-btns' }, btns)])]));
+				});
+				box.appendChild(h('section', { class: 'sec' }, [h('h2', { text: folder.replace(/^\d+\s*/, '') }), grid]));
+			});
+		}).catch(function () { box.innerHTML = ''; box.appendChild(h('p', { style: 'color:var(--bad)', text: 'Файловете не се заредиха. Опитайте пак след малко.' })); });
+	};
+	var render = function () { if (view === 'texts') texts(); else if (view === 'brand') brand(); else if (editing != null) projectEdit(); else projectList(); };
 
 	/* ---------- sign in ---------- */
 	var login = function (err) {
