@@ -1,5 +1,5 @@
 /* Kodeva: cookie banner + Google Analytics. Analytics loads only after "Приемам" / "Accept".
-   The measurement id comes from data-ga on this script tag (content/analytics.json via the builders); empty id = nothing happens.
+   The id (G-... for Analytics or GTM-... for a Google tag container) comes from data-ga on this script tag (content/analytics.json via the builders); empty id = nothing happens.
    The choice is kept in localStorage "kConsent" (yes/no). The footer gets a "Бисквитки" link to change it. */
 (function () {
 	var me = document.currentScript, id = me && me.getAttribute('data-ga');
@@ -14,8 +14,12 @@
 		if (loaded) return; loaded = true;
 		window.dataLayer = window.dataLayer || [];
 		window.gtag = function () { dataLayer.push(arguments); };
-		gtag('js', new Date()); gtag('config', id, { anonymize_ip: true });
-		var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id); document.head.appendChild(s);
+		gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+		gtag('js', new Date());
+		var s = document.createElement('script'); s.async = true;
+		if (/^GTM-/.test(id)) { dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' }); s.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(id); } /* Google tag / Tag Manager container */
+		else { gtag('config', id); s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id); } /* Analytics measurement id G-... */
+		document.head.appendChild(s);
 	};
 	var off = function () { /* remove Analytics cookies after "Decline" */
 		document.cookie.split(';').forEach(function (c) { var n = c.split('=')[0].trim(); if (/^_ga/.test(n)) ['', '.' + location.hostname].forEach(function (d) { document.cookie = n + '=; Max-Age=0; path=/' + (d ? '; domain=' + d : ''); }); });
