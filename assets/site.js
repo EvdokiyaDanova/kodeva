@@ -45,7 +45,7 @@
 
 	/* hero links: the half sun glides to the end of each line */
 	[].forEach.call(document.querySelectorAll('.dl'), function (a) {
-		var set = function () { a.style.setProperty('--sun', Math.max(0, a.offsetWidth - 14) + 'px'); };
+		var set = function () { a.style.setProperty('--sun', Math.max(0, a.offsetWidth - 50) + 'px'); };
 		set(); window.addEventListener('resize', set);
 		if (document.fonts && document.fonts.ready) document.fonts.ready.then(set);
 	});

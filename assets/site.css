@@ -549,3 +549,11 @@ html.a11y-contrast .dl,html.a11y-contrast .dl.o{color:#000}
 .nav .hlang a:not([aria-current]):hover::after{transform:scale(.7)}
 .nav .hlang a::after,.nav .hlang a[aria-current]:hover::after{width:40px;height:40px;margin:-18px 0 0 -19px}
 .nav .hlang{overflow:visible}
+/* hero links: a soft light halo behind the words so they read over the dune */
+.hero .cta{gap:14px 26px}
+.dl{padding:6px 18px 14px;border-radius:16px;background:radial-gradient(ellipse 75% 90% at 50% 45%,rgba(244,239,230,.92) 45%,rgba(244,239,230,.6) 70%,rgba(244,239,230,0) 100%);backdrop-filter:blur(2px)}
+.dl::before{left:18px;right:18px}
+.dl::after{left:18px}
+.dl.o{color:var(--ink)}
+.dl span{text-shadow:0 0 12px rgba(244,239,230,.9)}
+.dl{backdrop-filter:none}
