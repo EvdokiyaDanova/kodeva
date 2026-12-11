@@ -614,3 +614,7 @@ html.a11y-motion .nameart .wm .st.ac{transition:none}
 .nav .links .lang a[aria-current],.nav.over .links .lang a[aria-current],.nav .links .lang a:hover{color:var(--pale)!important}
 .nav .links .lang a::before{content:"";position:absolute;left:4px;right:4px;bottom:2px;height:1.5px;background:linear-gradient(90deg,#9a6a40,#e2bf8a);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .nav .links .lang a[aria-current]::before,.nav .links .lang a:hover::before,.nav .links .lang a:focus-visible::before{transform:scaleX(1)}
+
+/* 3D slider: side shots darken with a layer, not a filter, so turning stays smooth */
+.ring-item{transition:opacity .5s;will-change:transform,opacity}
+.ring-dim{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .5s}

@@ -59,7 +59,7 @@
 		var n = items.length; if (!n) return null;
 		host.classList.add('ring');
 		host.innerHTML = '<div class="ring-stage" tabindex="0" role="group" aria-roledescription="carousel" aria-label="' + (document.documentElement.lang === 'en' ? 'Project images, use the arrow keys' : 'Снимки от проекти, листи със стрелките') + '"><div class="ring-spin">' +
-			items.map(function (it, i) { return '<figure class="ring-item" data-i="' + i + '"><img src="' + esc(it.src) + '" alt="' + esc(it.alt || '') + '" loading="' + (i < 3 ? 'eager' : 'lazy') + '" draggable="false"></figure>'; }).join('') +
+			items.map(function (it, i) { return '<figure class="ring-item" data-i="' + i + '"><img src="' + esc(it.src) + '" alt="' + esc(it.alt || '') + '" loading="' + (i < 3 ? 'eager' : 'lazy') + '" draggable="false"><i class="ring-dim" aria-hidden="true"></i></figure>'; }).join('') +
 			'</div></div><div class="ring-ui">' +
 			'<button class="ring-btn" type="button" data-d="-1" aria-label="' + L.prev + '"><svg viewBox="0 0 24 24"><path d="M15 5L8 12L15 19"/></svg></button>' +
 			'<span class="ring-count"><b>01</b> / ' + pad(n) + '</span>' +
@@ -80,7 +80,7 @@
 			figs.forEach(function (f, i) {
 				var d = Math.abs(((i * step - ang) % 360 + 540) % 360 - 180);
 				f.style.opacity = d > 100 ? 0 : (1 - d / 140).toFixed(3);
-				f.style.filter = 'brightness(' + (1 - Math.min(d, 90) / 160).toFixed(3) + ')';
+				f.firstChild.nextSibling.style.opacity = (Math.min(d, 90) / 160).toFixed(3); /* dark layer instead of a filter: cheap to animate */
 				f.classList.toggle('front', d < step / 2);
 				f.style.pointerEvents = d > 100 ? 'none' : '';
 			});
@@ -91,7 +91,7 @@
 		};
 		var go = function (k, smooth) { spin.classList.toggle('free', smooth === false); ang = k * step; paint(); };
 		var by = function (d) { go(Math.round(ang / step) + d); };
-		var auto = function () { stop(); if (!still && !document.documentElement.classList.contains('a11y-motion') && n > 1 && o.auto !== false) timer = setInterval(function () { by(1); }, o.every || 3400); };
+		var auto = function () { stop(); if (host.matches(':hover') || drag) return; if (!still && !document.documentElement.classList.contains('a11y-motion') && n > 1 && o.auto !== false) timer = setInterval(function () { by(1); }, o.every || 3400); };
 		var stop = function () { clearInterval(timer); timer = null; };
 		host.addEventListener('click', function (e) {
 			var b = e.target.closest('.ring-btn'); if (b) { by(+b.getAttribute('data-d')); auto(); return; }
