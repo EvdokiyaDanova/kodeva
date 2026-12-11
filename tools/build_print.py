@@ -3,7 +3,7 @@
 # Run: python tools/build_print.py   (needs playwright; logo and texts come from tools/build_card.py)
 import os, re, base64
 from playwright.sync_api import sync_playwright
-ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
+ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 src = open(os.path.join(ROOT, 'tools', 'build_card.py'), encoding='utf-8').read()
 MONO = re.search(r"^MONO = '(.*)'$", src, re.M).group(1)
 WM = re.search(r"^WM = '(.*)'$", src, re.M).group(1)
@@ -25,6 +25,7 @@ svg path,svg circle{fill:none;stroke-linecap:round;stroke-linejoin:round}
 .f .safe{display:grid;grid-template-columns:20mm 1fr;gap:6mm;align-items:center}
 .mono{width:20mm;height:20mm}.mono path{stroke:#d2b48c;stroke-width:3.2}.mono .hi{stroke:#f2ece2}
 .wm{width:100%;height:auto;overflow:visible}.wm path,.wm circle{stroke:#f2ece2;stroke-width:4.5}.wm .st{stroke:#d2b48c}
+.wm .fs{fill:#fff6e6;stroke:none}.wm .fl{stroke:none}.wm .ac{stroke:#f2ece2}
 .tag{display:block;margin-top:2.6mm;font:400 5.6pt/1.3 Jura,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:#d2b48c}
 .b .safe{display:grid;grid-template-columns:1fr 19mm;gap:5mm;align-items:center}
 .n{font:400 12pt/1.1 Jura,sans-serif;letter-spacing:.03em}
@@ -41,7 +42,7 @@ THEMES = {
     'beige': '''body{color:#2b2720}
 .p{background:radial-gradient(120% 95% at 88% 115%,rgba(210,180,140,.55),transparent 60%),linear-gradient(150deg,#f2ece2,#e2d6c2 80%)}
 .p.b{background:radial-gradient(120% 95% at 10% -15%,rgba(210,180,140,.5),transparent 60%),linear-gradient(150deg,#e2d6c2 15%,#f2ece2)}
-.mono path{stroke:#9a6a40}.mono .hi{stroke:#2b2720}.wm path,.wm circle{stroke:#2b2720}.wm .st{stroke:#9a6a40}
+.mono path{stroke:#9a6a40}.mono .hi{stroke:#2b2720}.wm path,.wm circle{stroke:#2b2720}.wm .st{stroke:#9a6a40}.wm .ac{stroke:#2b2720}.wm .fs{fill:#9a6a40;stroke:none}.wm stop{stop-color:#9a6a40}
 .tag,.m{color:#9a6a40}.r{color:rgba(43,39,32,.62)}ul{color:rgba(43,39,32,.9)}figcaption{color:rgba(43,39,32,.55)}
 .m{border-top-color:rgba(154,106,64,.35)}.qr{background:#fffaf2;box-shadow:inset 0 0 0 .2mm rgba(43,39,32,.15)}''',
 }
