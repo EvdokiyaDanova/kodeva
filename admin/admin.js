@@ -232,7 +232,7 @@
 		var tab = function (id, t) { return h('button', { type: 'button', 'aria-current': view === id ? 'page' : null, text: t, onclick: function () { view = id; editing = null; render(); scrollTo(0, 0); } }); };
 		app.appendChild(h('header', { class: 'top' }, [
 			h('div', { class: 'brand' }, [h('img', { src: '../assets/favicon.svg', alt: '' }), h('span', { text: 'KODEVA · АДМИН' })]),
-			h('nav', { class: 'tabs', 'aria-label': 'Раздели' }, [tab('projects', 'Проекти'), tab('texts', 'Текстове на сайта'), tab('brand', 'Лого и файлове')]),
+			h('nav', { class: 'tabs', 'aria-label': 'Раздели' }, [tab('projects', 'Проекти'), tab('texts', 'Текстове на сайта'), tab('brand', 'Лого и файлове'), tab('stats', 'Статистика')]),
 			h('span', { class: 'sp' }),
 			h('a', { class: 'site', href: 'guide.html', target: '_blank', rel: 'noopener', text: '📘 Ръководство', title: 'Ръководство за ползване' }),
 			h('a', { class: 'site', href: SITE, target: '_blank', rel: 'noopener', text: 'Виж сайта ↗' }),
@@ -439,7 +439,32 @@
 			});
 		}).catch(function () { box.innerHTML = ''; box.appendChild(h('p', { style: 'color:var(--bad)', text: 'Файловете не се заредиха. Опитайте пак след малко.' })); });
 	};
-	var render = function () { if (view === 'texts') texts(); else if (view === 'brand') brand(); else if (editing != null) projectEdit(); else projectList(); };
+	/* ---------- statistics: Google Analytics report (Looker Studio) shown inside the admin ---------- */
+	var stats = function () {
+		var box = h('div', {}, [h('p', { class: 'muted', text: 'Зареждане…' })]);
+		shell([h('h1', { text: 'Статистика' }),
+			h('p', { class: 'intro', text: 'Колко хора посещават сайта, откъде идват и колко време стоят. Броят се само посетителите, които са натиснали „Приемам“ в банера за бисквитки. Данните идват от Google Analytics и се обновяват на няколко часа.' }),
+			h('div', { class: 'row', style: 'gap:10px;flex-wrap:wrap;margin:6px 0 22px' }, [
+				h('a', { class: 'btn', href: 'https://analytics.google.com/analytics/web/', target: '_blank', rel: 'noopener', text: 'Отвори Google Analytics ↗' }),
+				h('a', { class: 'btn ghost', href: 'https://analytics.google.com/analytics/web/#/realtime', target: '_blank', rel: 'noopener', text: 'Кой е в сайта сега ↗' })]),
+			box]);
+		fetch('../content/analytics.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
+			box.innerHTML = '';
+			if (j.report) {
+				box.appendChild(h('section', { class: 'sec' }, [h('h2', { text: 'Отчет' }),
+					h('p', { class: 'muted', text: 'Ако отчетът не се вижда, влезте в същия Google профил в този браузър или го отворете от бутона.' }),
+					h('div', { class: 'st-frame' }, [h('iframe', { src: j.report, title: 'Отчет от Google Analytics', loading: 'lazy', allowfullscreen: true })]),
+					h('a', { class: 'btn ghost', href: j.report.replace('/embed/', '/'), target: '_blank', rel: 'noopener', style: 'margin-top:12px', text: 'Отвори отчета на цял екран ↗' })]));
+			} else {
+				box.appendChild(h('section', { class: 'sec' }, [h('h2', { text: 'Как да видите отчета тук' }),
+					h('ol', { class: 'st-steps', html: '<li>Отворете <a href="https://lookerstudio.google.com/gallery?category=marketing" target="_blank" rel="noopener">Looker Studio</a> със същия Google профил.</li>'
+						+ '<li>Изберете готовия шаблон <b>„GA4 Report“</b> (или „Празен отчет“) и като източник на данни изберете <b>Google Analytics → Kodeva</b>.</li>'
+						+ '<li>Горе вдясно: <b>Споделяне → Вграждане на отчет</b>, отметнете „Активиране на вграждането“ и копирайте адреса.</li>'
+						+ '<li>Пратете адреса в чата с Claude. Той ще го сложи и отчетът ще се появи тук.</li>' })]));
+			}
+		}).catch(function () { box.innerHTML = ''; });
+	};
+	var render = function () { if (view === 'texts') texts(); else if (view === 'brand') brand(); else if (view === 'stats') stats(); else if (editing != null) projectEdit(); else projectList(); };
 
 	/* ---------- sign in ---------- */
 	var login = function (err) {

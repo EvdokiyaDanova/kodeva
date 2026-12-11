@@ -138,3 +138,9 @@ dialog.help .x{position:absolute;right:12px;top:12px;width:40px;height:40px;bord
 .bk-dl:hover{background:var(--spice);color:#fff}
 @media(max-width:760px){.bk-grid{grid-template-columns:1fr 1fr;gap:10px}.bk-pv{height:120px;padding:10px}.bk-pv img{max-height:96px}}
 @media(max-width:760px){.tabs button{font-size:13.5px;white-space:nowrap;padding:9px 6px}}
+/* tab "Статистика" */
+.st-frame{position:relative;width:100%;aspect-ratio:4/3;min-height:520px;border:1.5px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}
+.st-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.st-steps{margin:8px 0 0;padding-left:22px;line-height:1.7}.st-steps li{margin:6px 0}
+@media(max-width:760px){.st-frame{aspect-ratio:auto;height:75vh;min-height:0}}
+@media(max-width:760px){.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px}.tabs button{white-space:normal;line-height:1.2;min-height:40px}}
