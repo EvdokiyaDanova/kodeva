@@ -16,13 +16,12 @@ T = {
   svc=[('Уеб сайтове','Представителни сайтове, които се зареждат бързо и изглеждат добре на телефон.'),('Онлайн магазини','Каталог, количка, плащане и доставка, готови да продават.'),('Бизнес решения','Онлайн записване на часове, форми, автоматични имейли и връзка между системите ви.'),('Лого и визуална идентичност','Лого, дизайн система, визитки и всички материали, с които марката ви изглежда цялостно.')],
   procT='Как работим', procL='Четири ясни стъпки, без изненади. Във всеки момент знаете какво следва и колко ще струва.',
   proc=[('Разговор','Изслушвам идеята, целите и бюджета ви и предлагам решение с ясна цена.'),('Дизайн','Показвам как ще изглежда сайтът, преди да започна да програмирам.'),('Изработка','Изграждам сайта и ви показвам напредъка. Вие одобрявате всяка част.'),('Пускане','Публикувам сайта и ви показвам как да го управлявате сами.')],
-  aboutT='За мен', years='години опит', secs=['Проекти','Услуги','Процес','За мен','Контакт'], xpT='Опит в ИТ', skT='Инструменти', preT='Преди ИТ', edT='Образование', li='Сертификатите ми са в LinkedIn',
-  pre=[('преди 2015','Куриерска фирма','Създадох от нулата отдел за клиент, който доставя групажни пратки, и организирах разпределението им до крайните получатели.'),('преди 2015','Заведения','Всекидневна работа с хора и бързи решения на място.')],
-  preN='Този опит ми помага бързо да разбера как работи бизнесът на всеки клиент.',
+  aboutT='За мен', years='години опит', secs=['Проекти','Услуги','Процес','За мен','Контакт'], xpT='Опит в ИТ', skT='Инструменти',
+  a3='Преди ИТ работих в заведения и в куриерска фирма, където създадох цял отдел от нулата. Знам какво е да посрещаш клиенти, да гониш срокове и да решаваш проблеми на място. Затова, когато ми разкажете за бизнеса си, говорим на един език и създавам точно това, от което имате нужда.', edT='Образование',
   ed=[('ТУ София','Технически университет – София','Бакалавър по машиностроене и уредостроене, магистър по инженерна логистика.'),('СофтУни','Софтуерен университет','JavaScript пътека, UX и UI дизайн, основи на дизайна и курсове по QA.')],
-  xp=[('2015 – 2016','Ninja Berries','Фронтенд разработчик: сайтове, лендинг страници и HTML банери.'),('2016 – 2017','Develoca (Ninja Berries)','Същият екип като Ninja Berries, с ново име. Фронтенд разработчик: WordPress, WooCommerce, промо кампании и игри за международни марки.'),('от 2017','Abilitics','Фронтенд разработчик: проекти за международни марки. Сертификати по UX и UI дизайн.'),('днес','Kodeva','Собствено студио: марки, сайтове и онлайн решения от идеята до пускането.')],
+  xp=[('2015 – 2016','Ninja Berries','Фронтенд разработчик: сайтове, лендинг страници и HTML банери.'),('2016 – 2017','Develoca (Ninja Berries)','Същият екип като Ninja Berries, с ново име. Фронтенд разработчик: WordPress, WooCommerce, промо кампании и игри за международни марки.'),('от 2017','Abilitics','Фронтенд разработчик: проекти за международни марки.'),('днес','Kodeva','Собствено студио: марки, сайтове и онлайн решения от идеята до пускането.')],
   sk=['WordPress','WooCommerce','PHP','JavaScript','HTML & CSS','SASS / LESS','Photoshop','UX / UI дизайн','Брандинг'],
-  a1='Фронтенд разработчик съм от 2015 г. В Ninja Berries, Develoca и Abilitics създавам сайтове, онлайн магазини, лендинг страници, промо игри и HTML банери за марки като Rimowa, Coca-Cola, Huawei, Honor, Hewlett Packard Enterprise, Adecco, KIA и Pufies. Имам сертификати по UX и UI дизайн.',
+  a1='Фронтенд разработчик съм от 2015 г. В Ninja Berries, Develoca и Abilitics създавам сайтове, онлайн магазини, лендинг страници, промо игри и HTML банери за марки като Rimowa, Coca-Cola, Huawei, Honor, Hewlett Packard Enterprise, Adecco, KIA и Pufies.',
   a2='Днес с Kodeva съчетавам този опит с дизайн на марки и работа директно с клиента: един човек от логото и идеята до пускането на сайта, с внимание към всеки детайл.',
   name='Kodeva се чете кодева́, с ударение накрая, както в „синева́“. Не е фамилия, а име на студио: код и Ева. Буквата d е c с една тънка черта. Махнете чертата и името става Koceva, фамилията зад студиото.', nameBtn='Махни чертата',
   cT='Да поговорим', cL='Разкажете накратко за идеята си. Отговарям до един работен ден, а първата консултация е безплатна.',
@@ -37,13 +36,12 @@ T = {
   svc=[('Websites','Polished websites that load fast and look great on a phone.'),('Online shops','Catalogue, cart, payments and delivery, ready to sell.'),('Business tools','Online bookings, forms, automatic emails and connecting your systems.'),('Logo and identity','Logo, design system, business cards and every material your brand needs to look whole.')],
   procT='How we work', procL='Four clear steps, no surprises. You always know what comes next and what it costs.',
   proc=[('Talk','I listen to your idea, goals and budget, then propose a solution with a clear price.'),('Design','I show you how the site will look before any code is written.'),('Build','I build the site and show you progress. You approve every part.'),('Launch','I publish the site and show you how to run it yourself.')],
-  aboutT='About me', years='years of experience', secs=['Work','Services','Process','About','Contact'], xpT='IT experience', skT='Tools', preT='Before IT', edT='Education', li='My certificates are on LinkedIn',
-  pre=[('before 2015','Courier company','I set up a new department from scratch for a client who shipped groupage freight, and organised its delivery to the end customers.'),('before 2015','Restaurants and cafés','Working with people every day and solving problems on the spot.')],
-  preN='This experience helps me quickly understand how each client\'s business works.',
+  aboutT='About me', years='years of experience', secs=['Work','Services','Process','About','Contact'], xpT='IT experience', skT='Tools',
+  a3='Before IT I worked in restaurants and at a courier company, where I built a whole department from scratch. I know what it is like to serve customers, chase deadlines and fix problems on the spot. So when you tell me about your business, we speak the same language, and I build exactly what you need.', edT='Education',
   ed=[('TU Sofia','Technical University of Sofia','Bachelor in Mechanical and Instrument Engineering, Master in Engineering Logistics.'),('SoftUni','Software University','JavaScript path, UX and UI design, design basics and QA courses.')],
-  xp=[('2015 – 2016','Ninja Berries','Front-end developer: websites, landing pages and HTML banners.'),('2016 – 2017','Develoca (Ninja Berries)','The same team as Ninja Berries under a new name. Front-end developer: WordPress, WooCommerce, promotions and games for international brands.'),('since 2017','Abilitics','Front-end developer: projects for international brands. Certificates in UX and UI design.'),('today','Kodeva','My own studio: brands, websites and online solutions from idea to launch.')],
+  xp=[('2015 – 2016','Ninja Berries','Front-end developer: websites, landing pages and HTML banners.'),('2016 – 2017','Develoca (Ninja Berries)','The same team as Ninja Berries under a new name. Front-end developer: WordPress, WooCommerce, promotions and games for international brands.'),('since 2017','Abilitics','Front-end developer: projects for international brands.'),('today','Kodeva','My own studio: brands, websites and online solutions from idea to launch.')],
   sk=['WordPress','WooCommerce','PHP','JavaScript','HTML & CSS','SASS / LESS','Photoshop','UX / UI design','Branding'],
-  a1='I have been a front-end developer since 2015. At Ninja Berries, Develoca and Abilitics I build websites, online shops, landing pages, promo games and HTML banners for brands such as Rimowa, Coca-Cola, Huawei, Honor, Hewlett Packard Enterprise, Adecco, KIA and Pufies. I hold certificates in UX and UI design.',
+  a1='I have been a front-end developer since 2015. At Ninja Berries, Develoca and Abilitics I build websites, online shops, landing pages, promo games and HTML banners for brands such as Rimowa, Coca-Cola, Huawei, Honor, Hewlett Packard Enterprise, Adecco, KIA and Pufies.',
   a2='Today, with Kodeva, I combine that experience with brand design and work straight with the client: one person from the logo and the idea to the launch, with care for every detail.',
   name='Say it ko-de-VA, with the stress at the end, like the Bulgarian word sinevá (the blue of the sky). It is not a family name but a studio name: code plus Eva. The letter d is a c with one thin line. Remove the line and it reads Koceva, the family name behind the studio.', nameBtn='Remove the line',
   cT="Let's talk", cL='Tell me briefly about your idea. I reply within one working day, and the first consultation is free.',
@@ -64,7 +62,7 @@ for lg, t in T.items():
     proc = ''.join(f'<li><span class="dot">{i+1}</span><h3>{e(a)}</h3><p>{e(p)}</p></li>' for i,(a,p) in enumerate(t['proc']))
     K = lambda i: f'<span class="num"><b>0{i+1}</b>{e(t["secs"][i])}</span>'
     row = lambda L: ''.join(f'<li><time>{e(a)}</time><h3>{e(b_)}</h3><p>{e(c)}</p></li>' for a,b_,c in L)
-    xp, pre, ed = row(t['xp']), row(t['pre']), row(t['ed'])
+    xp, ed = row(t['xp']), row(t['ed'])
     sk = ''.join(f'<li>{e(x)}</li>' for x in t['sk'])
     opts = ''.join(f'<label><input type="radio" name="topic" value="{e(x)}"{" checked" if i==0 else ""}><span>{e(x)}</span></label>' for i,x in enumerate(t['types']))
     doc = f'''<!DOCTYPE html>
@@ -150,10 +148,10 @@ for lg, t in T.items():
   <div>{K(3)}<h2>{e(t['aboutT'])}</h2><div class="years"><b>10+</b><span>{e(t['years'])}</span></div></div>
   <div>
     <p class="lead">{e(t['a1'])}</p>
+    <p class="lead">{e(t['a3'])}</p>
     <p class="lead">{e(t['a2'])}</p>
     <h3 class="sub">{e(t['xpT'])}</h3><ol class="xp">{xp}</ol>
-    <h3 class="sub">{e(t['preT'])}</h3><ol class="xp">{pre}</ol><p class="xpnote">{e(t['preN'])}</p>
-    <h3 class="sub">{e(t['edT'])}</h3><ol class="xp">{ed}</ol><p class="xpnote"><a class="more" href="https://www.linkedin.com/in/evdokiya-danova-a33446133/" target="_blank" rel="noopener">{e(t['li'])} →</a></p>
+    <h3 class="sub">{e(t['edT'])}</h3><ol class="xp">{ed}</ol>
     <h3 class="sub">{e(t['skT'])}</h3><ul class="skills">{sk}</ul>
     <div class="nameart" id="nameart">{WM}<button class="toggle" id="flip" type="button" aria-pressed="false">{e(t['nameBtn'])}</button></div>
   </div>
