@@ -15,7 +15,7 @@ W = lambda p, s: open(p, 'w', encoding='utf-8').write(s)
 # ---------- logo 11 (arches, Dune flare in the E, accent over the A) ----------
 LETTERS = ('<path d="M0 0V100M70 0C40 8 18 28 16 50C18 72 40 92 70 100"/><circle cx="160" cy="50" r="50"/><path d="M335.36 14.64A50 50 0 1 0 335.36 85.36"/>'
            '<path d="M463 5A50 50 0 1 0 463 95"/><path d="M503 0C503 62 530 96 548 100C566 96 593 62 593 0"/><path d="M633 100C633 38 660 4 678 0C696 4 723 38 723 100"/>')
-STAR = 'M428 37C429 48.8 429 48.8 506 50C429 51.2 429 51.2 428 63C427 51.2 427 51.2 350 50C427 48.8 427 48.8 428 37Z'
+STAR = 'M428 37C429 47.8 429 47.8 506 50C429 52.2 429 52.2 428 63C427 52.2 427 52.2 350 50C427 47.8 427 47.8 428 37Z'
 def logo_mono(c):
     # one colour: letters, d stem, accent and star; the line through the E fades out in the same colour
     return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="-14 -60 800 172" role="img" aria-label="Kodeva">'

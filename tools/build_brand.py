@@ -56,7 +56,7 @@ def wstar(accent, glow):
     g = (f'<radialGradient id="gw"><stop offset="0" stop-color="{"#fff6e6" if glow else SAND}" stop-opacity="{".85" if glow else ".35"}"/><stop offset="1" stop-color="{accent}" stop-opacity="0"/></radialGradient>')
     return (f'<defs>{g}<linearGradient id="lw" x1="0" x2="1"><stop offset="0" stop-color="{accent}" stop-opacity="0"/><stop offset=".5" stop-color="{s}" stop-opacity=".95"/><stop offset="1" stop-color="{accent}" stop-opacity="0"/></linearGradient></defs>'
             f'<ellipse cx="428" cy="50" rx="95" ry="11" fill="url(#gw)"/><rect x="236" y="49.2" width="384" height="1.6" fill="url(#lw)"/>'
-            f'<path d="M428 37C429 48.8 429 48.8 506 50C429 51.2 429 51.2 428 63C427 51.2 427 51.2 350 50C427 48.8 427 48.8 428 37Z" fill="{s}"/>')
+            f'<path d="M428 37C429 47.8 429 47.8 506 50C429 52.2 429 52.2 428 63C427 52.2 427 52.2 350 50C427 47.8 427 47.8 428 37Z" fill="{s}"/>')
 os.makedirs(OUT, exist_ok=True)
 rows = ''
 for slug, label, k, e, v, a, acc in VARIANTS:
