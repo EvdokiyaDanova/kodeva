@@ -14,7 +14,13 @@
 	/* menu */
 	var menu = document.getElementById('menu'), links = document.getElementById('links');
 	if (menu && links) {
+		var logo = document.querySelector('.nav .logo'), ghost = null;
 		var setMenu = function (on) {
+			if (on && logo) {
+				if (!ghost) { ghost = document.createElement('span'); ghost.className = 'logo-ghost'; ghost.setAttribute('aria-hidden', 'true'); ghost.innerHTML = logo.innerHTML.replace(/id="([^"]+)"/g, 'id="$1g"').replace(/url\(#([^)]+)\)/g, 'url(#$1g)'); links.appendChild(ghost); }
+				var r = (logo.querySelector('svg') || logo).getBoundingClientRect(), lr = links.getBoundingClientRect();
+				ghost.style.left = (r.left - lr.left) + 'px'; ghost.style.top = (r.top - lr.top) + 'px'; ghost.style.width = r.width + 'px'; ghost.style.height = r.height + 'px';
+			}
 			links.classList.toggle('open', on); menu.setAttribute('aria-expanded', on);
 			document.body.classList.toggle('menu-open', on);
 		};
@@ -376,6 +382,25 @@
 			.catch(function () { show(L.fail, 'bad'); })
 			.then(function () { btn.disabled = false; });
 	});
+
+	/* desktop hero: keep the whole sun (and its gold ring) on screen and put the e-card in the middle of the sun */
+	(function () {
+		var hero = document.querySelector('.hero'), pos = hero && hero.querySelector('.sunpos'), card = hero && hero.querySelector('.vchip');
+		if (!pos || !card) return;
+		var mq = matchMedia('(min-width:1100px) and (min-height:560px)');
+		var place = function () {
+			if (!mq.matches) { pos.removeAttribute('transform'); card.style.left = card.style.top = card.style.right = ''; card.classList.remove('in-sun'); return; }
+			var W = hero.clientWidth, H = hero.clientHeight, s = Math.max(W / 1440, H / 900);  /* scene: xMidYMax slice */
+			var y0 = 900 - H / s, x0 = 720 - W / (2 * s);                                    /* top-left of what is visible, in scene units */
+			var dy = Math.max(0, y0 + 40 - 50);                                                /* ring top (300 - 250) at least 40 units below the edge */
+			var dx = Math.min(0, (W / s + x0) - 40 - 1330);                                    /* ring right edge (1080 + 250) inside the screen */
+			pos.setAttribute('transform', 'translate(' + dx + ' ' + dy + ')');
+			card.classList.add('in-sun'); card.style.right = 'auto';
+			var hb = hero.getBoundingClientRect(), ob = (card.offsetParent || hero).getBoundingClientRect(); /* the card is placed inside the text column */
+			card.style.left = ((1080 + dx - x0) * s + hb.left - ob.left) + 'px'; card.style.top = ((300 + dy - y0) * s + hb.top - ob.top) + 'px';
+		};
+		place(); addEventListener('resize', place); if (mq.addEventListener) mq.addEventListener('change', place);
+	})();
 
 	/* back to top: round arrow button, shows after the first screen */
 	(function () {

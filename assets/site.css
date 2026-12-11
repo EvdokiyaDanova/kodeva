@@ -358,8 +358,8 @@ dialog.case::backdrop{background:rgba(22,20,16,.94);-webkit-backdrop-filter:blur
  .menu[aria-expanded=true],.nav.over .menu[aria-expanded=true]{color:var(--pale);border-color:rgba(242,236,226,.4);background:rgba(37,35,29,.4)}
  body.menu-open{overflow:hidden}
  .nav .logo{transition:color .3s}
- body.menu-open .nav .logo{color:var(--pale);transition:color .3s .35s}
- body.menu-open .nav .wm .st{stroke:var(--sand)}
+ .nav .logo-ghost{color:var(--pale)}
+ .nav .logo-ghost .wm .st{stroke:var(--sand)}
  .links,.links.open,.nav.over .links.open{display:flex!important;position:fixed;inset:0;z-index:2;flex-direction:column;align-items:flex-start;justify-content:center;gap:0;margin:0;padding:110px 9vw 34vh;border:0;border-radius:0;box-shadow:none;
   background:radial-gradient(circle at 100% 100%,rgba(210,180,140,.28),transparent 46%),#25231d;
   clip-path:circle(0 at calc(100% - 40px) calc(100% - 40px));visibility:hidden;transition:clip-path .8s cubic-bezier(.7,0,.2,1),visibility 0s .8s;counter-reset:mi}
@@ -394,7 +394,7 @@ body.menu-open .nav.over,body.menu-open .nav.over.stuck{background:transparent;b
 /* logo 11: Dune flare in the E */
 .wm .fs{fill:var(--spice);stroke:none}
 .wm .fl{stroke:none}
-body.menu-open .nav .wm .fs{fill:#fff6e6}
+.nav .logo-ghost .wm .fs{fill:#fff6e6}
 
 /* readability: no text under 14px, thin Jura only at large sizes, AA contrast on light and dark bands */
 .num,.sub{font-size:14px;font-weight:500}
@@ -460,7 +460,7 @@ html.a11y-motion .scene .glint{display:none}
 
 /* logo 11 on light: the accent is dark like the letters; on dark (menu open, name box) it stays sand */
 .wm .ac,.nav.over .wm .ac{stroke:currentColor}
-body.menu-open .nav .wm .ac,.nameart .wm .ac{stroke:currentColor}
+.nav .logo-ghost .wm .ac,.nameart .wm .ac{stroke:currentColor}
 
 /* quick language switch in the header, next to the menu button */
 .nav-r{display:flex;align-items:center;gap:14px;position:relative;z-index:3}
@@ -662,18 +662,25 @@ body.menu-open .to-top,body:has(.kc-ban.on) .to-top{opacity:0;pointer-events:non
  .hero .in{gap:clamp(12px,2svh,20px)}
  .hero h1{font-size:clamp(44px,min(6.4vw,7.6svh),78px)}
  .hero .in > p{font-size:clamp(16px,min(1.6vw,2.3svh),20px)}
- .hero .in > .avail{display:none}
- .hero .avail-top{display:inline-flex;position:absolute;top:calc(36px + env(safe-area-inset-top,0px));right:calc(max(0px,(100vw - 1180px)/2) + max(5vw,16px) + 190px);margin:0;z-index:4}
- .vchip{top:clamp(110px,16svh,150px)}
  /* other sections: at least one screen tall, content in the middle */
  #uslugi,#kontakt{min-height:100svh;display:flex;flex-direction:column;justify-content:center}
  #uslugi>.in,#kontakt>.in{width:100%}
 }
-
-.hero .avail-top{display:none}
-@media(min-width:1100px) and (min-height:560px){.hero .avail-top{display:inline-flex}}
-body.menu-open .hero .avail-top{opacity:0;transition:opacity .2s}
 /* opening the menu on a scrolled page: the header keeps its background until the dark circle has covered it (no see-through flash) */
 body.menu-open .nav.over,body.menu-open .nav.over.stuck{transition:background-color 0s linear .72s,box-shadow 0s linear .72s!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important} /* a backdrop-filter would trap the fixed menu inside the header bar */
-body.menu-open .nav .logo{transition:color .2s .7s}
-body.menu-open .nav .wm .st,body.menu-open .nav .wm .fs{transition:stroke .2s .7s,fill .2s .7s}
+
+/* desktop hero v2: wider text so it takes fewer lines, content sits higher above the dark dune, e-card centred in the sun */
+@media(min-width:1100px) and (min-height:560px){
+ .hero{align-items:start;padding:clamp(100px,15svh,150px) 0 clamp(120px,22svh,220px)}
+ .hero .in{max-width:1180px}
+ .hero h1{max-width:17ch;font-size:clamp(42px,min(4.6vw,7.2svh),72px)}
+ .hero .in > p{max-width:min(66ch,calc(100% - 300px))}
+ .hero h1,.hero .in > p{position:relative;z-index:2}
+ .vchip.in-sun{transform:translate(-50%,-50%) rotate(2deg);width:270px}
+ .vchip.in-sun:hover{transform:translate(-50%,-52%) rotate(1deg)}
+}
+
+/* menu: a light copy of the logo lives inside the dark circle, so the circle "paints" the logo light as it passes (no blink) */
+.nav .links .logo-ghost{position:absolute;display:block;pointer-events:none;z-index:2;line-height:0}
+.nav .links .logo-ghost svg{width:100%;height:100%;display:block}
+body.menu-open .nav .logo{z-index:0}

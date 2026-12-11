@@ -128,7 +128,6 @@ for lg, t in T.items():
 </div></header>
 <main id="main">
 <section class="hero" id="top">
-  <span class="avail avail-top">{e(t['avail'])}</span>
   <svg class="scene" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
     <defs>
       <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1ebe1"/><stop offset=".6" stop-color="#e8ddcd"/><stop offset="1" stop-color="#dccdb7"/></linearGradient>
@@ -140,7 +139,7 @@ for lg, t in T.items():
       <linearGradient id="d3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f6650"/><stop offset="1" stop-color="#2f2c25"/></linearGradient>
     </defs>
     <rect width="1440" height="900" fill="url(#sky)"/>
-    <g class="sun"><circle cx="1080" cy="300" r="190" fill="url(#sunG)"/><circle cx="1080" cy="300" r="250" fill="none" stroke="#b08b62" opacity=".14"/></g><circle class="orbit" cx="1080" cy="300" r="250" pathLength="100"/>
+    <g class="sunpos"><g class="sun"><circle cx="1080" cy="300" r="190" fill="url(#sunG)"/><circle cx="1080" cy="300" r="250" fill="none" stroke="#b08b62" opacity=".14"/></g><circle class="orbit" cx="1080" cy="300" r="250" pathLength="100"/></g>
     <path d="M470 900C660 640 880 470 1150 420C1290 394 1380 418 1440 448V900Z" fill="url(#d1)"/>
     <path d="M1150 420C1090 540 1150 690 1440 770V448C1380 418 1290 394 1150 420Z" fill="url(#d1s)" opacity=".75"/>
     <g fill="none" stroke="#f6efe4" stroke-width="1" opacity=".45"><path d="M1180 440C1270 425 1360 440 1440 462"/><path d="M1174 456C1270 440 1360 454 1440 475"/><path d="M1168 472C1270 455 1360 468 1440 488"/><path d="M1162 488C1270 470 1360 482 1440 501"/><path d="M1156 504C1270 485 1360 496 1440 514"/><path d="M1150 520C1270 500 1360 510 1440 527"/><path d="M1144 536C1270 515 1360 524 1440 540"/></g>
