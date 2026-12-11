@@ -457,3 +457,7 @@ html.a11y-motion .scene .glint{display:none}
 .vmini::after{animation:none}
 .vchip:hover .vmini::after,.vchip:focus-visible .vmini::after{animation:vSheenOnce 1.1s ease-in-out}
 @keyframes vSheenOnce{from{transform:translateX(-160%) skewX(-18deg)}to{transform:translateX(380%) skewX(-18deg)}}
+
+/* logo 11 on light: the accent is dark like the letters; on dark (menu open, name box) it stays sand */
+.wm .ac,.nav.over .wm .ac{stroke:currentColor}
+body.menu-open .nav .wm .ac,.nameart .wm .ac{stroke:var(--sand)}
