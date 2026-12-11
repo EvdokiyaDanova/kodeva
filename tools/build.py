@@ -1,5 +1,7 @@
 # Builds index.html (BG) and en/index.html (EN) from the texts below. Run: python tools/build.py .
 import sys, html, os, hashlib
+import json as _jg
+GA = _jg.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'content', 'analytics.json'), encoding='utf-8')).get('ga', '').strip()  # Google Analytics id G-... from content/analytics.json (empty = off)
 def ver(n):
     p=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','assets',n)
     return hashlib.md5(open(p,'rb').read().replace(b'\r\n', b'\n')).hexdigest()[:8]  # same id on Windows and on GitHub (line endings)
@@ -109,6 +111,7 @@ for lg, t in T.items():
 <script>try{{var a=JSON.parse(localStorage.getItem("kA11y"))||{{}};["contrast","font","links","space","motion","speak"].forEach(function(k){{a[k]&&document.documentElement.classList.add("a11y-"+k)}});a.size&&document.documentElement.classList.add("a11y-z"+a.size)}}catch(e){{}}</script>
 <script defer src="{b}assets/site.js?v={ver("site.js")}"></script>
 <script defer src="{b}assets/contact-sheet.js?v={ver("contact-sheet.js")}"></script>
+<script defer src="{b}assets/consent.js?v={ver("consent.js")}" data-ga="{GA}"></script>
 <script defer src="{b}assets/a11y.js?v={ver("a11y.js")}"></script>
 </head>
 <body>

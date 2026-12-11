@@ -24,3 +24,7 @@
 ## SEO
 
 `tools/build.py` writes the title and description from `content/site.json`, Open Graph tags, schema.org data (the studio, its services and the projects from `content/projects.json`) and `sitemap.xml`. The share picture `images/og-kodeva.jpg` comes from `python tools/build_og.py`; run it again after a logo change. Submit `https://evdokiyadanova.github.io/kodeva/sitemap.xml` in Google Search Console.
+
+## Statistics
+
+Google Analytics loads only after the visitor presses „Приемам“ in the cookie banner (`assets/consent.js`). The measurement id `G-...` is in `content/analytics.json`; empty means no banner and no Analytics. After changing it run `python -I tools/build.py .` and `python tools/build_card.py`.

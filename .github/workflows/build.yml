@@ -4,7 +4,7 @@ name: Build pages
 on:
   push:
     branches: [main]
-    paths: ['content/site.json', 'content/projects.json', 'tools/build.py', 'assets/**']
+    paths: ['content/site.json', 'content/projects.json', 'content/analytics.json', 'tools/build.py', 'assets/**']
   workflow_dispatch:
 permissions:
   contents: write

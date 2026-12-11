@@ -8,6 +8,8 @@ PHONE = '+359 898 631 482'  # e.g. '+359 888 123 456' – shown and saved to con
 LINKEDIN = 'https://www.linkedin.com/in/evdokiya-danova-a33446133/'
 e = html.escape
 import hashlib as _h
+import json as _jg
+GA = _jg.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'content', 'analytics.json'), encoding='utf-8')).get('ga', '').strip()  # Google Analytics id G-... from content/analytics.json (empty = off)
 def ver(n):
     p=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','assets',n)
     return _h.md5(open(p,'rb').read()).hexdigest()[:8]
@@ -69,6 +71,7 @@ for lg, t in T.items():
 <script>window.KC={{url:{url!r},name:{t['name']!r},role:{t['role']!r},org:'Kodeva',email:{EMAIL!r},phone:{PHONE!r},site:{SITE!r},li:{LINKEDIN!r},copied:{t['copied']!r}}};</script>
 <script defer src="{b}assets/card.js?v={ver("card.js")}"></script>
 <script defer src="{b}assets/contact-sheet.js?v={ver("contact-sheet.js")}"></script>
+<script defer src="{b}assets/consent.js?v={ver("consent.js")}" data-ga="{GA}"></script>
 <script defer src="{b}assets/a11y.js?v={ver("a11y.js")}"></script>
 </head>
 <body class="kc">
