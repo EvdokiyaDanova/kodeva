@@ -36,6 +36,28 @@ T = {
    copy='Copy link', copied='Link copied', close='Close', shareT='Share this card', qrT='Scan with your phone', site='Website', mail='Email', tel='Phone', li='LinkedIn',
    title='Evdokiya Koceva · Kodevá – digital business card', desc='Digital business card of Evdokiya Koceva, Kodevá: websites, online shops, logos and branding.', back='To the website', other='vizitka/'),
 }
+VCF = 'Evdokiya-Koceva-Kodeva.vcf'  # a real file next to the card: phones open their "add contact" screen for it, a blob download did nothing on many phones
+def vcard(t, path):
+    import base64, io
+    from PIL import Image
+    ico = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'dizain-i-brandirane', 'Kodeva - Дизайн и брандиране', '02 Монограм', 'kodeva-ikonka-tamna.png')
+    photo = ''
+    if os.path.exists(ico):
+        im = Image.open(ico).convert('RGB').resize((256, 256), Image.LANCZOS); b = io.BytesIO(); im.save(b, 'JPEG', quality=86)
+        photo = 'PHOTO;ENCODING=b;TYPE=JPEG:' + base64.b64encode(b.getvalue()).decode()
+    esc = lambda x: x.replace('\\', '\\\\').replace(',', '\\,').replace(';', '\\;')
+    first, last = (t['name'].split(' ') + [''])[:2]
+    lines = ['BEGIN:VCARD', 'VERSION:3.0', f'N:{esc(last)};{esc(first)};;;', f'FN:{esc(t["name"])}', 'ORG:Kodevá', f'TITLE:{esc(t["role"])}',
+             f'TEL;TYPE=CELL,VOICE:{PHONE.replace(" ", "")}' if PHONE else '', f'EMAIL;TYPE=INTERNET,WORK:{EMAIL}',
+             f'URL;TYPE=WORK:{SITE}', f'X-SOCIALPROFILE;TYPE=linkedin:{LINKEDIN}', f'URL:{LINKEDIN}', f'NOTE:{esc(t["slogan"])}', photo, 'END:VCARD']
+    def fold(l):  # vCard lines may be at most 75 octets; longer ones continue on lines starting with a space
+        bs = l.encode('utf-8'); parts = []
+        while len(bs) > 75:
+            k = 75
+            while (bs[k] & 0xC0) == 0x80: k -= 1
+            parts.append(bs[:k]); bs = b' ' + bs[k:]
+        parts.append(bs); return b'\r\n'.join(parts)
+    open(path, 'wb').write(b'\r\n'.join(fold(l) for l in lines if l) + b'\r\n')
 def qr(url, name):
     img = qrcode.make(url, image_factory=qrcode.image.svg.SvgPathImage, border=0, box_size=10, error_correction=qrcode.constants.ERROR_CORRECT_M)
     img.save(os.path.join(out, 'assets', name))
@@ -98,7 +120,7 @@ for lg, t in T.items():
     <ul class="rows">{lis}</ul>
   </div>
   <div class="acts">
-    <button class="act f" type="button" data-save>{I['save']}<span>{e(t['save'])}</span></button>
+    <a class="act f" href="{VCF}" type="text/vcard" data-save>{I['save']}<span>{e(t['save'])}</span></a>
     <button class="act" type="button" data-share>{I['share']}<span>{e(t['share'])}</span></button>
     <button class="act" type="button" data-qr>{I['qr']}<span>{e(t['qr'])}</span></button>
   </div>
@@ -110,5 +132,6 @@ for lg, t in T.items():
 </html>
 '''
     d = os.path.join(out, t['path']); os.makedirs(d, exist_ok=True)
+    vcard(t, os.path.join(d, VCF))
     open(os.path.join(d, 'index.html'), 'w', encoding='utf-8', newline='\n').write(doc)
 print('ok')

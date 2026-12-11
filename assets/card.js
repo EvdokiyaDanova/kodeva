@@ -28,12 +28,6 @@
 	q('[data-copy]').addEventListener('click', function () {
 		(navigator.clipboard ? navigator.clipboard.writeText(K.url) : Promise.reject()).then(function () { toast(K.copied); }, function () { prompt('', K.url); });
 	});
-	q('[data-save]').addEventListener('click', function () {
-		var n = K.name.split(' '), v = ['BEGIN:VCARD', 'VERSION:3.0', 'N:' + (n[1] || '') + ';' + n[0] + ';;;', 'FN:' + K.name, 'ORG:' + K.org, 'TITLE:' + K.role,
-			'EMAIL;TYPE=INTERNET:' + K.email, K.phone ? 'TEL;TYPE=CELL:' + K.phone.replace(/\s/g, '') : '', 'URL:' + K.site, 'URL:' + K.li, 'END:VCARD'].filter(Boolean).join('\r\n');
-		var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([v], { type: 'text/vcard;charset=utf-8' })); a.download = 'Kodeva.vcf';
-		document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
-	});
 	var exit = q('[data-exit]');
 	if (exit) exit.addEventListener('click', function (e) { var r = document.referrer; if (r && r.indexOf(location.origin) === 0 && r.indexOf('/vizitka') < 0 && history.length > 1) { e.preventDefault(); history.back(); } });
 })();
