@@ -461,3 +461,11 @@ html.a11y-motion .scene .glint{display:none}
 /* logo 11 on light: the accent is dark like the letters; on dark (menu open, name box) it stays sand */
 .wm .ac,.nav.over .wm .ac{stroke:currentColor}
 body.menu-open .nav .wm .ac,.nameart .wm .ac{stroke:currentColor}
+
+/* quick language switch in the header, next to the menu button */
+.nav-r{display:flex;align-items:center;gap:14px;position:relative;z-index:3}
+.nav .hlang{display:inline-flex;border:1px solid rgba(43,39,32,.3);border-radius:999px;padding:3px;gap:2px;background:rgba(242,236,226,.5);backdrop-filter:blur(6px)}
+.nav .hlang a{font:600 13px Manrope,sans-serif;letter-spacing:.04em;padding:8px 12px;border-radius:999px;color:var(--ink);text-decoration:none;min-width:24px;text-align:center;transition:background .2s,color .2s}
+.nav .hlang a:hover{color:var(--spice)}
+.nav .hlang a[aria-current]{background:var(--ink);color:var(--pale)}
+body.menu-open .nav .hlang{opacity:0;pointer-events:none;transition:opacity .2s}
