@@ -573,3 +573,9 @@ html.a11y-motion .hero .btn:hover::after{animation:none;background:linear-gradie
 .nav .menu:hover::after,.nav .menu:focus-visible::after{opacity:1;animation:btnRun 1.8s linear infinite}
 html.a11y-motion .nav .menu:hover::after{animation:none;background:linear-gradient(90deg,#c9974f,#f3d6a6)}
 @media(prefers-reduced-motion:reduce){.nav .menu:hover::after{animation:none;background:linear-gradient(90deg,#c9974f,#f3d6a6)}}
+.nav .hlang a:not([aria-current]):hover::before,.nav .hlang a:focus-visible::before{transform:scaleX(1)}
+.nav .hlang a:hover{color:var(--ink)}
+.nav .hlang a+a::before{display:block!important;left:6px;right:6px;top:auto;bottom:4px;width:auto;height:1.5px;margin:0;border-radius:0;background:linear-gradient(90deg,#9a6a40,#e2bf8a)}
+.nav .hlang a:not([aria-current]):hover,.nav .hlang a:hover{color:var(--ink)}
+/* the hover ray is gold only */
+.hero .btn::after,.nav .menu::after{background:conic-gradient(from var(--ba),transparent 0 60%,#9a6a40 72%,#c9974f 80%,#e8c48c 87%,#f3d6a6 90%,transparent 94%)}
