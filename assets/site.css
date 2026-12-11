@@ -508,3 +508,26 @@ body.lb-on{overflow:hidden}
 .nav .hlang a:not([aria-current]):hover{color:var(--spice)}
 .nav .hlang a:not([aria-current]):hover::after{transform:scaleY(.45)}
 html.a11y-contrast .nav .hlang a{color:#000}
+
+/* hero calls to action, Dune style: text on a gold horizon line; on hover a half sun glides along it and the arrow moves on */
+.hero .cta{gap:14px 44px;align-items:center}
+.dl{position:relative;display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:6px 2px 14px;text-decoration:none;font:500 15px/1 Jura,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--ink)}
+.dl::before{content:"";position:absolute;left:0;right:0;bottom:6px;height:1.5px;background:linear-gradient(90deg,var(--spice),#e2bf8a 55%,rgba(154,106,64,0));transform-origin:left;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.dl::after{content:"";position:absolute;left:0;bottom:7px;width:14px;height:7px;border-radius:14px 14px 0 0;background:radial-gradient(circle at 50% 100%,#f3d6a6,var(--spice) 85%);box-shadow:0 -2px 10px rgba(201,151,79,.5);transform:translateX(0) scaleY(0);transform-origin:bottom;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.dl i{font-style:normal;font-family:Manrope,sans-serif;letter-spacing:0;color:var(--spice);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.dl:hover::after,.dl:focus-visible::after{transform:translateX(var(--sun,120px)) scaleY(1)}
+.dl:hover i,.dl:focus-visible i{transform:translateX(6px)}
+.dl.f{font-weight:600;color:var(--ink)}
+.dl.f::before{height:2px}
+.dl.o{color:#5a5144}
+.dl.o::before{background:linear-gradient(90deg,rgba(43,39,32,.45),rgba(43,39,32,.12) 70%,transparent)}
+.dl.o:hover{color:var(--ink)}
+.dl.o:hover::before{background:linear-gradient(90deg,var(--spice),#e2bf8a 55%,rgba(154,106,64,0))}
+@media(prefers-reduced-motion:reduce){.dl::after,.dl i,.dl::before{transition:none}}
+html.a11y-contrast .dl,html.a11y-contrast .dl.o{color:#000}
+.nav .hlang a,.nav.over .hlang a{color:#645a4b}
+.nav .hlang a[aria-current],.nav.over .hlang a[aria-current]{color:var(--ink)}
+.dl i{color:#7a522d}
+/* bigger mark on the hero business card */
+.vmini img{width:40px;height:40px}
+@media(min-width:980px){.vmini img{width:110px;height:110px;border-radius:18px}}

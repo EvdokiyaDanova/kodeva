@@ -43,6 +43,13 @@
 		hero.addEventListener('mouseleave', function () { hero.classList.remove('glint-on'); });
 	}
 
+	/* hero links: the half sun glides to the end of each line */
+	[].forEach.call(document.querySelectorAll('.dl'), function (a) {
+		var set = function () { a.style.setProperty('--sun', Math.max(0, a.offsetWidth - 14) + 'px'); };
+		set(); window.addEventListener('resize', set);
+		if (document.fonts && document.fonts.ready) document.fonts.ready.then(set);
+	});
+
 	/* name toggle */
 	var art = document.getElementById('nameart'), flip = document.getElementById('flip');
 	if (art && flip) flip.addEventListener('click', function () {
