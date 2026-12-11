@@ -542,3 +542,10 @@ html.a11y-contrast .dl,html.a11y-contrast .dl.o{color:#000}
 .nav .hlang a[aria-current]:hover::after{width:56px;height:28px;margin-left:-28px}
 .nav .hlang a:not([aria-current]):hover::after{transform:scaleY(.7)}
 .nav .hlang a[aria-current],.nav.over .hlang a[aria-current]{color:var(--ink)}
+/* language switch: a whole soft sun behind the active language */
+.nav .hlang a::after{left:50%;top:50%;bottom:auto;width:44px;height:44px;margin:-24px 0 0 -21px;border-radius:50%;background:radial-gradient(circle,#f7e3c0 0,#e8c48c 38%,rgba(224,183,124,.55) 55%,rgba(201,151,79,0) 72%);transform:scale(0);transform-origin:center;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.nav .hlang a[aria-current]::after{transform:scale(1)}
+.nav .hlang a[aria-current]:hover::after{width:44px;height:44px;margin:-24px 0 0 -21px;transform:scale(1.18)}
+.nav .hlang a:not([aria-current]):hover::after{transform:scale(.7)}
+.nav .hlang a::after,.nav .hlang a[aria-current]:hover::after{width:40px;height:40px;margin:-18px 0 0 -19px}
+.nav .hlang{overflow:visible}
