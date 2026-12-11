@@ -130,6 +130,8 @@
 		lb.querySelector('.lb-count').innerHTML = '<b>' + pad(lbAt + 1) + '</b> / ' + pad(lbItems.length);
 		[].forEach.call(lb.querySelectorAll('.lb-t'), function (t, i) { t.classList.toggle('on', i === lbAt); t.setAttribute('aria-current', i === lbAt ? 'true' : 'false'); if (i === lbAt && t.scrollIntoView) t.scrollIntoView({ block: 'nearest', inline: 'center', behavior: calm() ? 'auto' : 'smooth' }); });
 		var c = lb.querySelector('.lb-cap'); if (c) c.innerHTML = lbCap ? lbCap(lbAt) : '';
+		/* load the neighbours early so the next shot appears at once */
+		if (lbItems.length > 1) [1, -1].forEach(function (d) { var x = new Image(); x.src = lbItems[(lbAt + d + lbItems.length) % lbItems.length]; });
 	};
 	var lbFit = function (im) {
 		var st = lb.querySelector('.lb-stage'), tall = im.naturalHeight > im.naturalWidth * 1.8;
@@ -163,14 +165,14 @@
 			(items.length > 1 ? '<button class="ring-btn lb-p" type="button" aria-label="' + L.prev + '"><svg viewBox="0 0 24 24"><path d="M15 5L8 12L15 19"/></svg></button>' +
 			'<button class="ring-btn lb-n" type="button" aria-label="' + L.next + '"><svg viewBox="0 0 24 24"><path d="M9 5L16 12L9 19"/></svg></button>' : '') +
 			'<div class="lb-foot"><div class="lb-cap"></div><span class="lb-count"></span>' +
-			(items.length > 1 ? '<div class="lb-thumbs">' + items.map(function (s, k) { return '<button type="button" class="lb-t" data-k="' + k + '" aria-label="' + pad(k + 1) + '"><img src="' + esc(s) + '" alt="" loading="lazy"></button>'; }).join('') + '</div>' : '') + '</div>';
-		var im = lbImg(); im.src = items[i];
+			'</div>';
+		var im = lbImg(); im.src = items[i]; im.alt = (from && from.alt) || '';
 		lb.showModal(); document.body.classList.add('lb-on');
 		lbPaint();
 		var go = function () {
 			lbFit(im);
 			if (calm() || !im.animate) return;
-			lb.animate([{ backgroundColor: 'rgba(26,24,19,0)' }, { backgroundColor: 'rgba(26,24,19,.96)' }], { duration: 500, easing: 'ease-out' });
+			lb.animate([{ backgroundColor: 'rgba(26,24,19,0)' }, { backgroundColor: 'rgba(22,20,16,1)' }], { duration: 500, easing: 'ease-out' });
 			var src0 = from && from.getBoundingClientRect ? from.getBoundingClientRect() : null;
 			if (!fly(im, src0)) im.animate([{ opacity: 0, transform: 'scale(.9)' }, { opacity: 1, transform: 'none' }], { duration: 500, easing: 'cubic-bezier(.2,.8,.2,1)' });
 			[].forEach.call(lb.querySelectorAll('.lb-x,.lb-p,.lb-n,.lb-foot'), function (el, k) { el.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 420, delay: 260 + k * 60, easing: 'ease-out', fill: 'backwards' }); });
@@ -183,7 +185,7 @@
 		if (calm() || !im || !im.animate) return done();
 		var back = lbFrom && lbFrom.getBoundingClientRect && lbFrom.isConnected && lbItems[lbAt] === (lbFrom.currentSrc || lbFrom.src) ? fly(im, lbFrom.getBoundingClientRect(), true) : null;
 		if (!back) back = im.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(.92)' }], { duration: 300, easing: 'ease-in', fill: 'forwards' });
-		lb.animate([{ backgroundColor: 'rgba(26,24,19,.96)' }, { backgroundColor: 'rgba(26,24,19,0)' }], { duration: 380, easing: 'ease-in', fill: 'forwards' });
+		lb.animate([{ backgroundColor: 'rgba(22,20,16,1)' }, { backgroundColor: 'rgba(26,24,19,0)' }], { duration: 380, easing: 'ease-in', fill: 'forwards' });
 		[].forEach.call(lb.querySelectorAll('.lb-x,.lb-p,.lb-n,.lb-foot'), function (el) { el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, fill: 'forwards' }); });
 		back.onfinish = done;
 	};

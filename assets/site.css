@@ -579,3 +579,19 @@ html.a11y-motion .nav .menu:hover::after{animation:none;background:linear-gradie
 .nav .hlang a:not([aria-current]):hover,.nav .hlang a:hover{color:var(--ink)}
 /* the hover ray is gold only */
 .hero .btn::after,.nav .menu::after{background:conic-gradient(from var(--ba),transparent 0 60%,#9a6a40 72%,#c9974f 80%,#e8c48c 87%,#f3d6a6 90%,transparent 94%)}
+/* gallery: no thumbnail strip, the picture gets the room and always fits whole */
+.lb-thumbs{display:none!important}
+.lb-img{width:auto;max-width:min(1400px,100%);max-height:100%;object-fit:contain}
+.lb-img{max-height:calc(100svh - 170px)}
+@media(max-width:700px){.lb-img{max-height:calc(100svh - 230px)}}
+/* gallery, UX pass: solid dark ground so nothing from the page shows through, the whole picture always fits, long shots scroll */
+.lb[open]{background:#16140f}
+.lb .lb-stage{padding:72px 96px 8px}
+.lb .lb-stage:not(.tall) .lb-img{max-width:100%;max-height:calc(100svh - 72px - 8px - 96px);width:auto;height:auto;object-fit:contain}
+.lb .lb-stage.tall{overflow-y:auto;place-items:start center;overscroll-behavior:contain}
+.lb .lb-stage.tall .lb-img{width:min(1000px,100%);max-height:none}
+.lb .lb-foot{min-height:88px;align-content:center}
+.lb .lb-count{font:500 13px/1 Jura,sans-serif;letter-spacing:.2em;color:var(--sand)}
+@media(max-width:700px){.lb .lb-stage{padding:64px 12px 8px}.lb .lb-stage:not(.tall) .lb-img{max-height:calc(100svh - 64px - 8px - 150px)}.lb .lb-p,.lb .lb-n{top:auto;bottom:calc(24px + env(safe-area-inset-bottom,0px))}}
+.hero .btn::after{display:none}.hero .btn:hover{filter:none}
+dialog.lb[open]{background:#16140f}
