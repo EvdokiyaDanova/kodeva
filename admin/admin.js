@@ -234,6 +234,7 @@
 			h('div', { class: 'brand' }, [h('img', { src: '../assets/favicon.svg', alt: '' }), h('span', { text: 'KODEVA · АДМИН' })]),
 			h('nav', { class: 'tabs', 'aria-label': 'Раздели' }, [tab('projects', 'Проекти'), tab('texts', 'Текстове на сайта')]),
 			h('span', { class: 'sp' }),
+			h('a', { class: 'site', href: 'guide.html', target: '_blank', rel: 'noopener', text: '📘 Ръководство' }),
 			h('a', { class: 'site', href: SITE, target: '_blank', rel: 'noopener', text: 'Виж сайта ↗' }),
 			LOCAL ? null : h('button', { class: 'out', type: 'button', text: 'Изход', onclick: function () { if (saveBar.classList.contains('on') && !confirm('Има незапазени промени. Изход все пак?')) return; localStorage.removeItem('kAdminToken'); location.reload(); } })
 		]));
@@ -415,6 +416,7 @@
 			h('label', { class: 'lab', text: 'Ключ от GitHub' }), inp,
 			h('div', { class: 'row', style: 'margin-top:14px' }, [h('button', { class: 'btn', type: 'button', text: 'Вход', onclick: go })]),
 			h('h3', { style: 'margin-top:28px;font-size:18px', text: 'Как се прави ключ (веднъж на 90 дни)' }),
+			h('p', { html: 'Подробно, със снимки: <a href="guide.html" target="_blank" rel="noopener">Ръководство за админ панела</a>' }),
 			h('ol', { html: '<li>Отворете <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com → нов ключ</a>.</li><li><b>Repository access</b>: „Only select repositories“ → <code>kodeva</code>.</li><li><b>Permissions</b> → „Add permissions“ → напишете <code>Contents</code> → изберете <b>Read and write</b>.</li><li>Натиснете <b>Generate token</b>, копирайте ключа и го поставете тук.</li>' })
 		]));
 		inp.focus();

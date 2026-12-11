@@ -13,5 +13,10 @@
 - **Текстове на сайта**: edits `content/site.json`. `tools/build.py` builds the pages from it. `.github/workflows/build.yml` rebuilds and commits them after each save (1-2 min).
 - Sign in: a fine-grained GitHub token for the kodeva repo only, with Contents set to read and write. It is kept in the browser.
 - Field labels, hints and help texts are in `admin/admin.js`. The help pictures in `admin/help/` are screenshots of the site with the field outlined; retake them after big layout changes.
+- How-to guide for the owner: `admin/guide.html` (button „Ръководство“ in the admin); its pictures are in `admin/guide/`.
 - Local test without saving: run `python -m http.server` in this folder and open `/admin/?local=1`.
 - Because the admin commits to `main`, run `git pull` before editing locally.
+
+## Brand kit
+
+`python tools/build_kit.py "<folder>"` builds the folder „Kodeva - Дизайн и брандиране“ (on the Desktop by default). It holds: the logo and the monogram as SVG and PNG (black, white and colour); the print business cards; the design system as PDF and PNG; one sheet with all logos and monograms; and the admin guide as PDF. Run it again after a logo or colour change.

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Kodeva · Ръководство за админ панела</title>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jura:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2b2720;--mute:#6b6152;--line:#ddd3c4;--paper:#f6f2ec;--spice:#9a6a40;--sand:#d2b48c;--night:#2f2c25}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.65 Manrope,system-ui,sans-serif}
+h1,h2,h3{font-family:Jura,sans-serif;font-weight:600;margin:0}
+.top{background:var(--night);color:#f2ece2;padding:44px clamp(20px,6vw,80px) 40px}
+.top small{display:block;color:var(--sand);font:600 13px Jura,sans-serif;letter-spacing:.24em;margin-bottom:10px}
+.top h1{font-size:clamp(30px,4vw,44px)}
+.top p{max-width:720px;color:rgba(242,236,226,.8);margin:12px 0 0}
+.top a{color:var(--sand)}
+.wrap{max-width:980px;margin:0 auto;padding:10px clamp(20px,5vw,40px) 80px}
+nav.toc{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:18px 24px;margin:28px 0}
+nav.toc b{font-family:Jura,sans-serif;letter-spacing:.14em;font-size:13px;color:var(--mute)}
+nav.toc ol{margin:8px 0 0;padding-left:22px;columns:2;column-gap:30px}
+nav.toc a{color:var(--ink);text-decoration:none}nav.toc a:hover{color:var(--spice)}
+section{margin:46px 0}
+section h2{break-after:avoid}
+section h2{font-size:26px;display:flex;gap:12px;align-items:baseline;margin-bottom:10px}
+section h2 span{font-size:15px;color:var(--spice);letter-spacing:.2em}
+figure{margin:16px 0 8px;border-radius:14px;overflow:hidden;border:1.5px solid var(--line);background:#fff;box-shadow:0 14px 40px -24px rgba(43,39,32,.5);break-inside:avoid}
+figure img{display:block;width:100%}
+figcaption{padding:10px 16px;color:var(--mute);font-size:14px}
+ol.steps{padding-left:22px}ol.steps li{margin:6px 0}
+.tip{background:#fbf3e7;border-left:4px solid var(--spice);border-radius:0 12px 12px 0;padding:12px 18px;margin:16px 0}
+.warn{background:#fbeae6;border-left:4px solid #b3402f;border-radius:0 12px 12px 0;padding:12px 18px;margin:16px 0}
+.k{display:inline-block;border:1.5px solid var(--line);background:#fff;border-radius:8px;padding:0 8px;font-weight:600;font-size:15px}
+.i{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--spice);color:var(--spice);font:italic 700 13px Georgia,serif;vertical-align:-3px}
+table{border-collapse:collapse;width:100%;background:#fff;border-radius:12px;overflow:hidden}
+td,th{border-bottom:1px solid var(--line);padding:10px 14px;text-align:left;vertical-align:top}
+th{font-family:Jura,sans-serif;letter-spacing:.08em;font-size:14px;color:var(--mute)}
+.btn{display:inline-block;background:var(--night);color:#f2ece2;border-radius:999px;padding:10px 20px;text-decoration:none;font-weight:600}
+@media print{body{background:#fff;font-size:12.5pt}.top{-webkit-print-color-adjust:exact;print-color-adjust:exact}.noprint{display:none}section{margin:26px 0}figure{box-shadow:none}}
+@page{size:A4;margin:14mm 14mm 16mm}
+</style>
+</head>
+<body>
+<header class="top">
+	<small>KODEVA · АДМИН ПАНЕЛ</small>
+	<h1>Ръководство за ползване</h1>
+	<p>Как да променяте проектите и текстовете на сайта сами, без код. Панелът е на <a href="https://evdokiyadanova.github.io/kodeva/admin/">evdokiyadanova.github.io/kodeva/admin</a>.</p>
+	<p class="noprint" style="margin-top:20px"><a class="btn" href="./" style="background:var(--sand);color:var(--night)">← Към админ панела</a></p>
+</header>
+<div class="wrap">
+	<nav class="toc"><b>СЪДЪРЖАНИЕ</b><ol>
+		<li><a href="#vhod">Вход</a></li><li><a href="#proekti">Списъкът с проекти</a></li><li><a href="#proekt">Редакция на проект</a></li><li><a href="#snimki">Снимки за слайдера</a></li>
+		<li><a href="#info">Бутонът <span class="i">i</span></a></li><li><a href="#tekst">Подробният текст</a></li><li><a href="#tekstove">Текстовете на сайта</a></li><li><a href="#zapis">Запазване</a></li><li><a href="#vaprosi">Чести въпроси</a></li>
+	</ol></nav>
+
+	<section id="vhod"><h2><span>01</span>Вход</h2>
+		<p>За да записва промени в сайта, панелът иска <b>ключ от GitHub</b> (токен). Правите го веднъж и браузърът го помни 90 дни.</p>
+		<figure><img src="guide/login.jpg" alt="Екранът за вход"><figcaption>Екранът за вход: поставете ключа и натиснете „Вход“.</figcaption></figure>
+		<ol class="steps">
+			<li>Отворете <a href="https://github.com/settings/personal-access-tokens/new">github.com → Settings → Developer settings → Fine-grained tokens → Generate new token</a>.</li>
+			<li><b>Token name</b>: например „Kodeva админ“. <b>Expiration</b>: 90 дни.</li>
+			<li><b>Repository access</b>: „Only select repositories“ → изберете <span class="k">kodeva</span>.</li>
+			<li><b>Permissions</b> → „Add permissions“ → в полето за търсене напишете <span class="k">Contents</span> → отметнете го → вдясно сменете на <b>Read and write</b>. Други права не са нужни.</li>
+			<li>Натиснете <b>Generate token</b>, копирайте ключа (започва с <span class="k">github_pat_</span>) и го поставете в панела.</li>
+		</ol>
+		<div class="warn">Пазете ключа като парола: не го пращайте на никого и не го пишете в чат. Ако изтече или го загубите, просто направете нов по същия начин. Бутонът „Изход“ горе вдясно го изтрива от браузъра.</div>
+	</section>
+
+	<section id="proekti"><h2><span>02</span>Списъкът с проекти</h2>
+		<figure><img src="guide/list.jpg" alt="Списъкът с проекти"><figcaption>Всеки проект е карта с главната си снимка, номер, клиент, година и брой снимки.</figcaption></figure>
+		<ul>
+			<li><b>Отваряне:</b> натиснете картата на проекта.</li>
+			<li><b>Смяна на реда:</b> хванете карта с мишката и я плъзнете на новото място. На телефон хванете надписа <span class="k">⠿ плъзни</span>. Редът тук е редът на сайта, а <b>първият проект е голямата карта</b>.</li>
+			<li><b>Нов проект:</b> картата „+ Нов проект“. Появява се след последния проект, преди архива.</li>
+			<li><b>Архив:</b> по-старите проекти са в една карта с надпис „Архив“. Тя винаги стои най-накрая на сайта.</li>
+		</ul>
+	</section>
+
+	<section id="proekt"><h2><span>03</span>Редакция на проект</h2>
+		<figure><img src="guide/edit.jpg" alt="Редакция на проект"><figcaption>Полетата са групирани. Над всяко поле пише какво е, а до него има бутон <span class="i">i</span>.</figcaption></figure>
+		<table>
+			<tr><th>Група</th><th>Какво попълвате</th><th>Къде се вижда</th></tr>
+			<tr><td>Заглавие и кратко описание</td><td>Заглавие и 1–2 изречения, на български и английски</td><td>Картата в списъка и най-горе в отворения проект</td></tr>
+			<tr><td>Снимки за слайдера</td><td>Снимките на проекта</td><td>Въртящият се слайдер в отворения проект. Първите 5 са и в слайдера на секция „Проекти“</td></tr>
+			<tr><td>Данни за проекта</td><td>Клиент, година, етикети „Какво направих“ (със запетаи), линк</td><td>Редът с данни и бутонът „Посетете сайта“ в отворения проект</td></tr>
+			<tr><td>Подробен текст</td><td>Задачата, решението, резултатът</td><td>Най-долу в отворения проект</td></tr>
+			<tr><td>Настройки</td><td>Кратко име за адреса, архив, изтриване</td><td>Линкът към проекта: …/#p-кратко-име</td></tr>
+		</table>
+		<div class="tip">Попълвайте винаги и двата езика. Ако английското поле остане празно, на английската версия ще липсва текст.</div>
+	</section>
+
+	<section id="snimki"><h2><span>04</span>Снимки за слайдера</h2>
+		<figure><img src="guide/images.jpg" alt="Снимките на проекта"><figcaption>Първата снимка е отбелязана „ГЛАВНА“: тя е и картинката на картата в списъка.</figcaption></figure>
+		<ul>
+			<li><b>Добавяне:</b> пуснете снимки от папка върху полето „+ Добави снимки“ или натиснете полето и ги изберете. Може няколко наведнъж. Големите снимки се смаляват автоматично, за да се зарежда сайтът бързо.</li>
+			<li><b>Подреждане:</b> плъзнете снимката на новото място или ползвайте стрелките <span class="k">‹</span> <span class="k">›</span>. На телефон плъзгайте за бутона <span class="k">⠿</span> в средата.</li>
+			<li><b>Махане:</b> бутонът <span class="k">×</span> горе вдясно на снимката.</li>
+			<li><b>Главна снимка:</b> преместете желаната снимка на първо място.</li>
+		</ul>
+		<div class="tip">Най-добре изглеждат хоризонтални снимки с еднакъв формат, например 1600 × 1000 px. Дълга снимка на цяла страница също става: в галерията на цял екран тя се превърта.</div>
+		<p>Архивът подрежда снимките по <b>групи</b>: всяка група е бутон в отворения проект („Highway Huawei“ и т.н.) със свои снимки. Групи се добавят с „+ Нова група“ и се местят със стрелките ↑ ↓.</p>
+	</section>
+
+	<section id="info"><h2><span>05</span>Бутонът <span class="i">i</span>: къде се вижда полето</h2>
+		<figure><img src="guide/info.jpg" alt="Прозорецът с пояснение"><figcaption>Натиснете <span class="i">i</span> до поле: показва снимка от сайта, на която мястото е оградено в червено, и кратко пояснение.</figcaption></figure>
+	</section>
+
+	<section id="tekst"><h2><span>06</span>Подробният текст</h2>
+		<figure><img src="guide/body.jpg" alt="Редакторът на текст"><figcaption>Пишете като в Word. Бутоните над полето оформят текста.</figcaption></figure>
+		<table>
+			<tr><th>Бутон</th><th>Какво прави</th></tr>
+			<tr><td><span class="k">Заглавие</span></td><td>Прави реда малко заглавие, например „Задачата“</td></tr>
+			<tr><td><span class="k">Абзац</span></td><td>Връща реда към обикновен текст</td></tr>
+			<tr><td><span class="k">• Списък</span></td><td>Списък с точки</td></tr>
+			<tr><td><span class="k">Удебелен</span></td><td>Удебелява маркирания текст</td></tr>
+			<tr><td><span class="k">Връзка</span></td><td>Маркирайте текст, натиснете и поставете адрес (https://…)</td></tr>
+			<tr><td><span class="k">Изчисти</span></td><td>Маха оформлението на маркирания текст</td></tr>
+		</table>
+		<div class="tip">При поставяне на копиран текст (Ctrl+V) се взима само текстът, без чужди шрифтове и цветове. Оформете го после с бутоните.</div>
+	</section>
+
+	<section id="tekstove"><h2><span>07</span>Текстовете на сайта</h2>
+		<figure><img src="guide/texts.jpg" alt="Текстовете на сайта"><figcaption>Разделът „Текстове на сайта“: всички текстове, подредени по секциите на сайта, на двата езика.</figcaption></figure>
+		<p>Тук променяте всичко извън проектите: Начало, Услуги, Как работим, За мен, Контакт, Меню и долен край, Google. Сред тях са и <b>текстовете на бутоните</b>: „Да поговорим“, „Вижте проектите“, „Махни чертата“ и бутонът на формата.</p>
+		<ul>
+			<li><b>Главното заглавие:</b> частта в квадратни скоби <span class="k">[ ]</span> се оцветява в бронзово. Пример: <i>Сайтове и онлайн решения, [изградени с прецизност]</i>.</li>
+			<li><b>Списъци</b> (опит, образование, инструменти, избор във формата): редове се добавят с „+ Добави…“, местят се с ↑ ↓ и се трият с „Изтрий“. Промяната важи за двата езика наведнъж.</li>
+			<li><b>Услугите и стъпките</b> са точно по 4, защото иконките и номерата им са фиксирани. Сменяте само текста.</li>
+		</ul>
+		<figure><img src="guide/lists.jpg" alt="Списъци в текстовете"><figcaption>Редовете със заглавие и текст стоят един под друг, на двата езика.</figcaption></figure>
+	</section>
+
+	<section id="zapis"><h2><span>08</span>Запазване</h2>
+		<p>Щом промените нещо, долу се появява лента <b>„Имате незапазени промени“</b>. Промените се записват едва когато натиснете <span class="k">Запази</span>. С <span class="k">Откажи промените</span> всичко се връща както е било.</p>
+		<table>
+			<tr><th>Какво сте променили</th><th>Кога се вижда на сайта</th></tr>
+			<tr><td>Проекти и снимки</td><td>до около 1 минута</td></tr>
+			<tr><td>Текстове на сайта</td><td>до около 2 минути (сайтът се построява наново автоматично)</td></tr>
+		</table>
+		<div class="tip">Ако не виждате промяната, презаредете сайта с <span class="k">Ctrl</span> + <span class="k">F5</span>. Браузърът понякога пази старото копие на страницата.</div>
+		<p>Снимка, махната от слайдера, остава в хранилището на сайта, но не се показва никъде. Изтрит проект изчезва от сайта след „Запази“.</p>
+	</section>
+
+	<section id="vaprosi"><h2><span>09</span>Чести въпроси</h2>
+		<p><b>Пише „Ключът не е валиден или е изтекъл“.</b> Направете нов ключ (точка 01) и влезте отново.</p>
+		<p><b>Пише „Файлът е променен междувременно от другаде“.</b> Някой друг е записал промяна, например от друг компютър. Презаредете панела и направете промяната отново.</p>
+		<p><b>Мога ли да работя от телефона?</b> Да. Полетата се нареждат едно под друго, а снимките се местят с бутона <span class="k">⠿</span> или със стрелките.</p>
+		<p><b>Какво е „кратко име за адреса“?</b> Частта от линка към проекта (…/#p-kadar-media). Само малки латински букви, цифри и тирета. Не го сменяйте, ако вече сте пращали линк към проекта, защото старият линк спира да работи.</p>
+		<p><b>Мога ли да сменя дизайна, цветовете или подредбата на секциите?</b> Не от панела. Панелът е за съдържанието: текстове и снимки. Дизайнът се сменя в кода.</p>
+	</section>
+</div>
+</body>
+</html>
