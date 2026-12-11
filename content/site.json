@@ -1,7 +1,7 @@
 {
  "bg": {
-  "title": "Kodeva · сайтове и онлайн решения",
-  "desc": "Kodeva проектира и изработва сайтове, онлайн магазини и бизнес решения за малкия и средния бизнес. 10 години опит в уеб разработката.",
+  "title": "Изработка на сайтове, WordPress, лого и брандиране | Kodeva",
+  "desc": "Изработка на сайтове и онлайн магазини с WordPress и WooCommerce, лого, брандиране, дизайн система, банери и рекламни материали. Безплатна консултация.",
   "skip": "Към съдържанието",
   "menu": "Меню",
   "nav": [
@@ -23,11 +23,11 @@
   "svc": [
    {
     "title": "Уеб сайтове",
-    "text": "Представителни сайтове, които се зареждат бързо и изглеждат добре на телефон."
+    "text": "Сайтове на WordPress или по поръчка, които се зареждат бързо, изглеждат добре на телефон и се намират в Google."
    },
    {
     "title": "Онлайн магазини",
-    "text": "Каталог, количка, плащане и доставка, готови да продават."
+    "text": "Онлайн магазини с WooCommerce: каталог, количка, плащане и доставка, готови да продават."
    },
    {
     "title": "Бизнес решения",
@@ -35,7 +35,7 @@
    },
    {
     "title": "Лого и визуална идентичност",
-    "text": "Лого, дизайн система, визитки и всички материали, с които марката ви изглежда цялостно."
+    "text": "Лого, брандиране, дизайн система, визитки, банери и рекламни материали, с които марката ви изглежда цялостно."
    }
   ],
   "procT": "Как работим",
@@ -140,8 +140,8 @@
   "foot": "Сайтове и онлайн решения."
  },
  "en": {
-  "title": "Kodeva · websites and online solutions",
-  "desc": "Kodeva designs and builds websites, online shops and business tools for small and medium businesses. 10 years of experience in web development.",
+  "title": "Website design, WordPress, logo and branding | Kodeva",
+  "desc": "Websites and online shops with WordPress and WooCommerce, logo design, branding, design systems, banners and marketing materials. Free first consultation.",
   "skip": "Skip to content",
   "menu": "Menu",
   "nav": [
@@ -163,11 +163,11 @@
   "svc": [
    {
     "title": "Websites",
-    "text": "Polished websites that load fast and look great on a phone."
+    "text": "WordPress or custom-built websites that load fast, look great on a phone and get found on Google."
    },
    {
     "title": "Online shops",
-    "text": "Catalogue, cart, payments and delivery, ready to sell."
+    "text": "WooCommerce online shops: catalogue, cart, payments and delivery, ready to sell."
    },
    {
     "title": "Business tools",
@@ -175,7 +175,7 @@
    },
    {
     "title": "Logo and identity",
-    "text": "Logo, design system, business cards and every material your brand needs to look whole."
+    "text": "Logo, branding, design system, business cards, banners and marketing materials that make your brand look whole."
    }
   ],
   "procT": "How we work",

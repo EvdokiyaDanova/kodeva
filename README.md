@@ -20,3 +20,7 @@
 ## Brand kit
 
 `python tools/build_kit.py "<folder>"` builds the folder „Kodeva - Дизайн и брандиране“ (on the Desktop by default). It holds: the logo and the monogram as SVG and PNG (black, white and colour); the print business cards; the design system as PDF and PNG; one sheet with all logos and monograms; and the admin guide as PDF. Run it again after a logo or colour change. A copy lives in the repo at `dizain-i-brandirane/` with a ZIP and `files.json`; the admin tab „Лого и файлове“ shows every file from that list with its own download buttons; rebuild it with the same script (output `dizain-i-brandirane/Kodeva - Дизайн и брандиране`) and re-zip.
+
+## SEO
+
+`tools/build.py` writes the title and description from `content/site.json`, Open Graph tags, schema.org data (the studio, its services and the projects from `content/projects.json`) and `sitemap.xml`. The share picture `images/og-kodeva.jpg` comes from `python tools/build_og.py`; run it again after a logo change. Submit `https://evdokiyadanova.github.io/kodeva/sitemap.xml` in Google Search Console.

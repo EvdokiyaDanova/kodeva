@@ -58,6 +58,7 @@ for lg, t in T.items():
 <meta property="og:title" content="{e(t['title'])}">
 <meta property="og:description" content="{e(t['desc'])}">
 <meta property="og:url" content="{url}">
+<meta property="og:image" content="https://evdokiyadanova.github.io/kodeva/images/og-kodeva.jpg"><meta property="og:type" content="profile"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#2f2c25">
 <link rel="icon" type="image/svg+xml" href="{b}assets/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

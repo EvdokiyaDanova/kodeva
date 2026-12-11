@@ -31,6 +31,32 @@ ICONS = ['<path d="M6 12H58V48H6Z"/><path d="M6 20H58"/><path class="a" d="M14 3
  '<circle cx="32" cy="32" r="22"/><path class="a" d="M32 18V32L42 38"/><path d="M32 6V10M32 54V58M6 32H10M54 32H58"/>',
  '<path d="M32 6L58 32L32 58L6 32Z"/><path d="M32 6V58"/><path class="a" d="M32 20A12 12 0 0 1 32 44"/>']
 e = html.escape
+PHONE = '+359 898 631 482'
+LINKEDIN = 'https://www.linkedin.com/in/evdokiya-danova-a33446133/'
+_PROJ = _json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'content', 'projects.json'), encoding='utf-8'))
+_PROJ = _PROJ.get('projects', _PROJ) if isinstance(_PROJ, dict) else _PROJ
+SERVICES = {'bg': ['Изработка на сайтове', 'Изработка на сайт с WordPress', 'Онлайн магазин с WooCommerce', 'Уеб дизайн и UX/UI', 'Лого дизайн', 'Брандиране и визуална идентичност',
+                   'Дизайн система', 'Банери и рекламни материали', 'Визитки и печатни материали', 'Бизнес решения и автоматизация'],
+            'en': ['Website design and development', 'WordPress website development', 'WooCommerce online shop', 'Web design and UX/UI', 'Logo design', 'Branding and visual identity',
+                   'Design system', 'Banners and marketing materials', 'Business cards and print design', 'Business tools and automation']}
+def ldjson(lg, t):
+    url = SITE + t['path']
+    biz = {'@type': 'ProfessionalService', '@id': SITE + '#kodeva', 'name': 'Kodeva', 'url': url, 'logo': SITE + 'assets/favicon.svg', 'image': SITE + 'images/og-kodeva.jpg',
+           'description': t['desc'], 'email': EMAIL, 'telephone': PHONE, 'priceRange': '$$', 'areaServed': [{'@type': 'Country', 'name': 'Bulgaria'}, 'Europe'],
+           'address': {'@type': 'PostalAddress', 'addressCountry': 'BG'}, 'availableLanguage': ['bg', 'en'], 'sameAs': [LINKEDIN],
+           'founder': {'@type': 'Person', '@id': SITE + '#evdokiya', 'name': 'Евдокия Коцева' if lg == 'bg' else 'Evdokiya Koceva',
+                       'jobTitle': 'Уеб дизайнер и фронтенд разработчик' if lg == 'bg' else 'Web designer and front-end developer', 'url': url, 'sameAs': [LINKEDIN]},
+           'knowsAbout': ['WordPress', 'WooCommerce', 'UX/UI', 'Branding', 'Logo design', 'Design systems', 'HTML banners', 'Front-end development'],
+           'hasOfferCatalog': {'@type': 'OfferCatalog', 'name': 'Услуги' if lg == 'bg' else 'Services',
+                               'itemListElement': [{'@type': 'Offer', 'itemOffered': {'@type': 'Service', 'name': n}} for n in SERVICES[lg]]}}
+    work = [{'@type': 'CreativeWork', 'name': p.get('title_' + lg) or p.get('title_bg'), 'description': p.get('excerpt_' + lg) or '', 'url': f"{url}#p-{p['slug']}",
+             'image': SITE + p['cover'] if p.get('cover') else None, 'creator': {'@id': SITE + '#evdokiya'}} for p in _PROJ if p.get('slug')]
+    for w in work:
+        if not w['image']: del w['image']
+    site = {'@type': 'WebSite', '@id': SITE + '#site', 'url': SITE, 'name': 'Kodeva', 'inLanguage': ['bg', 'en'], 'publisher': {'@id': SITE + '#kodeva'}}
+    page = {'@type': 'WebPage', 'url': url, 'name': t['title'], 'description': t['desc'], 'inLanguage': lg, 'isPartOf': {'@id': SITE + '#site'}, 'about': {'@id': SITE + '#kodeva'},
+            'hasPart': work}
+    return _json.dumps({'@context': 'https://schema.org', '@graph': [biz, site, page]}, ensure_ascii=False).replace('</', '<\\/')
 # one id for this build (texts + all assets); written to version.txt so an old cached page can tell it is old
 _h = hashlib.md5(open(os.path.abspath(__file__), 'rb').read().replace(b'\r\n', b'\n'))
 for _n in sorted(os.listdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'assets'))):
@@ -62,7 +88,16 @@ for lg, t in T.items():
 <meta property="og:description" content="{e(t['desc'])}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{SITE}{t['path']}">
-<meta property="og:image" content="{SITE}images/projects/shturko-home.jpg">
+<meta property="og:image" content="{SITE}images/og-kodeva.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="Kodeva">
+<meta property="og:locale" content="{'bg_BG' if lg=='bg' else 'en_GB'}">
+<meta property="og:locale:alternate" content="{'en_GB' if lg=='bg' else 'bg_BG'}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="{'Евдокия Коцева' if lg=='bg' else 'Evdokiya Koceva'}">
+<script type="application/ld+json">{ldjson(lg, t)}</script>
 <meta name="theme-color" content="#ebe3d6">
 <link rel="icon" type="image/svg+xml" href="{b}assets/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -180,3 +215,13 @@ for lg, t in T.items():
     open(p, 'w', encoding='utf-8').write(doc)
 open(out + '/version.txt', 'w').write(BUILD + '\n')
 print('ok')
+
+# sitemap.xml for Google Search Console (BG, EN and the e-card; each page lists its other language)
+_pairs = [('', 'en/', '1.0'), ('vizitka/', 'en/vizitka/', '0.5')]
+_urls = ''
+for _bg, _en, _pr in _pairs:
+    for _u in (_bg, _en):
+        _urls += (f'<url><loc>{SITE}{_u}</loc><priority>{_pr}</priority>'
+                  f'<xhtml:link rel="alternate" hreflang="bg" href="{SITE}{_bg}"/><xhtml:link rel="alternate" hreflang="en" href="{SITE}{_en}"/></url>\n')
+open(os.path.join(out, 'sitemap.xml'), 'w', encoding='utf-8', newline='\n').write(
+    '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + _urls + '</urlset>\n')

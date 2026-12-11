@@ -4,7 +4,7 @@ name: Build pages
 on:
   push:
     branches: [main]
-    paths: ['content/site.json', 'tools/build.py', 'assets/**']
+    paths: ['content/site.json', 'content/projects.json', 'tools/build.py', 'assets/**']
   workflow_dispatch:
 permissions:
   contents: write
@@ -20,7 +20,7 @@ jobs:
       - run: python tools/build.py .
       - name: Commit the built pages if they changed
         run: |
-          git add index.html en/index.html version.txt
+          git add index.html en/index.html version.txt sitemap.xml
           if git diff --cached --quiet; then echo "No change"; exit 0; fi
           git -c user.name="kodeva-build" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Build pages from content/site.json"
           git push
