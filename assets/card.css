@@ -92,3 +92,9 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke
 .act svg{flex:none}
 
 .wm .fs{fill:#fff6e6;stroke:none}.wm .fl{stroke:none}
+
+/* occasional light sweep across the card, like a foil catching the light */
+.face::after{content:"";position:absolute;inset:-20% auto -20% 0;width:38%;pointer-events:none;background:linear-gradient(100deg,transparent 0,rgba(255,246,230,.04) 30%,rgba(255,246,230,.22) 50%,rgba(255,246,230,.04) 70%,transparent 100%);transform:translateX(-160%) skewX(-18deg);animation:cardSheen 7s ease-in-out 1.5s infinite;mix-blend-mode:screen}
+.back::after{animation-delay:5s}
+@keyframes cardSheen{0%{transform:translateX(-160%) skewX(-18deg)}22%,100%{transform:translateX(380%) skewX(-18deg)}}
+@media(prefers-reduced-motion:reduce){.face::after{animation:none;display:none}}
