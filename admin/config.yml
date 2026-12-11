@@ -1,0 +1,56 @@
+# Kodeva content admin. Open https://evdokiyadanova.github.io/kodeva/admin/
+# Sign in with a GitHub token (Contents: read and write, only the kodeva repo), or "Work with Local Repository" on the PC.
+# Projects are read by the site at page load, so a save shows on the site about a minute later (after GitHub Pages rebuilds).
+backend:
+  name: github
+  repo: EvdokiyaDanova/kodeva
+  branch: main
+  commit_messages:
+    update: "Content: update {{slug}}"
+site_url: https://evdokiyadanova.github.io/kodeva/
+display_url: https://evdokiyadanova.github.io/kodeva/
+logo:
+  src: https://evdokiyadanova.github.io/kodeva/assets/favicon.svg
+media_folder: images/projects
+public_folder: images/projects
+collections:
+  - name: content
+    label: Съдържание
+    files:
+      - name: projects
+        label: Проекти
+        file: content/projects.json
+        format: json
+        fields:
+          - name: projects
+            label: Проекти
+            label_singular: проект
+            widget: list
+            summary: "{{fields.title_bg}} ({{fields.year}})"
+            hint: Редът тук е редът на сайта. Влачете, за да го смените.
+            fields:
+              - { name: slug, label: "Кратко име за адреса (латиница, тирета)", widget: string, pattern: ['^[a-z0-9-]+$', 'Само малки латински букви, цифри и тирета'] }
+              - { name: title_bg, label: Заглавие (BG), widget: string }
+              - { name: title_en, label: Заглавие (EN), widget: string }
+              - { name: client, label: Клиент, widget: string, required: false }
+              - { name: year, label: Година, widget: string, required: false }
+              - { name: url, label: Линк към сайта, widget: string, required: false }
+              - { name: tags, label: "Какво направих (разделени със запетая)", widget: string, required: false }
+              - { name: excerpt_bg, label: Кратко описание (BG), widget: text }
+              - { name: excerpt_en, label: Кратко описание (EN), widget: text }
+              - { name: body_bg, label: "Подробен текст (BG, HTML: <h3>, <p>, <ul><li>)", widget: text, required: false }
+              - { name: body_en, label: "Подробен текст (EN, HTML)", widget: text, required: false }
+              - { name: cover, label: Главна снимка, widget: image, required: false }
+              - { name: gallery, label: Още снимки, widget: list, required: false, field: { name: image, label: Снимка, widget: image } }
+              - { name: archive, label: "По-стари проекти (архив)", widget: boolean, required: false, default: false }
+              - name: groups
+                label: Групи снимки (за архива)
+                widget: list
+                required: false
+                summary: "{{fields.title_bg}}"
+                fields:
+                  - { name: title_bg, label: Заглавие (BG), widget: string }
+                  - { name: title_en, label: Заглавие (EN), widget: string }
+                  - { name: sub_bg, label: Подзаглавие (BG), widget: string, required: false }
+                  - { name: sub_en, label: Подзаглавие (EN), widget: string, required: false }
+                  - { name: images, label: Снимки, widget: list, field: { name: image, label: Снимка, widget: image } }
