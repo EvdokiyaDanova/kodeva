@@ -63,6 +63,12 @@ ICONS = ['<path d="M6 12H58V48H6Z"/><path d="M6 20H58"/><path class="a" d="M14 3
  '<circle cx="32" cy="32" r="22"/><path class="a" d="M32 18V32L42 38"/><path d="M32 6V10M32 54V58M6 32H10M54 32H58"/>',
  '<path d="M32 6L58 32L32 58L6 32Z"/><path d="M32 6V58"/><path class="a" d="M32 20A12 12 0 0 1 32 44"/>']
 e = html.escape
+# one id for this build (texts + all assets); written to version.txt so an old cached page can tell it is old
+_h = hashlib.md5(open(os.path.abspath(__file__), 'rb').read())
+for _n in sorted(os.listdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'assets'))):
+    _f = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'assets', _n)
+    if os.path.isfile(_f): _h.update(open(_f, 'rb').read())
+BUILD = _h.hexdigest()[:8]
 for lg, t in T.items():
     b = t['base']
     langs = f'<nav class="lang" aria-label="Language"><a href="{b}" hreflang="bg" lang="bg"{" aria-current=\"true\"" if lg=="bg" else ""}>BG</a><a href="{b}en/" hreflang="en" lang="en"{" aria-current=\"true\"" if lg=="en" else ""}>EN</a></nav>'
@@ -94,6 +100,7 @@ for lg, t in T.items():
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jura:wght@300;400;500;600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<script>(function(){{var B="{BUILD}",u=location;if(/[?&]v=/.test(u.search))history.replaceState(null,"",u.pathname+u.hash);fetch("{b}version.txt?"+Date.now(),{{cache:"no-store"}}).then(function(r){{return r.ok?r.text():""}}).then(function(v){{v=v.trim();if(v&&v!==B&&!sessionStorage.getItem("kv"+v)){{sessionStorage.setItem("kv"+v,1);u.replace(u.pathname+"?v="+v+u.hash)}}}}).catch(function(){{}})}})();</script>
 <link rel="stylesheet" href="{b}assets/site.css?v={ver("site.css")}">
 <link rel="stylesheet" href="{b}assets/a11y.css?v={ver("a11y.css")}">
 <script>try{{var a=JSON.parse(localStorage.getItem("kA11y"))||{{}};["contrast","font","links","space","motion","speak"].forEach(function(k){{a[k]&&document.documentElement.classList.add("a11y-"+k)}});a.size&&document.documentElement.classList.add("a11y-z"+a.size)}}catch(e){{}}</script>
@@ -203,4 +210,5 @@ for lg, t in T.items():
 '''
     p = out + ('/index.html' if lg == 'bg' else '/en/index.html')
     open(p, 'w', encoding='utf-8').write(doc)
+open(out + '/version.txt', 'w').write(BUILD + '\n')
 print('ok')
