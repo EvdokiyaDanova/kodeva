@@ -57,7 +57,7 @@ def wm(i):
             '<path d="M463 5A50 50 0 1 0 463 95"/><path d="M503 0C503 62 530 96 548 100C566 96 593 62 593 0"/><path d="M633 100C633 38 660 4 678 0C696 4 723 38 723 100"/>'
             '<ellipse class="fl" cx="428" cy="50" rx="95" ry="11" fill="url(#gw%s)"/><rect class="fl" x="236" y="49.2" width="384" height="1.6" fill="url(#lw%s)"/>'
             '<path class="fs" d="M428 37C429 48.8 429 48.8 506 50C429 51.2 429 51.2 428 63C427 51.2 427 51.2 350 50C427 48.8 427 48.8 428 37Z"/>'
-            '<path class="st" d="M343 100L348 -44"/><path class="st" d="M671 -14L689 -40"/></svg>') % (i, i, i, i)
+            '<path class="eb" d="M405 50H452"/><path class="st" d="M343 100L348 -44"/><path class="st" d="M671 -14L689 -40"/></svg>') % (i, i, i, i)
 ICONS = ['<path d="M6 12H58V48H6Z"/><path d="M6 20H58"/><path class="a" d="M14 30H38M14 38H30"/><path d="M24 56H40M32 48V56"/>',
  '<path d="M8 14H16L22 42H50L56 22H19"/><circle cx="26" cy="51" r="3"/><circle cx="46" cy="51" r="3"/><path class="a" d="M30 30H46"/>',
  '<circle cx="32" cy="32" r="22"/><path class="a" d="M32 18V32L42 38"/><path d="M32 6V10M32 54V58M6 32H10M54 32H58"/>',
@@ -130,7 +130,9 @@ for lg, t in T.items():
     <path d="M1150 420C1090 540 1150 690 1440 770V448C1380 418 1290 394 1150 420Z" fill="url(#d1s)" opacity=".75"/>
     <g fill="none" stroke="#f6efe4" stroke-width="1" opacity=".45"><path d="M1180 440C1270 425 1360 440 1440 462"/><path d="M1174 456C1270 440 1360 454 1440 475"/><path d="M1168 472C1270 455 1360 468 1440 488"/><path d="M1162 488C1270 470 1360 482 1440 501"/><path d="M1156 504C1270 485 1360 496 1440 514"/><path d="M1150 520C1270 500 1360 510 1440 527"/><path d="M1144 536C1270 515 1360 524 1440 540"/></g>
     <path class="draw" pathLength="1" d="M470 900C660 640 880 470 1150 420C1290 394 1380 418 1440 448" fill="none" stroke="#9a6a40" stroke-width="1.3" opacity=".7"/>
+    <g class="drift" fill="none" stroke-linecap="round"><path pathLength="100" d="M1000 446C1060 428 1110 420 1150 419C1230 418 1320 412 1440 404"/><path pathLength="100" d="M1040 440C1090 426 1130 418 1160 416C1250 410 1340 398 1440 386"/><path pathLength="100" d="M1080 432C1110 424 1140 418 1170 414C1260 402 1350 384 1440 366"/></g>
     <path d="M0 700C240 616 470 598 700 648C930 698 1100 640 1440 556V900H0Z" fill="url(#d2)"/>
+    <path class="glint" pathLength="100" d="M0 700C240 616 470 598 700 648C930 698 1100 640 1440 556" fill="none"/>
     <path d="M700 648C820 724 1010 770 1440 704V556C1100 640 930 698 700 648Z" fill="url(#d2s)" opacity=".7"/>
     <g fill="none" stroke="#f6efe4" stroke-width="1" opacity=".38"><path d="M760 640C960 700 1140 650 1440 585" /><path d="M778 653C970 713 1140 663 1440 598" /><path d="M796 666C980 726 1140 676 1440 611" /><path d="M814 679C990 739 1140 689 1440 624" /><path d="M832 692C1000 752 1140 702 1440 637" /><path d="M850 705C1010 765 1140 715 1440 650" /><path d="M868 718C1020 778 1140 728 1440 663" /><path d="M886 731C1030 791 1140 741 1440 676" /><path d="M904 744C1040 804 1140 754 1440 689" /></g>
     <path d="M0 800C300 748 560 764 820 804S1240 846 1440 800V900H0Z" fill="url(#d3)"/>

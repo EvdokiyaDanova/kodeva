@@ -415,3 +415,35 @@ dialog.case .lead{color:rgba(242,236,226,.82)}
 .nest-role{font-size:13px;font-weight:500}
 .nest-hint{font-size:13px;color:#5a5144}
 .vchip small{font-size:14px}
+
+/* hero: gold glint running along the dune crest, sand blown off the ridge by the wind */
+.scene .glint{stroke:#fffaf0;stroke-width:3.2;stroke-linecap:round;stroke-dasharray:9 91;stroke-dashoffset:100;filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 8px rgba(176,120,60,.75));animation:glint 9s ease-in-out 2.5s infinite}
+@keyframes glint{0%{stroke-dashoffset:100;opacity:0}6%{opacity:1}45%{stroke-dashoffset:0;opacity:1}52%,100%{stroke-dashoffset:0;opacity:0}}
+.scene .drift path{stroke:#fffaf0;stroke-width:1.6;stroke-dasharray:1.2 6 .6 9 2 5;opacity:0;animation:drift 5.5s linear infinite}
+.scene .drift path:nth-child(2){animation-delay:1.6s;animation-duration:6.5s;stroke-width:.9}
+.scene .drift path:nth-child(3){animation-delay:3.1s;animation-duration:7.5s;stroke-width:.7}
+@keyframes drift{0%{stroke-dashoffset:0;opacity:0}20%{opacity:.75}75%{opacity:.5}100%{stroke-dashoffset:-60;opacity:0}}
+/* hero business card: the same light sweep as on the card itself */
+.vmini{position:relative;overflow:hidden}
+.vmini::after{content:"";position:absolute;inset:-20% auto -20% 0;width:40%;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,246,230,.05) 30%,rgba(255,246,230,.28) 50%,rgba(255,246,230,.05) 70%,transparent);transform:translateX(-160%) skewX(-18deg);animation:vSheen 7s ease-in-out 2s infinite;mix-blend-mode:screen}
+@keyframes vSheen{0%{transform:translateX(-160%) skewX(-18deg)}22%,100%{transform:translateX(380%) skewX(-18deg)}}
+@media(prefers-reduced-motion:reduce){.scene .glint,.scene .drift,.vmini::after{display:none}}
+html.a11y-motion .scene .glint,html.a11y-motion .scene .drift,html.a11y-motion .vmini::after{display:none}
+
+/* logo: the plain E bar is only shown when "remove the stroke" is on */
+.wm .eb{display:none}
+.nameart.c .wm .eb{display:inline}
+.nameart.c .wm .fl,.nameart.c .wm .fs{display:none}
+.nameart .wm .fs{fill:#fff6e6}
+
+/* menu hover: the item under the pointer turns sand and slides right with a gold line, the rest dim */
+@media (hover:hover){
+ .nav .links.open>a:not(.m-mail){position:relative}
+ .nav .links.open:has(>a:hover)>a:not(.m-mail),.nav.over .links.open:has(>a:hover)>a:not(.m-mail){transition:opacity .35s,transform .35s cubic-bezier(.2,.8,.2,1),color .25s!important;transition-delay:0s!important}
+ .nav .links.open:has(>a:not(.m-mail):hover)>a:not(.m-mail):not(:hover){opacity:.35}
+ .nav .links.open>a:not(.m-mail):hover,.nav.over .links.open>a:not(.m-mail):hover,.nav .links.open>a:not(.m-mail):focus-visible,.nav.over .links.open>a:not(.m-mail):focus-visible{color:var(--sand)!important;transform:translateX(18px)}
+ .nav .links.open>a:not(.m-mail)::after{content:"";position:absolute;left:-30px;right:auto;bottom:.12em;width:0;height:1.5px;background:linear-gradient(90deg,var(--sand),rgba(255,246,230,.9),transparent);box-shadow:0 0 10px rgba(255,236,200,.6);transition:width .45s cubic-bezier(.2,.8,.2,1)}
+ .nav .links.open>a:not(.m-mail):hover::after,.nav .links.open>a:not(.m-mail):focus-visible::after{width:calc(100% + 30px)}
+ .nav .links.open>a:not(.m-mail):hover::before{color:#fff6e6}
+ .nav .links.open>a.m-mail:hover,.nav.over .links.open>a.m-mail:hover{color:var(--sand)!important}
+}

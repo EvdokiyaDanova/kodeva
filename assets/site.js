@@ -19,8 +19,8 @@
 			document.body.classList.toggle('menu-open', on);
 		};
 		menu.addEventListener('click', function () { setMenu(!links.classList.contains('open')); });
-		links.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
-		document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && links.classList.contains('open')) { setMenu(false); menu.focus(); } });
+		links.addEventListener('click', function (e) { var a = e.target.closest('a'); if (a && !/^(mailto|tel):/.test(a.getAttribute('href') || '')) setMenu(false); });
+		document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && links.classList.contains('open') && !document.querySelector('dialog.cs[open]')) { setMenu(false); menu.focus(); } });
 		var bar = document.querySelector('.nav.over');
 		if (bar) { var stick = function () { bar.classList.toggle('stuck', scrollY > 30); }; addEventListener('scroll', stick, { passive: true }); stick(); }
 	}
