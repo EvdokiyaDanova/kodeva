@@ -21,7 +21,8 @@
 		menu.addEventListener('click', function () { setMenu(!links.classList.contains('open')); });
 		links.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
 		document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && links.classList.contains('open')) { setMenu(false); menu.focus(); } });
-		window.addEventListener('resize', function () { if (innerWidth > 860 && links.classList.contains('open')) setMenu(false); });
+		var bar = document.querySelector('.nav.over');
+		if (bar) { var stick = function () { bar.classList.toggle('stuck', scrollY > 30); }; addEventListener('scroll', stick, { passive: true }); stick(); }
 	}
 
 	/* stars */

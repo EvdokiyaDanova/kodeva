@@ -347,7 +347,7 @@ dialog.case::backdrop{background:rgba(22,20,16,.94);-webkit-backdrop-filter:blur
 /* mobile menu: a circle of night spreads from the bottom right over the dunes (2026-12-11) */
 .m-mail{display:none}
 .menu .mi{display:none}
-@media(max-width:860px){
+@media all{
  .nav .logo,.menu{position:relative;z-index:3}
  .menu{display:inline-flex!important;align-items:center;gap:10px;border-radius:999px;padding:0 16px 0 14px;min-height:46px;transition:color .4s,border-color .4s,background .4s}
  .menu .mi{display:grid;width:20px;height:12px;position:relative}
@@ -380,4 +380,13 @@ dialog.case::backdrop{background:rgba(22,20,16,.94);-webkit-backdrop-filter:blur
  .nav .links>a.m-mail::before{content:none}
  .nav .links.open .lang,.nav.over .links.open .lang,.nav .links.open>a.m-mail,.nav.over .links.open>a.m-mail{opacity:1}
 }
-@media(max-width:860px) and (prefers-reduced-motion:reduce){.links,.links.open,.links>a,.links::after,.menu .mi i{transition:none!important}}
+@media(prefers-reduced-motion:reduce){.links,.links.open,.links>a,.links::after,.menu .mi i{transition:none!important}}
+
+/* burger only, same menu on every screen, header stays on top (2026-12-11) */
+.menu .ml{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.menu,.nav .menu{width:50px;height:50px;min-width:0;padding:0!important;justify-content:center;border-radius:50%!important}
+.menu .mi{width:22px}
+.nav.over{position:fixed;transition:background .35s,box-shadow .35s,padding .35s}
+.nav.over.stuck{background:rgba(242,236,226,.88);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(43,39,32,.1);padding-block:calc(8px + env(safe-area-inset-top,0px)) 8px}
+body.menu-open .nav.over,body.menu-open .nav.over.stuck{background:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;transition:none}
+@media(min-width:861px){.links>a,.nav.over .links>a{font-size:clamp(44px,5.4vw,76px)}.links,.links.open,.nav.over .links.open{padding:120px 12vw 30vh}}
