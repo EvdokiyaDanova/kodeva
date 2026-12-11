@@ -64,7 +64,7 @@ for lg, t in T.items():
 <link href="https://fonts.googleapis.com/css2?family=Jura:wght@300;400;600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{b}assets/card.css?v={ver("card.css")}">
 <link rel="stylesheet" href="{b}assets/a11y.css?v={ver("a11y.css")}">
-<script>try{{var a=JSON.parse(localStorage.getItem("kA11y"))||{{}};["contrast","font","links","space","motion"].forEach(function(k){{a[k]&&document.documentElement.classList.add("a11y-"+k)}});a.size&&document.documentElement.classList.add("a11y-z"+a.size)}}catch(e){{}}</script>
+<script>try{{var a=JSON.parse(localStorage.getItem("kA11y"))||{{}};["contrast","font","links","space","motion","speak"].forEach(function(k){{a[k]&&document.documentElement.classList.add("a11y-"+k)}});a.size&&document.documentElement.classList.add("a11y-z"+a.size)}}catch(e){{}}</script>
 <script>window.KC={{url:{url!r},name:{t['name']!r},role:{t['role']!r},org:'Kodeva',email:{EMAIL!r},phone:{PHONE!r},site:{SITE!r},li:{LINKEDIN!r},copied:{t['copied']!r}}};</script>
 <script defer src="{b}assets/card.js?v={ver("card.js")}"></script>
 <script defer src="{b}assets/contact-sheet.js?v={ver("contact-sheet.js")}"></script>

@@ -1,10 +1,22 @@
 /* Accessibility modes, switched by assets/a11y.js (classes on <html>) */
 html.a11y-z1 body{zoom:1.15}html.a11y-z2 body{zoom:1.3}html.a11y-z3 body{zoom:1.5}
-html.a11y-contrast{--mute:#3a3429;--spice:#6e4726;--olive:#3a3429;--line:#8f8270}
-html.a11y-contrast .dark,html.a11y-contrast .dark .lead,html.a11y-contrast .dark p,html.a11y-contrast .dark li,html.a11y-contrast .dark small,html.a11y-contrast dialog.case,html.a11y-contrast dialog.case p{color:#fff}
-html.a11y-contrast .dark .num,html.a11y-contrast .dark .sub,html.a11y-contrast .dark time{color:#f0d9b5}
-html.a11y-contrast .tags span{opacity:1}
-html.a11y-contrast *{text-shadow:none}
+html.a11y-contrast{--ink:#000;--mute:#000;--spice:#4a2f14;--olive:#000;--line:#000;--paper:#fffdf8;--pale:#fff;--night:#000;--night2:#000}
+html.a11y-contrast body:not(.kc){background:#fffdf8;color:#000}
+html.a11y-contrast body.kc{--mute:#fff;--line:rgba(255,217,154,.7);--sand:#ffd99a;background:#000;color:#fff}
+html.a11y-contrast .scene,html.a11y-contrast .sky{opacity:.22}
+html.a11y-contrast .dark,html.a11y-contrast dialog.case,html.a11y-contrast .nameart{background:#000!important;color:#fff}
+html.a11y-contrast .dark *:not(svg):not(svg *):not(.btn):not(.btn *),html.a11y-contrast dialog.case *:not(svg):not(svg *){color:#fff!important}
+html.a11y-contrast .dark .num,html.a11y-contrast .dark .sub,html.a11y-contrast .dark time,html.a11y-contrast .dark .num b{color:#ffd99a!important}
+html.a11y-contrast .hero .avail{color:#000}
+html.a11y-contrast .num b,html.a11y-contrast .xp time{color:#4a2f14}
+html.a11y-contrast .dark .chips input:checked+span{color:#000!important;background:#ffd99a}
+html.a11y-contrast .tags span{opacity:1;border-width:1.5px}
+html.a11y-contrast .btn,html.a11y-contrast .vchip,html.a11y-contrast .menu{border:2px solid currentColor!important}
+html.a11y-contrast .vchip{background:#fff}
+html.a11y-contrast a:not(.btn):not(.logo):not(.vchip){text-decoration:underline;text-underline-offset:3px}
+html.a11y-contrast *{text-shadow:none!important}
+html.a11y-contrast :focus-visible{outline:3px solid #000!important;outline-offset:3px}
+html.a11y-contrast .dark :focus-visible,html.a11y-contrast dialog.case :focus-visible{outline-color:#ffd99a!important}
 html.a11y-font body,html.a11y-font body *:not(svg):not(svg *){font-family:Verdana,"Segoe UI",Arial,sans-serif!important;letter-spacing:normal!important}
 html.a11y-links a:not(.a11y-p a){text-decoration:underline!important;text-underline-offset:3px;text-decoration-thickness:1.5px}
 html.a11y-space body{line-height:1.8}

@@ -416,19 +416,12 @@ dialog.case .lead{color:rgba(242,236,226,.82)}
 .nest-hint{font-size:13px;color:#5a5144}
 .vchip small{font-size:14px}
 
-/* hero: gold glint running along the dune crest, sand blown off the ridge by the wind */
-.scene .glint{stroke:#fffaf0;stroke-width:3.2;stroke-linecap:round;stroke-dasharray:9 91;stroke-dashoffset:100;filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 8px rgba(176,120,60,.75));animation:glint 9s ease-in-out 2.5s infinite}
-@keyframes glint{0%{stroke-dashoffset:100;opacity:0}6%{opacity:1}45%{stroke-dashoffset:0;opacity:1}52%,100%{stroke-dashoffset:0;opacity:0}}
-.scene .drift path{stroke:#fffaf0;stroke-width:1.6;stroke-dasharray:1.2 6 .6 9 2 5;opacity:0;animation:drift 5.5s linear infinite}
-.scene .drift path:nth-child(2){animation-delay:1.6s;animation-duration:6.5s;stroke-width:.9}
-.scene .drift path:nth-child(3){animation-delay:3.1s;animation-duration:7.5s;stroke-width:.7}
-@keyframes drift{0%{stroke-dashoffset:0;opacity:0}20%{opacity:.75}75%{opacity:.5}100%{stroke-dashoffset:-60;opacity:0}}
 /* hero business card: the same light sweep as on the card itself */
 .vmini{position:relative;overflow:hidden}
 .vmini::after{content:"";position:absolute;inset:-20% auto -20% 0;width:40%;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,246,230,.05) 30%,rgba(255,246,230,.28) 50%,rgba(255,246,230,.05) 70%,transparent);transform:translateX(-160%) skewX(-18deg);animation:vSheen 7s ease-in-out 2s infinite;mix-blend-mode:screen}
 @keyframes vSheen{0%{transform:translateX(-160%) skewX(-18deg)}22%,100%{transform:translateX(380%) skewX(-18deg)}}
-@media(prefers-reduced-motion:reduce){.scene .glint,.scene .drift,.vmini::after{display:none}}
-html.a11y-motion .scene .glint,html.a11y-motion .scene .drift,html.a11y-motion .vmini::after{display:none}
+@media(prefers-reduced-motion:reduce){.vmini::after{display:none}}
+html.a11y-motion .vmini::after{display:none}
 
 /* logo: the plain E bar is only shown when "remove the stroke" is on */
 .wm .eb{display:none}
@@ -447,3 +440,15 @@ html.a11y-motion .scene .glint,html.a11y-motion .scene .drift,html.a11y-motion .
  .nav .links.open>a:not(.m-mail):hover::before{color:#fff6e6}
  .nav .links.open>a.m-mail:hover,.nav.over .links.open>a.m-mail:hover{color:var(--sand)!important}
 }
+
+/* hero: a gold line running round the sun, to point at the business card */
+.scene .orbit{fill:none;stroke:#c9974f;stroke-width:2.2;stroke-linecap:round;stroke-dasharray:18 82;filter:drop-shadow(0 0 5px rgba(214,160,80,.7));animation:heroOrbit 8s linear infinite}
+@keyframes heroOrbit{to{stroke-dashoffset:-100}}
+@media(prefers-reduced-motion:reduce){.scene .orbit{animation:none;stroke-dasharray:none;opacity:.45}}
+html.a11y-motion .scene .orbit{animation:none;stroke-dasharray:none;opacity:.45}
+
+/* hero: a light glint running along the front dune crest */
+.scene .glint{stroke:#fffaf0;stroke-width:3.2;stroke-linecap:round;stroke-dasharray:9 91;stroke-dashoffset:100;filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 8px rgba(176,120,60,.75));animation:glint 9s ease-in-out 2.5s infinite}
+@keyframes glint{0%{stroke-dashoffset:100;opacity:0}6%{opacity:1}45%{stroke-dashoffset:0;opacity:1}52%,100%{stroke-dashoffset:0;opacity:0}}
+@media(prefers-reduced-motion:reduce){.scene .glint{display:none}}
+html.a11y-motion .scene .glint{display:none}

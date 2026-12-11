@@ -96,7 +96,7 @@ for lg, t in T.items():
 <link href="https://fonts.googleapis.com/css2?family=Jura:wght@300;400;500;600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{b}assets/site.css?v={ver("site.css")}">
 <link rel="stylesheet" href="{b}assets/a11y.css?v={ver("a11y.css")}">
-<script>try{{var a=JSON.parse(localStorage.getItem("kA11y"))||{{}};["contrast","font","links","space","motion"].forEach(function(k){{a[k]&&document.documentElement.classList.add("a11y-"+k)}});a.size&&document.documentElement.classList.add("a11y-z"+a.size)}}catch(e){{}}</script>
+<script>try{{var a=JSON.parse(localStorage.getItem("kA11y"))||{{}};["contrast","font","links","space","motion","speak"].forEach(function(k){{a[k]&&document.documentElement.classList.add("a11y-"+k)}});a.size&&document.documentElement.classList.add("a11y-z"+a.size)}}catch(e){{}}</script>
 <script defer src="{b}assets/site.js?v={ver("site.js")}"></script>
 <script defer src="{b}assets/contact-sheet.js?v={ver("contact-sheet.js")}"></script>
 <script defer src="{b}assets/a11y.js?v={ver("a11y.js")}"></script>
@@ -125,12 +125,11 @@ for lg, t in T.items():
       <linearGradient id="d3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f6650"/><stop offset="1" stop-color="#2f2c25"/></linearGradient>
     </defs>
     <rect width="1440" height="900" fill="url(#sky)"/>
-    <g class="sun"><circle cx="1080" cy="300" r="190" fill="url(#sunG)"/><circle cx="1080" cy="300" r="250" fill="none" stroke="#b08b62" opacity=".14"/></g>
+    <g class="sun"><circle cx="1080" cy="300" r="190" fill="url(#sunG)"/><circle cx="1080" cy="300" r="250" fill="none" stroke="#b08b62" opacity=".14"/></g><circle class="orbit" cx="1080" cy="300" r="250" pathLength="100"/>
     <path d="M470 900C660 640 880 470 1150 420C1290 394 1380 418 1440 448V900Z" fill="url(#d1)"/>
     <path d="M1150 420C1090 540 1150 690 1440 770V448C1380 418 1290 394 1150 420Z" fill="url(#d1s)" opacity=".75"/>
     <g fill="none" stroke="#f6efe4" stroke-width="1" opacity=".45"><path d="M1180 440C1270 425 1360 440 1440 462"/><path d="M1174 456C1270 440 1360 454 1440 475"/><path d="M1168 472C1270 455 1360 468 1440 488"/><path d="M1162 488C1270 470 1360 482 1440 501"/><path d="M1156 504C1270 485 1360 496 1440 514"/><path d="M1150 520C1270 500 1360 510 1440 527"/><path d="M1144 536C1270 515 1360 524 1440 540"/></g>
     <path class="draw" pathLength="1" d="M470 900C660 640 880 470 1150 420C1290 394 1380 418 1440 448" fill="none" stroke="#9a6a40" stroke-width="1.3" opacity=".7"/>
-    <g class="drift" fill="none" stroke-linecap="round"><path pathLength="100" d="M1000 446C1060 428 1110 420 1150 419C1230 418 1320 412 1440 404"/><path pathLength="100" d="M1040 440C1090 426 1130 418 1160 416C1250 410 1340 398 1440 386"/><path pathLength="100" d="M1080 432C1110 424 1140 418 1170 414C1260 402 1350 384 1440 366"/></g>
     <path d="M0 700C240 616 470 598 700 648C930 698 1100 640 1440 556V900H0Z" fill="url(#d2)"/>
     <path class="glint" pathLength="100" d="M0 700C240 616 470 598 700 648C930 698 1100 640 1440 556" fill="none"/>
     <path d="M700 648C820 724 1010 770 1440 704V556C1100 640 930 698 700 648Z" fill="url(#d2s)" opacity=".7"/>
