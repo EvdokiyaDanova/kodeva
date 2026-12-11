@@ -33,6 +33,16 @@
 		stars.innerHTML = h;
 	}
 
+	/* hero: the dune glint runs only while the mouse is over the lower part of the hero (buttons and dunes) */
+	var hero = document.querySelector('.hero');
+	if (hero && window.matchMedia && matchMedia('(hover: hover)').matches) {
+		hero.addEventListener('mousemove', function (e) {
+			var r = hero.getBoundingClientRect();
+			hero.classList.toggle('glint-on', e.clientY - r.top > r.height * .55);
+		});
+		hero.addEventListener('mouseleave', function () { hero.classList.remove('glint-on'); });
+	}
+
 	/* name toggle */
 	var art = document.getElementById('nameart'), flip = document.getElementById('flip');
 	if (art && flip) flip.addEventListener('click', function () {
