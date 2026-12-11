@@ -595,3 +595,8 @@ html.a11y-motion .nav .menu:hover::after{animation:none;background:linear-gradie
 @media(max-width:700px){.lb .lb-stage{padding:64px 12px 8px}.lb .lb-stage:not(.tall) .lb-img{max-height:calc(100svh - 64px - 8px - 150px)}.lb .lb-p,.lb .lb-n{top:auto;bottom:calc(24px + env(safe-area-inset-bottom,0px))}}
 .hero .btn::after{display:none}.hero .btn:hover{filter:none}
 dialog.lb[open]{background:#16140f}
+/* name box: with the line removed, the accent drops into the A and becomes its crossbar */
+.nameart .wm .st.ac{d:path("M671 -14L689 -40");transition:d .7s cubic-bezier(.5,0,.2,1),opacity .4s}
+.nameart.c .wm .st.ac{opacity:1;d:path("M641 64L715 64")}
+@media(prefers-reduced-motion:reduce){.nameart .wm .st.ac{transition:none}}
+html.a11y-motion .nameart .wm .st.ac{transition:none}
