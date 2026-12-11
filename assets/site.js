@@ -140,7 +140,7 @@
 	var lbLoad = function (dir) {
 		var im = lbImg(), next = lbItems[lbAt];
 		if (calm() || !im.animate) { im.src = next; im.onload = function () { lbFit(im); }; lbPaint(); return; }
-		lbBusy = true;
+		lbBusy = true; lbSettle(1600);
 		im.animate([{ opacity: 1, transform: 'none', filter: 'blur(0)' }, { opacity: 0, transform: 'translateX(' + (-dir * 60) + 'px) scale(.96)', filter: 'blur(6px)' }], { duration: 200, easing: 'ease-in', fill: 'forwards' }).onfinish = function () {
 			var pre = new Image(); pre.src = next;
 			var show = function () {
@@ -158,6 +158,16 @@
 		var k = [{ transform: 'translate(' + (rect.left + rect.width / 2 - r.left - r.width / 2) + 'px,' + (rect.top + rect.height / 2 - r.top - r.height / 2) + 'px) scale(' + (rect.width / r.width) + ',' + (rect.height / r.height) + ')', borderRadius: '18px', opacity: .6 }, { transform: 'none', borderRadius: '12px', opacity: 1 }];
 		return im.animate(back ? k.reverse() : k, { duration: back ? 420 : 640, easing: 'cubic-bezier(.2,.85,.15,1)', fill: 'forwards' });
 	};
+	/* safety net: if a browser pauses or drops an animation (busy tab, debugger, power saving), jump to the end state */
+	var lbSettleT = null;
+	var lbSettle = function (ms) {
+		clearTimeout(lbSettleT);
+		lbSettleT = setTimeout(function () {
+			if (!lb || !lb.open || !lb.getAnimations) return;
+			lb.getAnimations({ subtree: true }).forEach(function (a) { if (a.playState !== 'finished') try { a.finish(); } catch (e) { a.cancel(); } });
+			lbBusy = false;
+		}, ms);
+	};
 	var lbOpen = function (items, i, from, cap) {
 		if (!lb) return; lbItems = items; lbAt = i; lbFrom = from || null; lbCap = cap || null;
 		lb.innerHTML = '<div class="lb-stage"><img class="lb-img" alt="" draggable="false"></div>' +
@@ -172,26 +182,27 @@
 		var go = function () {
 			lbFit(im);
 			if (calm() || !im.animate) return;
-			lb.animate([{ backgroundColor: 'rgba(26,24,19,0)' }, { backgroundColor: 'rgba(22,20,16,1)' }], { duration: 500, easing: 'ease-out' });
 			var src0 = from && from.getBoundingClientRect ? from.getBoundingClientRect() : null;
 			if (!fly(im, src0)) im.animate([{ opacity: 0, transform: 'scale(.9)' }, { opacity: 1, transform: 'none' }], { duration: 500, easing: 'cubic-bezier(.2,.8,.2,1)' });
 			[].forEach.call(lb.querySelectorAll('.lb-x,.lb-p,.lb-n,.lb-foot'), function (el, k) { el.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 420, delay: 260 + k * 60, easing: 'ease-out', fill: 'backwards' }); });
 		};
 		if (im.complete && im.naturalWidth) go(); else im.onload = function () { im.onload = null; go(); };
+		lbSettle(1400);
 	};
 	var lbClose = function () {
 		if (!lb || !lb.open) return;
-		var im = lbImg(), done = function () { lb.close(); };
+		var im = lbImg(), done = function () { clearTimeout(lbSettleT); if (lb.open) lb.close(); };
 		if (calm() || !im || !im.animate) return done();
 		var back = lbFrom && lbFrom.getBoundingClientRect && lbFrom.isConnected && lbItems[lbAt] === (lbFrom.currentSrc || lbFrom.src) ? fly(im, lbFrom.getBoundingClientRect(), true) : null;
 		if (!back) back = im.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(.92)' }], { duration: 300, easing: 'ease-in', fill: 'forwards' });
 		lb.animate([{ backgroundColor: 'rgba(22,20,16,1)' }, { backgroundColor: 'rgba(26,24,19,0)' }], { duration: 380, easing: 'ease-in', fill: 'forwards' });
 		[].forEach.call(lb.querySelectorAll('.lb-x,.lb-p,.lb-n,.lb-foot'), function (el) { el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, fill: 'forwards' }); });
-		back.onfinish = done;
+		var t = setTimeout(done, 800);
+		back.onfinish = function () { clearTimeout(t); done(); };
 	};
 	if (lb) {
 		lb.addEventListener('click', function (e) { var g = e.target.closest('.lb-go'); if (g && typeof openCase === 'function') { lb.close(); openCase(g.getAttribute('data-slug')); } });
-		lb.addEventListener('close', function () { document.body.classList.remove('lb-on'); lb.innerHTML = ''; });
+		lb.addEventListener('close', function () { document.body.classList.remove('lb-on'); if (lb.getAnimations) lb.getAnimations().forEach(function (a) { a.cancel(); }); /* the closing fade keeps its end state; drop it so the next opening has its dark background */ lb.innerHTML = ''; });
 		lb.addEventListener('cancel', function (e) { e.preventDefault(); lbClose(); });
 		lb.addEventListener('click', function (e) {
 			if (e.target.closest('.lb-x') || e.target === lb || e.target.classList.contains('lb-stage')) return lbClose();

@@ -5,8 +5,8 @@
 	var me = document.currentScript, id = me && me.getAttribute('data-ga');
 	if (!id) return;
 	var en = document.documentElement.lang === 'en', KEY = 'kConsent';
-	var T = en ? { t: 'Cookies', p: 'I use Google Analytics cookies to see how many people visit the site and where they come from. No ads and nothing personal.', y: 'Accept', n: 'Decline', l: 'Cookies' }
-		: { t: 'Бисквитки', p: 'Използвам бисквитки на Google Analytics, за да виждам колко хора посещават сайта и откъде идват. Без реклами и без лични данни.', y: 'Приемам', n: 'Отказвам', l: 'Бисквитки' };
+	var T = en ? { t: 'Cookies', p: 'Cookies for Google Analytics only. No ads, no personal data.', y: 'Accept', n: 'Decline', l: 'Cookies' }
+		: { t: 'Бисквитки', p: 'Бисквитки само за Google Analytics. Без реклами и без лични данни.', y: 'Приемам', n: 'Отказвам', l: 'Бисквитки' };
 	var get = function () { try { return localStorage.getItem(KEY); } catch (e) { return null; } };
 	var set = function (v) { try { localStorage.setItem(KEY, v); } catch (e) {} };
 	var loaded = false;
@@ -46,7 +46,7 @@
 		var c = get();
 		if (c === 'yes') load(); else if (c !== 'no') setTimeout(ask, 1200);
 		var f = document.querySelector('.foot .in');
-		if (f) { var a = document.createElement('a'); a.href = '#'; a.textContent = T.l; a.onclick = function (e) { e.preventDefault(); ask(); }; f.appendChild(a); }
+		if (f) { var a = document.createElement('a'); a.href = '#'; a.className = 'kc-l'; a.textContent = T.l; a.onclick = function (e) { e.preventDefault(); ask(); }; f.insertBefore(a, f.querySelector('img')); } /* before the monogram, so the monogram stays last */
 	};
 	if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
