@@ -509,25 +509,8 @@ body.lb-on{overflow:hidden}
 .nav .hlang a:not([aria-current]):hover::after{transform:scaleY(.45)}
 html.a11y-contrast .nav .hlang a{color:#000}
 
-/* hero calls to action, Dune style: text on a gold horizon line; on hover a half sun glides along it and the arrow moves on */
-.hero .cta{gap:14px 44px;align-items:center}
-.dl{position:relative;display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:6px 2px 14px;text-decoration:none;font:500 15px/1 Jura,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--ink)}
-.dl::before{content:"";position:absolute;left:0;right:0;bottom:6px;height:1.5px;background:linear-gradient(90deg,var(--spice),#e2bf8a 55%,rgba(154,106,64,0));transform-origin:left;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
-.dl::after{content:"";position:absolute;left:0;bottom:7px;width:14px;height:7px;border-radius:14px 14px 0 0;background:radial-gradient(circle at 50% 100%,#f3d6a6,var(--spice) 85%);box-shadow:0 -2px 10px rgba(201,151,79,.5);transform:translateX(0) scaleY(0);transform-origin:bottom;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
-.dl i{font-style:normal;font-family:Manrope,sans-serif;letter-spacing:0;color:var(--spice);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
-.dl:hover::after,.dl:focus-visible::after{transform:translateX(var(--sun,120px)) scaleY(1)}
-.dl:hover i,.dl:focus-visible i{transform:translateX(6px)}
-.dl.f{font-weight:600;color:var(--ink)}
-.dl.f::before{height:2px}
-.dl.o{color:#5a5144}
-.dl.o::before{background:linear-gradient(90deg,rgba(43,39,32,.45),rgba(43,39,32,.12) 70%,transparent)}
-.dl.o:hover{color:var(--ink)}
-.dl.o:hover::before{background:linear-gradient(90deg,var(--spice),#e2bf8a 55%,rgba(154,106,64,0))}
-@media(prefers-reduced-motion:reduce){.dl::after,.dl i,.dl::before{transition:none}}
-html.a11y-contrast .dl,html.a11y-contrast .dl.o{color:#000}
 .nav .hlang a,.nav.over .hlang a{color:#645a4b}
 .nav .hlang a[aria-current],.nav.over .hlang a[aria-current]{color:var(--ink)}
-.dl i{color:#7a522d}
 /* bigger mark on the hero business card */
 .vmini img{width:40px;height:40px}
 @media(min-width:980px){.vmini img{width:110px;height:110px;border-radius:18px}}
@@ -549,31 +532,7 @@ html.a11y-contrast .dl,html.a11y-contrast .dl.o{color:#000}
 .nav .hlang a:not([aria-current]):hover::after{transform:scale(.7)}
 .nav .hlang a::after,.nav .hlang a[aria-current]:hover::after{width:40px;height:40px;margin:-18px 0 0 -19px}
 .nav .hlang{overflow:visible}
-/* hero links: a soft light halo behind the words so they read over the dune */
-.hero .cta{gap:14px 26px}
-.dl{padding:6px 18px 14px;border-radius:16px;background:radial-gradient(ellipse 75% 90% at 50% 45%,rgba(244,239,230,.92) 45%,rgba(244,239,230,.6) 70%,rgba(244,239,230,0) 100%);backdrop-filter:blur(2px)}
-.dl::before{left:18px;right:18px}
-.dl::after{left:18px}
-.dl.o{color:var(--ink)}
-.dl span{text-shadow:0 0 12px rgba(244,239,230,.9)}
-.dl{backdrop-filter:none}
 
-/* hero links like the menu: small number, light Jura word; on hover the word turns bronze and slides, a glowing gold line runs under it, the other link dims */
-.hero .cta{gap:6px 30px}
-.dl{gap:12px;align-items:baseline;padding:10px 20px 16px;font:300 clamp(20px,2vw,26px)/1.1 Jura,sans-serif;letter-spacing:.04em;text-transform:none;color:var(--ink);transition:opacity .35s}
-.dl.f,.dl.o{font-weight:400;color:var(--ink)}
-.dl small{font:500 12px/1 Jura,sans-serif;letter-spacing:.2em;color:#7a522d;transform:translateY(-.5em)}
-.dl span{display:inline-block;transition:transform .35s cubic-bezier(.2,.8,.2,1),color .25s}
-.dl i{display:none}
-.dl::after{display:none}
-.dl::before{left:12px!important;right:auto!important;width:0;bottom:8px;height:1.5px!important;background:linear-gradient(90deg,var(--spice),#e8c48c 60%,transparent)!important;box-shadow:0 0 10px rgba(226,191,138,.8);transform:none!important;transition:width .45s cubic-bezier(.2,.8,.2,1)}
-.dl.f::before{width:34px}
-.dl:hover::before,.dl:focus-visible::before{width:calc(100% - 24px)}
-.dl:hover span,.dl:focus-visible span{transform:translateX(10px);color:#7a522d}
-.dl:hover small{color:var(--ink)}
-.cta:has(.dl:hover) .dl:not(:hover){opacity:.45}
-@media(prefers-reduced-motion:reduce){.dl span,.dl::before{transition:none}}
-html.a11y-contrast .dl span{color:#000}
 
 /* one hover for the sand "→" links (project caption, business card links): a glowing gold line runs under, the arrow moves on */
 .lk{position:relative;display:inline-flex;align-items:baseline;gap:8px;padding-bottom:6px;text-decoration:none!important;cursor:pointer;transition:color .25s}
@@ -585,3 +544,32 @@ html.a11y-contrast .dl span{color:#000}
 .ring-cap{cursor:pointer}
 @media(prefers-reduced-motion:reduce){.lk::after,.lk .ax{transition:none}}
 .ring-cap .lk span{font:inherit;letter-spacing:normal;text-transform:none;color:inherit}
+
+/* hero buttons: on hover a gold line with a silver glint runs round the outline */
+@property --ba{syntax:'<angle>';inherits:false;initial-value:0deg}
+.hero .btn{position:relative;isolation:isolate}
+.hero .btn::after{content:"";position:absolute;inset:-2px;border-radius:inherit;padding:2px;pointer-events:none;
+ background:conic-gradient(from var(--ba),transparent 0 62%,rgba(201,151,79,.0) 64%,#c9974f 76%,#f3d6a6 84%,#ffffff 88%,#d9dde2 90%,transparent 94%);
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+ opacity:0;transition:opacity .3s}
+.hero .btn:hover::after,.hero .btn:focus-visible::after{opacity:1;animation:btnRun 1.8s linear infinite}
+.hero .btn:hover{filter:drop-shadow(0 0 8px rgba(226,191,138,.45))}
+@keyframes btnRun{to{--ba:360deg}}
+@media(prefers-reduced-motion:reduce){.hero .btn:hover::after{animation:none;background:linear-gradient(90deg,#c9974f,#f3d6a6)}}
+html.a11y-motion .hero .btn:hover::after{animation:none;background:linear-gradient(90deg,#c9974f,#f3d6a6)}
+
+/* language switch: only a gold underline under the active language */
+.nav .hlang::after,.nav .hlang a::after{display:none!important}
+.nav .hlang a,.nav.over .hlang a{position:relative;padding:10px 6px 8px}
+.nav .hlang a::before{content:"";display:block!important;position:absolute;left:6px;right:6px;bottom:4px;height:1.5px;background:linear-gradient(90deg,#9a6a40,#e2bf8a);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.nav .hlang a[aria-current]::before{transform:scaleX(1)}
+.nav .hlang a:not([aria-current]):hover::before{transform:scaleX(.5)}
+/* menu button: on hover the gold ray runs round the circle, like the hero buttons */
+.nav .menu{position:relative;isolation:isolate}
+.nav .menu::after{content:"";position:absolute;inset:-2px;border-radius:50%;padding:2px;pointer-events:none;
+ background:conic-gradient(from var(--ba),transparent 0 62%,#c9974f 76%,#f3d6a6 84%,#ffffff 88%,#d9dde2 90%,transparent 94%);
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+ opacity:0;transition:opacity .3s}
+.nav .menu:hover::after,.nav .menu:focus-visible::after{opacity:1;animation:btnRun 1.8s linear infinite}
+html.a11y-motion .nav .menu:hover::after{animation:none;background:linear-gradient(90deg,#c9974f,#f3d6a6)}
+@media(prefers-reduced-motion:reduce){.nav .menu:hover::after{animation:none;background:linear-gradient(90deg,#c9974f,#f3d6a6)}}

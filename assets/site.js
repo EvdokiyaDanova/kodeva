@@ -43,13 +43,6 @@
 		hero.addEventListener('mouseleave', function () { hero.classList.remove('glint-on'); });
 	}
 
-	/* hero links: the half sun glides to the end of each line */
-	[].forEach.call(document.querySelectorAll('.dl'), function (a) {
-		var set = function () { a.style.setProperty('--sun', Math.max(0, a.offsetWidth - 50) + 'px'); };
-		set(); window.addEventListener('resize', set);
-		if (document.fonts && document.fonts.ready) document.fonts.ready.then(set);
-	});
-
 	/* name toggle */
 	var art = document.getElementById('nameart'), flip = document.getElementById('flip');
 	if (art && flip) flip.addEventListener('click', function () {
@@ -65,7 +58,7 @@
 		o = o || {};
 		var n = items.length; if (!n) return null;
 		host.classList.add('ring');
-		host.innerHTML = '<div class="ring-stage" tabindex="0" role="group" aria-roledescription="carousel"><div class="ring-spin">' +
+		host.innerHTML = '<div class="ring-stage" tabindex="0" role="group" aria-roledescription="carousel" aria-label="' + (document.documentElement.lang === 'en' ? 'Project images, use the arrow keys' : 'Снимки от проекти, листи със стрелките') + '"><div class="ring-spin">' +
 			items.map(function (it, i) { return '<figure class="ring-item" data-i="' + i + '"><img src="' + esc(it.src) + '" alt="' + esc(it.alt || '') + '" loading="' + (i < 3 ? 'eager' : 'lazy') + '" draggable="false"></figure>'; }).join('') +
 			'</div></div><div class="ring-ui">' +
 			'<button class="ring-btn" type="button" data-d="-1" aria-label="' + L.prev + '"><svg viewBox="0 0 24 24"><path d="M15 5L8 12L15 19"/></svg></button>' +

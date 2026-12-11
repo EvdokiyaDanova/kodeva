@@ -141,7 +141,7 @@ for lg, t in T.items():
     <span class="avail">{e(t['avail'])}</span>
     <h1>{t['h1']}</h1>
     <p>{e(t['hero'])}</p>
-    <div class="cta"><a class="dl f" href="#kontakt"><small aria-hidden="true">01</small><span>{e(t['cta'])}</span><i aria-hidden="true">→</i></a><a class="dl o" href="#proekti"><small aria-hidden="true">02</small><span>{e(t['cta2'])}</span><i aria-hidden="true">→</i></a></div>
+    <div class="cta"><a class="btn f" href="#kontakt">{e(t['cta'])}</a><a class="btn o" href="#proekti">{e(t['cta2'])}</a></div>
     <a class="vchip" href="{b}{'en/' if lg=='en' else ''}vizitka/"><span class="vmini"><img src="{b}assets/favicon.svg" alt=""></span><span><b>{'Digital business card' if lg=='en' else 'Електронна визитка'}</b><small>{'Save my contact in one tap, share it or scan the QR' if lg=='en' else 'Запазете контакта ми с едно докосване, споделете го или сканирайте QR'}</small></span><i>→</i></a>
   </div>
 </section>
