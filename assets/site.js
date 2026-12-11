@@ -14,8 +14,14 @@
 	/* menu */
 	var menu = document.getElementById('menu'), links = document.getElementById('links');
 	if (menu && links) {
-		menu.addEventListener('click', function () { menu.setAttribute('aria-expanded', links.classList.toggle('open')); });
-		links.addEventListener('click', function (e) { if (e.target.tagName === 'A') { links.classList.remove('open'); menu.setAttribute('aria-expanded', 'false'); } });
+		var setMenu = function (on) {
+			links.classList.toggle('open', on); menu.setAttribute('aria-expanded', on);
+			document.body.classList.toggle('menu-open', on);
+		};
+		menu.addEventListener('click', function () { setMenu(!links.classList.contains('open')); });
+		links.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+		document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && links.classList.contains('open')) { setMenu(false); menu.focus(); } });
+		window.addEventListener('resize', function () { if (innerWidth > 860 && links.classList.contains('open')) setMenu(false); });
 	}
 
 	/* stars */

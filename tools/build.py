@@ -93,10 +93,11 @@ for lg, t in T.items():
 <a class="skip" href="#main">{e(t['skip'])}</a>
 <header class="nav over"><div class="in">
   <a class="logo" href="{b}{'en/' if lg=='en' else ''}">{WM}</a>
-  <button class="menu" id="menu" aria-expanded="false" aria-controls="links">{e(t['menu'])}</button>
+  <button class="menu" id="menu" aria-expanded="false" aria-controls="links"><span class="mi" aria-hidden="true"><i></i><i></i></span><span class="ml">{e(t['menu'])}</span></button>
   <div class="links" id="links">
     <a href="#proekti">{e(t['nav'][0])}</a><a href="#uslugi">{e(t['nav'][1])}</a><a href="#za-men">{e(t['nav'][2])}</a><a href="#kontakt">{e(t['nav'][3])}</a><a class="nav-card" href="{b}{'en/' if lg=='en' else ''}vizitka/">{'Business card' if lg=='en' else 'Визитка'}</a>
     {langs}
+    <a class="m-mail" href="mailto:{EMAIL}">{EMAIL}</a>
   </div>
 </div></header>
 <main id="main">
