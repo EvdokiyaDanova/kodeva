@@ -235,6 +235,7 @@
 			h('nav', { class: 'tabs', 'aria-label': 'Раздели' }, [tab('projects', 'Проекти'), tab('texts', 'Текстове на сайта')]),
 			h('span', { class: 'sp' }),
 			h('a', { class: 'site', href: 'guide.html', target: '_blank', rel: 'noopener', text: '📘 Ръководство', title: 'Ръководство за ползване' }),
+			h('a', { class: 'site', href: '../dizain-i-brandirane/kodeva-dizain-i-brandirane.zip', download: '', title: 'Лого, монограм, визитки за печат, дизайн система и това ръководство', text: '⬇ Лого и визитки' }),
 			h('a', { class: 'site', href: SITE, target: '_blank', rel: 'noopener', text: 'Виж сайта ↗' }),
 			LOCAL ? null : h('button', { class: 'out', type: 'button', text: 'Изход', onclick: function () { if (saveBar.classList.contains('on') && !confirm('Има незапазени промени. Изход все пак?')) return; localStorage.removeItem('kAdminToken'); location.reload(); } })
 		]));
