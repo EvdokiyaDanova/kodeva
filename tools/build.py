@@ -130,7 +130,6 @@ for lg, t in T.items():
     <a class="vchip" href="{b}{'en/' if lg=='en' else ''}vizitka/"><span class="vmini"><img src="{b}assets/favicon.svg" alt=""></span><span><b>{'Digital business card' if lg=='en' else 'Електронна визитка'}</b><small>{'Save my contact in one tap, share it or scan the QR' if lg=='en' else 'Запазете контакта ми с едно докосване, споделете го или сканирайте QR'}</small></span><i>→</i></a>
   </div>
 </section>
-<section class="clients"><div class="in"><small>{e(t['cl'])}</small>{''.join(f'<span>{c}</span>' for c in CLIENTS)}</div></section>
 <section class="band dark wv-b" id="proekti"><div class="in">
   <div class="head"><div>{K(0)}<h2>{e(t['work'])}</h2></div></div>
   <div class="reel" id="reel"></div>
