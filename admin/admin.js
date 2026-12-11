@@ -234,7 +234,7 @@
 			h('div', { class: 'brand' }, [h('img', { src: '../assets/favicon.svg', alt: '' }), h('span', { text: 'KODEVA · АДМИН' })]),
 			h('nav', { class: 'tabs', 'aria-label': 'Раздели' }, [tab('projects', 'Проекти'), tab('texts', 'Текстове на сайта')]),
 			h('span', { class: 'sp' }),
-			h('a', { class: 'site', href: 'guide.html', target: '_blank', rel: 'noopener', text: '📘 Ръководство' }),
+			h('a', { class: 'site', href: 'guide.html', target: '_blank', rel: 'noopener', text: '📘 Ръководство', title: 'Ръководство за ползване' }),
 			h('a', { class: 'site', href: SITE, target: '_blank', rel: 'noopener', text: 'Виж сайта ↗' }),
 			LOCAL ? null : h('button', { class: 'out', type: 'button', text: 'Изход', onclick: function () { if (saveBar.classList.contains('on') && !confirm('Има незапазени промени. Изход все пак?')) return; localStorage.removeItem('kAdminToken'); location.reload(); } })
 		]));

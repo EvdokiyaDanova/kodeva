@@ -618,3 +618,25 @@ html.a11y-motion .nameart .wm .st.ac{transition:none}
 /* 3D slider: side shots darken with a layer, not a filter, so turning stays smooth */
 .ring-item{transition:opacity .5s;will-change:transform,opacity}
 .ring-dim{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .5s}
+
+/* menu icon: both lines sit in the middle and move only with transform (smooth); no grey disc when open */
+.nav .menu .mi i{top:5.2px!important;left:0!important;right:0;transform-origin:50% 50%;transition:transform .5s cubic-bezier(.65,0,.25,1)!important;will-change:transform}
+.nav .menu .mi i:first-child{transform:translateY(-3.6px)}
+.nav .menu .mi i:last-child{transform:translate(3px,3.6px) scaleX(.7)}
+.nav .menu[aria-expanded=true] .mi i:first-child{transform:rotate(45deg)}
+.nav .menu[aria-expanded=true] .mi i:last-child{transform:rotate(-45deg)}
+.nav .menu[aria-expanded=true],.nav.over .menu[aria-expanded=true]{background:transparent!important}
+.nav .menu{-webkit-tap-highlight-color:transparent}
+@media(hover:none){.nav .menu:hover::after{opacity:0;animation:none}}
+
+/* phones: project window uses the full width */
+@media(max-width:600px){
+ .case .wrap{padding:16px 14px 28px;gap:14px}
+ .case .x{margin-right:0}
+ .case .lead{font-size:17px;line-height:1.55}
+ .case h2{font-size:34px;padding-right:52px}
+ .case .case-ring,.case .case-nest{margin-left:-14px;margin-right:-14px}
+ .case .body{font-size:16px}
+}
+/* the close button of the project window stays readable over scrolling text */
+.case .x{box-shadow:0 0 0 6px var(--night)}

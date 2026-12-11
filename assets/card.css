@@ -104,3 +104,14 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke
 @keyframes orbit{to{stroke-dashoffset:-100}}
 @media(prefers-reduced-motion:reduce){.sky .orbit{animation:none;stroke-dasharray:none;opacity:.5}}
 .wm .ac{stroke:var(--pale)}
+/* language switch like the site header: plain letters, gold underline under the active one */
+.lang{gap:14px;font:500 13px/1 Jura,sans-serif;letter-spacing:.2em}
+.lang a{position:relative;padding:8px 4px;border-radius:0;background:none!important;color:rgba(242,236,226,.7);transition:color .25s}
+.lang a.on,.lang a:hover{color:var(--pale)}
+.lang a::before{content:"";position:absolute;left:4px;right:4px;bottom:2px;height:1.5px;background:linear-gradient(90deg,#9a6a40,#e2bf8a);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.lang a.on::before,.lang a:hover::before,.lang a:focus-visible::before{transform:scaleX(1)}
+/* the close button never covers the sheet title */
+.panel h2{padding-right:52px}
+/* phones: room under the buttons for the round accessibility button */
+@media(max-width:700px){body{padding-bottom:84px}}
+body:has(.sheet.open) .a11y-b{opacity:0;pointer-events:none}

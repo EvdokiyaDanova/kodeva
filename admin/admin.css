@@ -109,3 +109,16 @@ dialog.help .x{position:absolute;right:12px;top:12px;width:40px;height:40px;bord
 .login code{background:#f1e9dd;padding:1px 6px;border-radius:6px;color:var(--ink)}
 .muted{color:var(--mute)}
 .loading{padding:60px 0;text-align:center;color:var(--mute)}
+
+/* phones: header in two rows (logo + guide + site + exit, then the tabs), nothing goes off screen */
+@media(max-width:760px){
+ .top{flex-wrap:wrap;gap:8px 8px;padding:10px 12px}
+ .top .sp{display:none}
+ .top .brand{margin-right:auto}
+ .top a.site,.top button.out{padding:7px 11px;font-size:13px;white-space:nowrap}
+ .tabs{order:9;flex:1 0 100%;margin:0}
+ .tabs button{flex:1;padding:9px 8px}
+ .pc .tx{padding-right:84px}
+ .pc .grip{bottom:14px}
+ main{padding-left:12px!important;padding-right:12px!important}
+}
