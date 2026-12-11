@@ -308,3 +308,32 @@ dialog.case{position:fixed;inset:0;margin:auto;width:min(1240px,calc(100vw - 32p
 dialog.case::backdrop{background:rgba(22,20,16,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .case .x{margin-right:calc(clamp(20px,4vw,44px)*-.5)}
 @media(max-width:560px){dialog.case{width:100vw;height:100svh;border-radius:0;border:0}}
+
+/* slider in a slider for the archive (2026-12-11) */
+.nest{display:grid;gap:16px;outline:0}
+.nest-tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:thin;margin-right:56px}
+.nest-tab{flex:none;border:1px solid rgba(242,236,226,.22);background:none;color:rgba(242,236,226,.75);border-radius:999px;padding:9px 15px;font:inherit;font-size:14px;line-height:1;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s}
+.nest-tab:hover{border-color:var(--sand);color:var(--pale)}
+.nest-tab[aria-selected=true]{background:var(--sand);border-color:var(--sand);color:var(--night)}
+.nest-head{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px}
+.nest-ctrl{display:flex;align-items:center;gap:6px}
+.nest-ctrl .ring-count{min-width:76px}
+.nest-t{flex:1;min-width:200px}
+.nest-t h3{margin:0;font-size:clamp(22px,2.6vw,30px);color:var(--pale)}
+.nest-t p{margin:4px 0 0;color:rgba(242,236,226,.65);font-size:15px}
+.nest-role{font:400 12px/1 Jura,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--sand);border:1px solid rgba(210,180,140,.5);border-radius:999px;padding:9px 14px;white-space:nowrap}
+.nest-view{position:relative}
+.nest-frame{border-radius:14px;overflow:hidden;border:1px solid rgba(242,236,226,.14);box-shadow:0 30px 70px rgba(0,0,0,.35)}
+.nest-bar{display:flex;align-items:center;gap:6px;height:30px;padding:0 14px;background:#e9e2d6}
+.nest-bar i{width:9px;height:9px;border-radius:50%;background:#c4b8a4}
+.nest-hint{margin-left:auto;font-size:12px;color:#6b6152}
+.nest-scroll{height:min(64svh,640px);overflow:hidden;background:#1f1d18;display:grid;place-items:center;overscroll-behavior:contain}
+.nest-scroll img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;cursor:zoom-in;user-select:none}
+.nest-scroll.tall{display:block;overflow-y:auto;background:#fff}
+.nest-scroll.tall img{width:100%;max-height:none}
+.nest-arr{position:absolute;top:calc(50% + 15px);transform:translateY(-50%);background:rgba(37,35,29,.82);color:var(--pale);border-color:rgba(242,236,226,.35);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.nest-l{left:12px}.nest-r{right:12px}
+.nest-dots{display:flex;flex-wrap:wrap;justify-content:center;gap:7px}
+.nest-dots button{width:9px;height:9px;padding:0;border:0;border-radius:5px;background:rgba(242,236,226,.28);cursor:pointer;transition:width .2s,background .2s}
+.nest-dots button[aria-current=true]{width:24px;background:var(--sand)}
+@media(max-width:560px){.nest-scroll{height:56svh}.nest-role{order:-1}.nest-arr{width:38px;height:38px}.nest-l{left:6px}.nest-r{right:6px}}

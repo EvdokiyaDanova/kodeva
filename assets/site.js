@@ -4,8 +4,8 @@
 	var base = root.getAttribute('data-base') || '';
 	var lang = root.lang === 'en' ? 'en' : 'bg';
 	var L = {
-		bg: { remove: 'Махни чертата', back: 'Върни чертата', client: 'Клиент', year: 'Година', role: 'Какво направих', visit: 'Отвори сайта', close: 'Затвори', open: 'Виж проекта', old: 'Архив', prev: 'Предишна', next: 'Следваща', zoom: 'Отвори на цял екран', empty: 'Скоро тук ще има проекти.', sending: 'Изпращане…', ok: 'Благодаря! Съобщението е изпратено, ще ви отговоря скоро.', err: 'Моля, попълнете име, валиден имейл и съобщение.', fail: 'Съобщението не можа да бъде изпратено. Пишете ми директно на имейла.' },
-		en: { remove: 'Remove the line', back: 'Bring it back', client: 'Client', year: 'Year', role: 'What I did', visit: 'Visit the site', close: 'Close', open: 'View project', old: 'Archive', prev: 'Previous', next: 'Next', zoom: 'Open full screen', empty: 'Projects are coming soon.', sending: 'Sending…', ok: 'Thank you! Your message was sent, I will reply soon.', err: 'Please fill in your name, a valid email and a message.', fail: 'The message could not be sent. Please email me directly.' }
+		bg: { remove: 'Махни чертата', back: 'Върни чертата', client: 'Клиент', year: 'Година', role: 'Какво направих', visit: 'Отвори сайта', close: 'Затвори', open: 'Виж проекта', old: 'Архив', prev: 'Предишна', next: 'Следваща', zoom: 'Отвори на цял екран', fe: 'Моята роля: фронтенд', pj: 'Проект', scroll: 'Скролнете за цялата страница', empty: 'Скоро тук ще има проекти.', sending: 'Изпращане…', ok: 'Благодаря! Съобщението е изпратено, ще ви отговоря скоро.', err: 'Моля, попълнете име, валиден имейл и съобщение.', fail: 'Съобщението не можа да бъде изпратено. Пишете ми директно на имейла.' },
+		en: { remove: 'Remove the line', back: 'Bring it back', client: 'Client', year: 'Year', role: 'What I did', visit: 'Visit the site', close: 'Close', open: 'View project', old: 'Archive', prev: 'Previous', next: 'Next', zoom: 'Open full screen', fe: 'My role: front end', pj: 'Project', scroll: 'Scroll for the full page', empty: 'Projects are coming soon.', sending: 'Sending…', ok: 'Thank you! Your message was sent, I will reply soon.', err: 'Please fill in your name, a valid email and a message.', fail: 'The message could not be sent. Please email me directly.' }
 	}[lang];
 	var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
 	var src = function (p) { return /^https?:/.test(p) ? p : base + String(p || '').replace(/^\//, ''); };
@@ -126,6 +126,64 @@
 		});
 	}
 
+	/* slider in a slider: outer = projects, inner = that project's pages */
+	var arrow = function (d) { return '<svg viewBox="0 0 24 24"><path d="' + (d < 0 ? 'M15 5L8 12L15 19' : 'M9 5L16 12L9 19') + '"/></svg>'; };
+	var nest = function (host, groups) {
+		var gi = 0, ii = 0, n = groups.length;
+		host.classList.add('nest');
+		host.innerHTML = '<div class="nest-tabs" role="tablist">' + groups.map(function (g, i) { return '<button type="button" role="tab" class="nest-tab" data-g="' + i + '">' + esc(pick(g, 'title')) + '</button>'; }).join('') + '</div>' +
+			'<div class="nest-head"><div class="nest-ctrl"><button class="ring-btn" type="button" data-gd="-1" aria-label="' + L.prev + ' ' + L.pj + '">' + arrow(-1) + '</button>' +
+			'<span class="ring-count"><b></b> / ' + pad(n) + '</span><button class="ring-btn" type="button" data-gd="1" aria-label="' + L.next + ' ' + L.pj + '">' + arrow(1) + '</button></div>' +
+			'<div class="nest-t"><h3></h3><p></p></div><span class="nest-role">' + L.fe + '</span></div>' +
+			'<div class="nest-view"><div class="nest-frame"><div class="nest-bar"><i></i><i></i><i></i><span class="nest-hint">' + L.scroll + ' ↓</span></div><div class="nest-scroll"><img alt="" draggable="false"></div></div>' +
+			'<button class="ring-btn nest-arr nest-l" type="button" data-id="-1" aria-label="' + L.prev + '">' + arrow(-1) + '</button>' +
+			'<button class="ring-btn nest-arr nest-r" type="button" data-id="1" aria-label="' + L.next + '">' + arrow(1) + '</button></div>' +
+			'<div class="nest-dots"></div>';
+		var tabs = [].slice.call(host.querySelectorAll('.nest-tab')), box = host.querySelector('.nest-scroll'), img = box.querySelector('img');
+		var fit = function () {
+			if (!img.naturalWidth) return;
+			var big = img.naturalWidth >= 900, tall = big && img.naturalHeight / img.naturalWidth > box.clientHeight / box.clientWidth + .02;
+			img.style.width = big ? '' : Math.round(img.naturalWidth * 1.6) + 'px';
+			box.classList.toggle('tall', tall); host.querySelector('.nest-hint').hidden = !tall;
+		};
+		img.addEventListener('load', fit);
+		var show = function () {
+			var g = groups[gi], list = g.images.map(src);
+			tabs.forEach(function (t, i) { t.setAttribute('aria-selected', i === gi); });
+			tabs[gi].scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+			host.querySelector('.ring-count b').textContent = pad(gi + 1);
+			host.querySelector('.nest-t h3').textContent = pick(g, 'title');
+			host.querySelector('.nest-t p').textContent = pick(g, 'sub') + ' · ' + pad(ii + 1) + ' / ' + pad(list.length);
+			box.classList.remove('tall'); box.scrollTop = 0; img.src = list[ii]; if (img.complete) fit();
+			host.querySelector('.nest-dots').innerHTML = list.length > 1 ? list.map(function (_, i) { return '<button type="button" data-i="' + i + '"' + (i === ii ? ' aria-current="true"' : '') + ' aria-label="' + (i + 1) + '"></button>'; }).join('') : '';
+			[].forEach.call(host.querySelectorAll('.nest-arr'), function (b) { b.hidden = list.length < 2; });
+			if (list[ii + 1]) (new Image()).src = list[ii + 1];
+		};
+		var inner = function (d) { var k = groups[gi].images.length; ii = (ii + d + k) % k; show(); };
+		var outer = function (d) { gi = (gi + d + n) % n; ii = 0; show(); };
+		host.addEventListener('click', function (e) {
+			var t = e.target.closest('[data-g]'); if (t) { gi = +t.getAttribute('data-g'); ii = 0; return show(); }
+			t = e.target.closest('[data-gd]'); if (t) return outer(+t.getAttribute('data-gd'));
+			t = e.target.closest('[data-id]'); if (t) return inner(+t.getAttribute('data-id'));
+			t = e.target.closest('.nest-dots [data-i]'); if (t) { ii = +t.getAttribute('data-i'); return show(); }
+			if (e.target === img) lbOpen(groups[gi].images.map(src), ii);
+		});
+		host.tabIndex = -1;
+		host.addEventListener('keydown', function (e) {
+			if (e.key === 'ArrowRight') { inner(1); e.preventDefault(); }
+			if (e.key === 'ArrowLeft') { inner(-1); e.preventDefault(); }
+		});
+		var sx = null;
+		box.addEventListener('touchstart', function (e) { sx = [e.touches[0].clientX, e.touches[0].clientY]; }, { passive: true });
+		box.addEventListener('touchend', function (e) {
+			if (!sx) return; var dx = e.changedTouches[0].clientX - sx[0], dy = e.changedTouches[0].clientY - sx[1]; sx = null;
+			if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) inner(dx < 0 ? 1 : -1);
+		});
+		if (window.ResizeObserver) new ResizeObserver(fit).observe(box);
+		show();
+		return { stop: function () {} };
+	};
+
 	/* projects */
 	var grid = document.getElementById('grid'), dlg = document.getElementById('case'), reel = document.getElementById('reel'), list = [], caseRing = null;
 	var tags = function (t) {
@@ -144,7 +202,7 @@
 		dlg.innerHTML = '<div class="wrap"><button class="x" type="button" aria-label="' + L.close + '"><svg viewBox="0 0 24 24"><path d="M6 6L18 18M18 6L6 18"/></svg></button>' +
 			'<h2>' + esc(pick(p, 'title')) + '</h2>' +
 			(pick(p, 'excerpt') ? '<p class="lead">' + esc(pick(p, 'excerpt')) + '</p>' : '') +
-			(imgs.length ? '<div class="case-ring"></div>' : '') +
+			(p.groups ? '<div class="case-nest"></div>' : imgs.length ? '<div class="case-ring"></div>' : '') +
 			(meta ? '<dl class="meta">' + meta + '</dl>' : '') +
 			(p.url ? '<div><a class="btn f" href="' + esc(p.url) + '" target="_blank" rel="noopener">' + L.visit + ' ↗</a></div>' : '') +
 			'<div class="body">' + pick(p, 'body') + '</div></div>'; /* body: owner-written HTML from the admin panel */
@@ -154,7 +212,7 @@
 		dlg.scrollTop = 0;
 		document.body.classList.add('lock');
 		if (caseRing) caseRing.stop();
-		caseRing = imgs.length ? ring(dlg.querySelector('.case-ring'), imgs.map(function (s) { return { src: s }; }), { max: 720, open: function (i) { lbOpen(imgs, i); } }) : null;
+		caseRing = p.groups ? nest(dlg.querySelector('.case-nest'), p.groups) : imgs.length ? ring(dlg.querySelector('.case-ring'), imgs.map(function (s) { return { src: s }; }), { max: 720, open: function (i) { lbOpen(imgs, i); } }) : null;
 		if (reelRing) reelRing.stop();
 		if (push !== false) history.replaceState(null, '', '#p-' + slug);
 	};
