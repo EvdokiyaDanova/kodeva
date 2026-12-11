@@ -88,12 +88,16 @@
 			if (e.key === 'ArrowLeft') { by(-1); auto(); e.preventDefault(); }
 			if (e.key === 'Enter' && o.open) o.open(cur);
 		});
-		stage.addEventListener('pointerdown', function (e) { if (e.button) return; drag = { x: e.clientX, a: ang }; moved = false; spin.classList.add('free'); stop(); });
+		stage.addEventListener('pointerdown', function (e) { if (e.button) return; drag = { x: e.clientX, y: e.clientY, a: ang, id: e.pointerId }; moved = false; spin.classList.add('free'); stop(); });
+		var end = function () { if (!drag) return; drag = null; spin.classList.remove('free'); go(Math.round(ang / step)); auto(); setTimeout(function () { moved = false; }, 0); };
 		window.addEventListener('pointermove', function (e) {
-			if (!drag) return; var dx = e.clientX - drag.x; if (Math.abs(dx) > 6) moved = true;
+			if (!drag || e.pointerId !== drag.id) return; var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+			if (!moved && Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) { ang = drag.a; return end(); } /* vertical: let the page scroll */
+			if (Math.abs(dx) > 6) moved = true;
 			ang = drag.a - dx / (w || 300) * step * 1.2; paint();
 		});
-		window.addEventListener('pointerup', function () { if (!drag) return; drag = null; spin.classList.remove('free'); go(Math.round(ang / step)); auto(); setTimeout(function () { moved = false; }, 0); });
+		window.addEventListener('pointerup', end);
+		window.addEventListener('pointercancel', end); /* the browser took the touch for scrolling */
 		host.addEventListener('mouseenter', stop); host.addEventListener('mouseleave', auto);
 		host.addEventListener('focusin', stop);
 		if (window.ResizeObserver) new ResizeObserver(layout).observe(stage); else window.addEventListener('resize', layout);
