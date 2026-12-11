@@ -469,3 +469,42 @@ body.menu-open .nav .wm .ac,.nameart .wm .ac{stroke:currentColor}
 .nav .hlang a:hover{color:var(--spice)}
 .nav .hlang a[aria-current]{background:var(--ink);color:var(--pale)}
 body.menu-open .nav .hlang{opacity:0;pointer-events:none;transition:opacity .2s}
+
+/* gallery (lightbox) */
+dialog.lb[open]{display:grid;grid-template-rows:minmax(0,1fr) auto;place-items:stretch;background:rgba(26,24,19,.96);overflow:hidden}
+dialog.lb::backdrop{background:transparent}
+body.lb-on{overflow:hidden}
+.lb-stage{display:grid;place-items:center;min-height:0;padding:70px 90px 16px;overflow:hidden;touch-action:pan-y}
+.lb-stage.tall{place-items:start center;overflow:auto;overscroll-behavior:contain}
+.lb .lb-img{max-width:100%;max-height:100%;width:auto;height:auto;border-radius:12px;box-shadow:0 40px 90px rgba(0,0,0,.6);transform-origin:center;will-change:transform;user-select:none}
+.lb-stage.tall .lb-img{max-height:none;width:min(1100px,100%)}
+.lb-foot{display:grid;justify-items:center;gap:10px;padding:6px 20px calc(18px + env(safe-area-inset-bottom,0px))}
+.lb-cap{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:6px 14px;min-height:0;text-align:center}
+.lb-cap:empty{display:none}
+.lb-cap span{font:500 12px Jura,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--sand)}
+.lb-cap b{font:400 20px Jura,sans-serif;color:var(--pale)}
+.lb-go{border:1px solid rgba(210,180,140,.6);border-radius:999px;background:none;color:var(--sand);font:600 14px Manrope,sans-serif;padding:8px 16px;cursor:pointer;transition:background .2s,color .2s}
+.lb-go:hover{background:var(--sand);color:var(--night)}
+.lb-count{position:static;font:400 14px Jura,sans-serif;letter-spacing:.2em;color:rgba(242,236,226,.75)}
+.lb-count b{color:var(--sand);font-weight:600}
+.lb-thumbs{display:flex;gap:8px;max-width:min(980px,100%);overflow-x:auto;padding:4px 2px 6px;scrollbar-width:thin;scrollbar-color:rgba(210,180,140,.4) transparent}
+.lb-t{flex:none;width:78px;height:52px;padding:0;border:1.5px solid transparent;border-radius:8px;overflow:hidden;background:#25231d;cursor:pointer;opacity:.5;transition:opacity .25s,border-color .25s,transform .25s}
+.lb-t img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.lb-t:hover{opacity:.85}
+.lb-t.on{opacity:1;border-color:var(--sand);transform:translateY(-3px)}
+.lb .lb-p,.lb .lb-n{position:absolute;top:calc(50% - 60px);margin:0;z-index:2;background:rgba(37,35,29,.6);backdrop-filter:blur(6px)}
+.lb .lb-p{left:22px}.lb .lb-n{right:22px}
+.lb .lb-x{z-index:2;background:rgba(37,35,29,.6)}
+@media(max-width:700px){.lb-stage{padding:64px 10px 10px}.lb .lb-img{border-radius:8px}.lb .lb-p,.lb .lb-n{top:auto;bottom:calc(122px + env(safe-area-inset-bottom,0px))}.lb-t{width:58px;height:40px}}
+
+/* header language switch, Dune style: letters on a thin horizon, a small half sun rises under the active language */
+.nav .hlang{position:relative;display:inline-flex;align-items:flex-end;gap:4px;border:0;padding:0 4px 9px;background:none;backdrop-filter:none;border-radius:0}
+.nav .hlang::after{content:"";position:absolute;left:0;right:0;bottom:8px;height:1px;background:linear-gradient(90deg,transparent,rgba(43,39,32,.35) 20%,rgba(43,39,32,.35) 80%,transparent)}
+.nav .hlang a,.nav.over .hlang a{position:relative;font:500 14px/1 Jura,sans-serif;letter-spacing:.18em;padding:10px 6px 9px 8px;border-radius:0;background:none!important;color:rgba(43,39,32,.55);min-width:0}
+.nav .hlang a+a::before{content:"";position:absolute;left:-3px;top:50%;width:3px;height:3px;margin-top:-4px;border-radius:50%;background:rgba(43,39,32,.35)}
+.nav .hlang a::after{content:"";position:absolute;left:50%;bottom:-1px;width:16px;height:8px;margin-left:-7px;border-radius:16px 16px 0 0;background:radial-gradient(circle at 50% 100%,#e9c99a,var(--spice) 85%);transform:scaleY(0);transform-origin:bottom;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.nav .hlang a[aria-current],.nav.over .hlang a[aria-current]{color:var(--ink)}
+.nav .hlang a[aria-current]::after{transform:scaleY(1);box-shadow:0 -2px 10px rgba(201,151,79,.45)}
+.nav .hlang a:not([aria-current]):hover{color:var(--spice)}
+.nav .hlang a:not([aria-current]):hover::after{transform:scaleY(.45)}
+html.a11y-contrast .nav .hlang a{color:#000}
