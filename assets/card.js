@@ -12,7 +12,7 @@
 	var close = function (s) { s.classList.remove('open'); setTimeout(function () { s.hidden = true; }, 300); if (last) last.focus(); };
 	[].forEach.call(document.querySelectorAll('.sheet'), function (s) { s.addEventListener('click', function (e) { if (e.target === s || e.target.closest('[data-close]')) close(s); }); });
 	document.addEventListener('keydown', function (e) { if (e.key === 'Escape') [].forEach.call(document.querySelectorAll('.sheet.open'), close); });
-	var toast = function (t) { var el = document.querySelector('.toast'); el.textContent = t; el.hidden = false; el.classList.add('show'); setTimeout(function () { el.classList.remove('show'); }, 1800); };
+	var tt; var toast = function (t, ms) { var el = document.querySelector('.toast'); el.textContent = t; el.hidden = false; el.classList.add('show'); clearTimeout(tt); tt = setTimeout(function () { el.classList.remove('show'); }, ms || 1800); };
 	var text = K.name + ' · ' + K.org;
 	var nets = { viber: 'viber://forward?text=' + enc(text + ' ' + K.url), whatsapp: 'https://wa.me/?text=' + enc(text + ' ' + K.url),
 		messenger: mobile ? 'fb-messenger://share/?link=' + enc(K.url) : 'https://www.facebook.com/sharer/sharer.php?u=' + enc(K.url),
@@ -28,6 +28,11 @@
 	q('[data-copy]').addEventListener('click', function () {
 		(navigator.clipboard ? navigator.clipboard.writeText(K.url) : Promise.reject()).then(function () { toast(K.copied); }, function () { prompt('', K.url); });
 	});
+	/* save to contacts: the download attribute keeps the visitor on the card (Android, computers).
+	   iPhone/iPad: no download attribute, so Safari shows its own contact preview and comes back to the card when it is closed */
+	var save = q('[data-save]'), ios = /iPhone|iPad|iPod/i.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+	if (save && ios) save.removeAttribute('download');
+	else if (save) save.addEventListener('click', function () { toast(mobile ? K.savedA : K.saved, 7000); });
 	var exit = q('[data-exit]');
 	if (exit) exit.addEventListener('click', function (e) { var r = document.referrer; if (r && r.indexOf(location.origin) === 0 && r.indexOf('/vizitka') < 0 && history.length > 1) { e.preventDefault(); history.back(); } });
 })();

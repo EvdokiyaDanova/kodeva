@@ -115,3 +115,7 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke
 /* phones: room under the buttons for the round accessibility button */
 @media(max-width:700px){body{padding-bottom:84px}}
 body:has(.sheet.open) .a11y-b{opacity:0;pointer-events:none}
+
+/* long toast (contact saved) wraps on phones */
+.toast{width:max-content;max-width:min(420px,calc(100vw - 40px));box-sizing:border-box;text-align:center;line-height:1.35;border-radius:24px}
+@media(max-width:600px){.toast{left:80px;right:16px;width:auto;max-width:none;font-size:14px;transform:translate(0,20px)}.toast.show{transform:none}} /* beside the accessibility button, not under it */

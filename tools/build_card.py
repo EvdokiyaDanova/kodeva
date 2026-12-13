@@ -29,11 +29,11 @@ I = {
 T = {
  'bg': dict(path='vizitka/', base='../', home='../', name='Евдокия Коцева', motto='Всяка линия има смисъл.', role='Уеб дизайнер и фронтенд разработчик', studio='Kodevá · сайтове и онлайн решения',
    slogan='Сайтове и онлайн решения, изградени с прецизност', turn='Докоснете картата, за да я обърнете', scan='Сканирайте', save='Запази в контактите', share='Сподели', qr='QR код',
-   copy='Копирай линка', copied='Линкът е копиран', close='Затвори', shareT='Сподели визитката', qrT='Сканирайте с телефона', site='Сайт', mail='Имейл', tel='Телефон', li='LinkedIn',
+   copy='Копирай линка', copied='Линкът е копиран', saved='Контактът е свален. Отворете файла, за да го запазите.', savedA='Контактът е свален. Докоснете известието за изтегляне, за да го запазите.', close='Затвори', shareT='Сподели визитката', qrT='Сканирайте с телефона', site='Сайт', mail='Имейл', tel='Телефон', li='LinkedIn',
    title='Евдокия Коцева · Kodevá – електронна визитка', desc='Електронна визитка на Евдокия Коцева, Kodevá: сайтове, онлайн магазини, лого и брандинг.', back='Към сайта', other='en/vizitka/'),
  'en': dict(path='en/vizitka/', base='../../', home='../', name='Evdokiya Koceva', motto='Every line has a purpose.', role='Web designer and front-end developer', studio='Kodevá · websites and online solutions',
    slogan='Websites and online solutions built with precision', turn='Tap the card to turn it over', scan='Scan me', save='Save to contacts', share='Share', qr='QR code',
-   copy='Copy link', copied='Link copied', close='Close', shareT='Share this card', qrT='Scan with your phone', site='Website', mail='Email', tel='Phone', li='LinkedIn',
+   copy='Copy link', copied='Link copied', saved='Contact downloaded. Open the file to save it.', savedA='Contact downloaded. Tap the download notification to save it.', close='Close', shareT='Share this card', qrT='Scan with your phone', site='Website', mail='Email', tel='Phone', li='LinkedIn',
    title='Evdokiya Koceva · Kodevá – digital business card', desc='Digital business card of Evdokiya Koceva, Kodevá: websites, online shops, logos and branding.', back='To the website', other='vizitka/'),
 }
 VCF = 'Evdokiya-Koceva-Kodeva.vcf'  # a real file next to the card: phones open their "add contact" screen for it, a blob download did nothing on many phones
@@ -90,7 +90,7 @@ for lg, t in T.items():
 <link rel="stylesheet" href="{b}assets/card.css?v={ver("card.css")}">
 <link rel="stylesheet" href="{b}assets/a11y.css?v={ver("a11y.css")}">
 <script>try{{var a=JSON.parse(localStorage.getItem("kA11y"))||{{}};["contrast","font","links","space","motion","speak"].forEach(function(k){{a[k]&&document.documentElement.classList.add("a11y-"+k)}});a.size&&document.documentElement.classList.add("a11y-z"+a.size)}}catch(e){{}}</script>
-<script>window.KC={{url:{url!r},name:{t['name']!r},role:{t['role']!r},org:'Kodevá',email:{EMAIL!r},phone:{PHONE!r},site:{SITE!r},li:{LINKEDIN!r},copied:{t['copied']!r}}};</script>
+<script>window.KC={{url:{url!r},name:{t['name']!r},role:{t['role']!r},org:'Kodevá',email:{EMAIL!r},phone:{PHONE!r},site:{SITE!r},li:{LINKEDIN!r},copied:{t['copied']!r},saved:{t['saved']!r},savedA:{t['savedA']!r}}};</script>
 <script defer src="{b}assets/card.js?v={ver("card.js")}"></script>
 <script defer src="{b}assets/contact-sheet.js?v={ver("contact-sheet.js")}"></script>
 <script defer src="{b}assets/consent.js?v={ver("consent.js")}" data-ga="{GA}"></script>
@@ -120,7 +120,7 @@ for lg, t in T.items():
     <ul class="rows">{lis}</ul>
   </div>
   <div class="acts">
-    <a class="act f" href="{VCF}" type="text/vcard" data-save>{I['save']}<span>{e(t['save'])}</span></a>
+    <a class="act f" href="{VCF}" type="text/vcard" download="{VCF}" data-save>{I['save']}<span>{e(t['save'])}</span></a>
     <button class="act" type="button" data-share>{I['share']}<span>{e(t['share'])}</span></button>
     <button class="act" type="button" data-qr>{I['qr']}<span>{e(t['qr'])}</span></button>
   </div>
