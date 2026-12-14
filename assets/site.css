@@ -691,3 +691,21 @@ body.menu-open .nav .logo{z-index:0}
  .foot .in > img{margin-top:6px}
  .foot .lk .ax{display:none}
 }
+
+/* docked e-card button: a gold ray keeps running round it; the name unfolds on first show, hover and focus */
+.card-dock{position:fixed;right:18px;bottom:80px;z-index:59;height:50px;min-width:50px;box-sizing:border-box;padding:0 13px;border-radius:25px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(210,180,140,.45);background:#2f2c25;color:var(--sand);text-decoration:none;font-weight:600;font-size:14px;white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,.2);opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .3s,transform .3s,visibility 0s .3s,background .25s,color .25s}
+.card-dock.on{opacity:1;visibility:visible;transform:none;transition:opacity .3s,transform .3s,visibility 0s,background .25s,color .25s}
+.card-dock svg{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.card-dock span{max-width:0;opacity:0;overflow:hidden;transition:max-width .45s cubic-bezier(.2,.8,.2,1),opacity .3s,margin .45s cubic-bezier(.2,.8,.2,1)}
+.card-dock.hello span,.card-dock:focus-visible span{max-width:130px;opacity:1;margin:0 10px 0 5px}
+@media(hover:hover){.card-dock:hover span{max-width:130px;opacity:1;margin:0 10px 0 5px}.card-dock:hover{background:var(--sand);color:#2f2c25}}
+.card-dock::after{content:"";position:absolute;inset:-3px;border-radius:28px;padding:2.5px;pointer-events:none;
+ background:conic-gradient(from var(--ba),transparent 0 55%,#9a6a40 68%,#c9974f 78%,#e8c48c 87%,#fff0d4 91%,transparent 95%);
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+ filter:drop-shadow(0 0 4px rgba(226,191,138,.6))}
+.card-dock.on::after{animation:btnRun 2.6s linear infinite}
+.card-dock:focus-visible{outline:2px solid var(--sand);outline-offset:5px}
+body.menu-open .card-dock,body:has(.kc-ban.on) .card-dock{opacity:0;visibility:hidden}
+html.a11y-motion .card-dock::after{animation:none;background:linear-gradient(90deg,#c9974f,#f3d6a6)}
+html.a11y-motion .card-dock,html.a11y-motion .card-dock span{transition:none}
+@media(prefers-reduced-motion:reduce){.card-dock::after,.card-dock.on::after{animation:none;background:linear-gradient(90deg,#c9974f,#f3d6a6)}.card-dock,.card-dock span{transition:none}}

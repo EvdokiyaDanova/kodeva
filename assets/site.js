@@ -402,6 +402,20 @@
 		place(); addEventListener('resize', place); if (mq.addEventListener) mq.addEventListener('change', place);
 	})();
 
+	/* docked e-card button: shows above the back-to-top arrow once the card in the first section is out of sight */
+	(function () {
+		var card = document.querySelector('.hero .vchip'); if (!card) return;
+		var en = document.documentElement.lang === 'en', a = document.createElement('a'), t = 0, seen = false;
+		a.className = 'card-dock'; a.href = card.getAttribute('href'); a.setAttribute('aria-label', en ? 'Open my digital business card' : 'Отвори електронната визитка');
+		a.innerHTML = '<span>' + (en ? 'Business card' : 'Визитка') + '</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><circle cx="8.3" cy="10.6" r="1.9"/><path d="M5.2 15.8a3.1 3.1 0 0 1 6.2 0M14.5 10h4M14.5 13.5h4"/></svg>';
+		document.body.appendChild(a);
+		var tick = false, upd = function () {
+			tick = false; var on = card.getBoundingClientRect().bottom < 0; a.classList.toggle('on', on);
+			if (on && !seen) { seen = true; a.classList.add('hello'); t = setTimeout(function () { a.classList.remove('hello'); }, 4200); } /* the first time it opens with its name, then folds to a circle */
+		};
+		addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true }); upd();
+	})();
+
 	/* back to top: round arrow button, shows after the first screen */
 	(function () {
 		var en = document.documentElement.lang === 'en';
