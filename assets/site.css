@@ -718,3 +718,7 @@ html.a11y-motion .card-dock.on::after,html.a11y-motion .card-dock.on:hover::afte
 html.a11y-motion .card-dock,html.a11y-motion .card-dock span{transition:none}
 html.a11y-motion .card-dock.on:hover,html.a11y-motion .card-dock.on:active{transform:none}
 @media(prefers-reduced-motion:reduce){.card-dock.on::after,.card-dock.on:hover::after,.card-dock.on:focus-visible::after{animation:none}.card-dock,.card-dock.on,.card-dock span{transition:none}.card-dock.on:hover,.card-dock.on:active{transform:none}}
+
+/* projects: a line and a heading part the slider from the list, so the slider's title does not read as a title of the first card */
+.all-h{margin:clamp(56px,7vw,88px) 0 34px;padding-top:clamp(36px,4vw,52px);border-top:1px solid rgba(210,180,140,.35);font-size:clamp(24px,2.6vw,32px);font-weight:300;letter-spacing:.06em;text-transform:uppercase;color:var(--pale)}
+@media(max-width:860px){.all-h{margin:44px 0 24px;padding-top:32px}}

@@ -18,6 +18,7 @@
   "card": "Електронна визитка",
   "cardSub": "Запазете контакта ми с едно докосване, споделете го или сканирайте QR",
   "work": "Избрани проекти",
+  "workAll": "Всички проекти",
   "svcT": "Какво правя",
   "svcL": "От първата страница до работещ онлайн бизнес. Започваме с това, което ви трябва днес, и оставяме място за растеж.",
   "svc": [
@@ -38,6 +39,68 @@
     "text": "Лого, брандиране, дизайн система, визитки, банери и рекламни материали, с които марката ви изглежда цялостно."
    }
   ],
+  "digT": "Дигитални решения за вашия бизнес",
+  "digL": "Програми, направени само за вас: за вашия компютър, вашите хора и начина, по който вече работите.",
+  "dig": [
+   {
+    "title": "Десктоп програма по поръчка",
+    "text": "Приложение за Windows, което прави точно вашата работа и нищо излишно. Стои на вашия компютър, а данните остават при вас.",
+    "ex": "Вече работи: програма за управление на социални мрежи, направена за наш клиент. Вижте проекта по-долу."
+   },
+   {
+    "title": "Една система вместо тетрадки и Excel",
+    "text": "Клиенти, поръчки, склад и срокове на едно място. Прехвърлям старите ви таблици, за да не започвате от нула.",
+    "ex": "Пример: цех вижда коя поръчка докъде е стигнала, без да звъни по телефона."
+   },
+   {
+    "title": "AI помощник за вашите документи",
+    "text": "Намира отговор във вашите файлове, чете оферти и имейли и подготвя чернова. Вие преглеждате и одобрявате.",
+    "ex": "Пример: „Каква цена дадохме на този клиент миналата година?“"
+   },
+   {
+    "title": "Рутината се върши сама",
+    "text": "Оферти, справки, напомняния и имейли, които сега пишете на ръка, се подготвят автоматично.",
+    "ex": "Пример: всеки понеделник справката за седмицата ви чака готова."
+   },
+   {
+    "title": "Всичко свързано",
+    "text": "Сайтът, магазинът, куриерът и вътрешната ви програма си говорят. Въвеждате нещо веднъж.",
+    "ex": "Пример: поръчка от сайта влиза сама в програмата и намалява наличността."
+   }
+  ],
+  "appTag": "Проект за наш клиент",
+  "appT": "Програма за управление на социални мрежи",
+  "appL": "Един пример за дигитално решение по поръчка. Програмата събира графика за всички избрани социални мрежи на едно място и помага на клиента да определи правилната стратегия при публикуване. Вече я използва. Екраните са илюстрация.",
+  "appS": [
+   {
+    "title": "Целият график на едно място",
+    "text": "Клиентът вижда наведнъж какво предстои във всички избрани социални мрежи, без да ги отваря една по една."
+   },
+   {
+    "title": "Последната дума е на клиента",
+    "text": "Преглежда съдържанието и решава кое да излезе."
+   },
+   {
+    "title": "Правилната стратегия",
+    "text": "Програмата му помага да избере посоката, която работи за неговия бизнес."
+   }
+  ],
+  "appH": "С какво помага на клиента",
+  "appB": [
+   {
+    "title": "Всичко на едно място",
+    "text": "Един общ график за всички избрани социални мрежи и по-малко ръчна работа."
+   },
+   {
+    "title": "Стратегия",
+    "text": "Публикува с посока, вместо да гадае."
+   },
+   {
+    "title": "Направена за него",
+    "text": "Само с това, което му трябва, в неговия стил."
+   }
+  ],
+  "appC": "Вашият бизнес има друга нужда? Ще направим решение точно за нея.",
   "procT": "Как работим",
   "procL": "Четири ясни стъпки, без изненади. Във всеки момент знаете какво следва и колко ще струва.",
   "proc": [
@@ -61,6 +124,7 @@
   "secs": [
    "Проекти",
    "Услуги",
+   "Дигитални решения",
    "Процес",
    "За мен",
    "Контакт"
@@ -133,6 +197,7 @@
    "Уеб сайт",
    "Онлайн магазин",
    "Бизнес решение",
+   "Програма по поръчка",
    "Лого и дизайн",
    "Още не знам"
   ],
@@ -158,6 +223,7 @@
   "card": "Digital business card",
   "cardSub": "Save my contact in one tap, share it or scan the QR",
   "work": "Selected work",
+  "workAll": "All projects",
   "svcT": "What I do",
   "svcL": "From the first page to a working online business. We start with what you need today and leave room to grow.",
   "svc": [
@@ -178,6 +244,68 @@
     "text": "Logo, branding, design system, business cards, banners and marketing materials that make your brand look whole."
    }
   ],
+  "digT": "Digital solutions for your business",
+  "digL": "Software made only for you: for your computer, your people and the way you already work.",
+  "dig": [
+   {
+    "title": "Custom desktop software",
+    "text": "A Windows app that does exactly your job and nothing more. It lives on your computer and your data stays with you.",
+    "ex": "Already in use: a social media management app made for our client. See the project below."
+   },
+   {
+    "title": "One system instead of notebooks and Excel",
+    "text": "Clients, orders, stock and deadlines in one place. I move your old spreadsheets over, so you do not start from zero.",
+    "ex": "Example: a workshop sees how far each order has got without a phone call."
+   },
+   {
+    "title": "An AI assistant for your documents",
+    "text": "Finds the answer in your files, reads quotes and emails and prepares a draft. You review and approve.",
+    "ex": "Example: “What price did we give this client last year?”"
+   },
+   {
+    "title": "Routine work does itself",
+    "text": "Quotes, reports, reminders and emails you now write by hand are prepared automatically.",
+    "ex": "Example: every Monday the report for the week is waiting for you."
+   },
+   {
+    "title": "Everything connected",
+    "text": "Your website, shop, courier and in-house software talk to each other. You enter things once.",
+    "ex": "Example: an order from the website goes straight into the software and lowers the stock."
+   }
+  ],
+  "appTag": "A project for our client",
+  "appT": "Social media management app",
+  "appL": "One example of a custom digital solution. The app brings the schedule for all chosen social networks together in one place and helps the client find the right publishing strategy. They already use it. The screens are an illustration.",
+  "appS": [
+   {
+    "title": "The whole schedule in one place",
+    "text": "The client sees at once what is coming up on all chosen social networks, without opening them one by one."
+   },
+   {
+    "title": "The client has the last word",
+    "text": "They review the content and decide what goes out."
+   },
+   {
+    "title": "The right strategy",
+    "text": "The app helps them choose the direction that works for their business."
+   }
+  ],
+  "appH": "How it helps the client",
+  "appB": [
+   {
+    "title": "Everything in one place",
+    "text": "One shared schedule for all chosen social networks and less manual work."
+   },
+   {
+    "title": "Strategy",
+    "text": "They publish with direction instead of guessing."
+   },
+   {
+    "title": "Made for them",
+    "text": "Only what they need, in their own style."
+   }
+  ],
+  "appC": "Does your business need something else? We will build the solution for exactly that.",
   "procT": "How we work",
   "procL": "Four clear steps, no surprises. You always know what comes next and what it costs.",
   "proc": [
@@ -201,6 +329,7 @@
   "secs": [
    "Work",
    "Services",
+   "Digital solutions",
    "Process",
    "About",
    "Contact"
@@ -273,6 +402,7 @@
    "Website",
    "Online shop",
    "Business tool",
+   "Custom software",
    "Logo and design",
    "Not sure yet"
   ],

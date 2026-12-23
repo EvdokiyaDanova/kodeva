@@ -28,3 +28,7 @@
 ## Statistics
 
 Google Analytics loads only after the visitor presses „Приемам“ in the cookie banner (`assets/consent.js`). The measurement id `G-...` is in `content/analytics.json`; empty means no banner and no Analytics. After changing it run `python -I tools/build.py .` and `python tools/build_card.py`.
+
+## Digital solutions section
+
+The section `#digital` (dots that build a shape per service, and the client app as a see-through hologram) is built by `digital()` in `tools/build.py`. Texts: `dig*` and `app*` in `content/site.json` (edited in the admin, "Дигитални решения"). Script and styles: `assets/holo.js`, `assets/holo.css`. The words inside the app screens are Bulgarian in `holo.js`; their English is `HOLO_WORDS` in `tools/build.py`. Keep the app texts general: no names of social networks and no details of how it works.

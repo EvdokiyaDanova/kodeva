@@ -37,10 +37,46 @@ PHONE = '+359 898 631 482'
 LINKEDIN = 'https://www.linkedin.com/in/evdokiya-danova-a33446133/'
 _PROJ = _json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'content', 'projects.json'), encoding='utf-8'))
 _PROJ = _PROJ.get('projects', _PROJ) if isinstance(_PROJ, dict) else _PROJ
+# Words inside the app screens of the hologram (assets/holo.js writes them in Bulgarian) and the labels of its buttons
+HOLO_WORDS = {'Ново': 'New', '+ Ново': '+ New', '30 дни': '30 days', '7 дни': '7 days', 'Бележки': 'Notes', 'Видео': 'Video', 'Видяха': 'Saw it', 'Готови': 'Done', 'За одобрение': 'To approve', 'Изтегли': 'Export',
+              'Искам промяна': 'Ask for a change', 'Месец': 'Month', 'Накратко': 'In short', 'Общ преглед': 'Overview', 'Одобрено': 'Approved', 'По дни': 'By day', 'Поръчаха': 'Ordered', 'Пост': 'Post', 'Преглед': 'Review',
+              'Седмица': 'Week', 'Седмицата': 'This week', 'Снимка': 'Photo', 'Стратегия': 'Strategy', 'Съдържание': 'Content', 'Харесаха': 'Liked it', 'Чака': 'Waiting', 'Чакат': 'Waiting', '✓ Одобрявам': '✓ Approve',
+              'Пон': 'Mon', 'Вт': 'Tue', 'Ср': 'Wed', 'Чет': 'Thu', 'Пет': 'Fri', 'Съб': 'Sat', 'Нед': 'Sun', 'Търсене по име': 'Search by name', 'Име на програмата': 'Name of the app', 'Име на страницата': 'Name of the page',
+              'Иван Петров': 'John Smith', 'собственик': 'owner', 'четвъртък, 19:': 'Thursday, 19:', 'Нова публикация за седмицата': 'New post for the week', 'Кратко видео с подсказка': 'Short video with a tip', 'Въпрос към читателите': 'Question to the readers',
+              'Снимка от работния ден': 'Photo from the working day', 'Покана за събитие': 'Invitation to an event', 'Напомняне за края на месеца': 'Reminder for the end of the month', 'Първият ред на публикацията, който чака': 'First line of the waiting post',
+              'и още един ред текст за пример': 'and one more line of sample text', 'и трети ред': 'and a third line'}
+HOLO_UI = {'bg': dict(tip='Завъртете я и вижте и отзад', tipTouch='Въртете с един пръст, приближавайте с два', tipMouse='Въртете с мишката, приближавайте с колелцето', full='Отвори на цял екран', close='Затвори',
+                      zi='Приближи', zo='Отдалечи', z0='Върни в начална позиция', pv='Предишна функция', nx='Следваща функция', stage='Холограма на програмата. Стрелките я въртят, плюс и минус я приближават.', dl='Холограма на цял екран'),
+           'en': dict(tip='Turn it and look at the back too', tipTouch='Turn with one finger, zoom with two', tipMouse='Turn with the mouse, zoom with the wheel', full='Open full screen', close='Close',
+                      zi='Zoom in', zo='Zoom out', z0='Back to the start position', pv='Previous feature', nx='Next feature', stage='Hologram of the app. Arrow keys turn it, plus and minus zoom.', dl='Full screen hologram')}
+def digital(lg, t, num):
+    u = {k: e(v) for k, v in HOLO_UI[lg].items()}
+    ring = lambda extra: '<svg class="base" viewBox="0 0 520 124" aria-hidden="true">' + extra + '<ellipse cx="260" cy="62" rx="250" ry="54" opacity=".25"/><ellipse class="r" pathLength="100" cx="260" cy="62" rx="250" ry="54" stroke-width="2.4"/><ellipse cx="260" cy="62" rx="178" ry="37" opacity=".5"/><ellipse cx="260" cy="62" rx="120" ry="28" style="fill:url(#h-bg);stroke:none"/></svg>'
+    glow = '<defs><radialGradient id="h-bg"><stop offset="0" stop-color="#fff3dc" stop-opacity=".85"/><stop offset=".35" stop-color="#e8be80" stop-opacity=".3"/><stop offset="1" stop-color="#e8be80" stop-opacity="0"/></radialGradient></defs>'
+    ico = lambda p: f'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="{p}"/></svg>'
+    li = ''.join(f'<li{" class=o" if i == 0 else ""}><button type="button" aria-expanded="{"true" if i == 0 else "false"}">{e(x["title"])}</button><div class="d"><div><p>{e(x["text"])}</p><p class="ex">{e(x["ex"])}</p></div></div></li>' for i, x in enumerate(t['dig']))
+    ben = ''.join(f'<div><dt>{e(x["title"])}</dt><dd>{e(x["text"])}</dd></div>' for x in t['appB'])
+    s0 = t['appS'][0]
+    data = dict(slides=[[x['title'], x['text']] for x in t['appS']], **{k: HOLO_UI[lg][k] for k in ('tip', 'tipTouch', 'tipMouse', 'full', 'close')})
+    if lg != 'bg': data['words'] = HOLO_WORDS
+    data = _json.dumps(data, ensure_ascii=False).replace('</', '<\\/')
+    return f'''<section class="band dark wv-t" id="digital"><div class="in">
+  <div class="head"><div>{num}<h2>{e(t['digT'])}</h2></div><p class="lead">{e(t['digL'])}</p></div>
+  <div class="dg"><ul class="sv" id="h-sv">{li}</ul><div class="stage" id="h-B" aria-hidden="true"><div class="cone"></div>{ring(glow)}<canvas></canvas></div></div>
+  <div class="prj"><div class="phd"><span class="tst">{e(t['appTag'])}</span><h3>{e(t['appT'])}</h3><p>{e(t['appL'])}</p></div>
+  <div class="sh"><div id="h-home"><div class="stage" id="h-A" tabindex="0" role="group" aria-label="{u['stage']}"><div class="cone"></div>{ring('')}<canvas></canvas><div class="pic" id="h-pic" aria-hidden="true"></div>
+  <div class="tools"><button type="button" id="h-full" aria-label="{u['full']}">{ico('M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5')}</button><button type="button" id="h-zi" aria-label="{u['zi']}">{ico('M12 5v14M5 12h14')}</button><button type="button" id="h-zo" aria-label="{u['zo']}">{ico('M5 12h14')}</button><button type="button" id="h-z0" aria-label="{u['z0']}">{ico('M4.5 12a7.5 7.5 0 1 0 2.4-5.5L4 9M4 4v5h5')}</button></div>
+  <div class="tip">{u['tip']}</div></div></div>
+  <div><div class="tx" id="h-tx" aria-live="polite"><h4>{e(s0['title'])}</h4><p>{e(s0['text'])}</p></div><div class="nav2" id="h-nav"><button type="button" id="h-pv" aria-label="{u['pv']}">{ico('M15 5L8 12L15 19')}</button><span id="h-ct">1 / {len(t['appS'])}</span><button type="button" id="h-nx" aria-label="{u['nx']}">{ico('M9 5L16 12L9 19')}</button></div></div></div>
+  <div class="ben"><h4>{e(t['appH'])}</h4><dl>{ben}</dl><p class="dcta"><a href="#kontakt">{e(t['appC'])}</a></p></div></div>
+  <dialog id="h-dl" aria-label="{u['dl']}"><div class="dt" id="h-dt"></div></dialog>
+  <script type="application/json" id="h-data">{data}</script>
+</div></section>
+'''
 SERVICES = {'bg': ['Изработка на сайтове', 'Изработка на сайт с WordPress', 'Онлайн магазин с WooCommerce', 'Уеб дизайн и UX/UI', 'Лого дизайн', 'Брандиране и визуална идентичност',
-                   'Дизайн система', 'Банери и рекламни материали', 'Визитки и печатни материали', 'Бизнес решения и автоматизация'],
+                   'Дизайн система', 'Банери и рекламни материали', 'Визитки и печатни материали', 'Бизнес решения и автоматизация', 'Десктоп програми по поръчка', 'Дигитализация на бизнеса', 'AI решения за бизнеса'],
             'en': ['Website design and development', 'WordPress website development', 'WooCommerce online shop', 'Web design and UX/UI', 'Logo design', 'Branding and visual identity',
-                   'Design system', 'Banners and marketing materials', 'Business cards and print design', 'Business tools and automation']}
+                   'Design system', 'Banners and marketing materials', 'Business cards and print design', 'Business tools and automation', 'Custom desktop software', 'Business digitalisation', 'AI solutions for business']}
 def ldjson(lg, t):
     url = SITE + t['path']
     biz = {'@type': 'ProfessionalService', '@id': SITE + '#kodeva', 'name': 'Kodevá', 'alternateName': 'Kodeva', 'url': url, 'logo': SITE + 'assets/favicon.svg', 'image': SITE + 'images/og-kodeva.jpg',
@@ -107,9 +143,11 @@ for lg, t in T.items():
 <link href="https://fonts.googleapis.com/css2?family=Jura:wght@300;400;500;600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
 <script>(function(){{var B="{BUILD}",u=location;if(/[?&]v=/.test(u.search))history.replaceState(null,"",u.pathname+u.hash);fetch("{b}version.txt?"+Date.now(),{{cache:"no-store"}}).then(function(r){{return r.ok?r.text():""}}).then(function(v){{v=v.trim();if(v&&v!==B&&!sessionStorage.getItem("kv"+v)){{sessionStorage.setItem("kv"+v,1);u.replace(u.pathname+"?v="+v+u.hash)}}}}).catch(function(){{}})}})();</script>
 <link rel="stylesheet" href="{b}assets/site.css?v={ver("site.css")}">
+<link rel="stylesheet" href="{b}assets/holo.css?v={ver("holo.css")}">
 <link rel="stylesheet" href="{b}assets/a11y.css?v={ver("a11y.css")}">
 <script>try{{var a=JSON.parse(localStorage.getItem("kA11y"))||{{}};["contrast","font","links","space","motion","speak"].forEach(function(k){{a[k]&&document.documentElement.classList.add("a11y-"+k)}});a.size&&document.documentElement.classList.add("a11y-z"+a.size)}}catch(e){{}}</script>
 <script defer src="{b}assets/site.js?v={ver("site.js")}"></script>
+<script defer src="{b}assets/holo.js?v={ver("holo.js")}"></script>
 <script defer src="{b}assets/contact-sheet.js?v={ver("contact-sheet.js")}"></script>
 <script defer src="{b}assets/consent.js?v={ver("consent.js")}" data-ga="{GA}"></script>
 <script defer src="{b}assets/a11y.js?v={ver("a11y.js")}"></script>
@@ -161,18 +199,19 @@ for lg, t in T.items():
 <section class="band dark wv-b" id="proekti"><div class="in">
   <div class="head"><div>{K(0)}<h2>{e(t['work'])}</h2></div></div>
   <div class="reel" id="reel"></div>
+  <h3 class="all-h">{e(t["workAll"])}</h3>
   <div class="grid" id="grid" aria-live="polite"></div>
 </div></section>
 <section class="band" id="uslugi"><div class="in">
   <div class="head"><div>{K(1)}<h2>{e(t['svcT'])}</h2></div><p class="lead">{e(t['svcL'])}</p></div>
   <div class="svc">{svc}</div>
 </div></section>
-<section class="band dark route wv-t wv-b"><div class="in">
-  <div class="head"><div>{K(2)}<h2>{e(t['procT'])}</h2></div><p class="lead">{e(t['procL'])}</p></div>
+{digital(lg, t, K(2))}<section class="band dark route wv-b"><div class="in">
+  <div class="head"><div>{K(3)}<h2>{e(t['procT'])}</h2></div><p class="lead">{e(t['procL'])}</p></div>
   <ol class="steps">{proc}</ol>
 </div></section>
 <section class="band about" id="za-men"><div class="in">
-  <div>{K(3)}<h2>{e(t['aboutT'])}</h2><div class="years"><b>10+</b><span>{e(t['years'])}</span></div></div>
+  <div>{K(4)}<h2>{e(t['aboutT'])}</h2><div class="years"><b>10+</b><span>{e(t['years'])}</span></div></div>
   <div>
     <p class="lead">{e(t['a1'])}</p>
     <p class="lead">{e(t['a3'])}</p>
@@ -184,7 +223,7 @@ for lg, t in T.items():
   </div>
 </div></section>
 <section class="band dark contact wv-t" id="kontakt"><div class="in">
-  <div>{K(4)}<h2>{e(t['cT'])}</h2><p class="lead">{e(t['cL'])}</p><a class="mail" href="mailto:{EMAIL}">{EMAIL}</a><p><a class="more lk" href="{b}{'en/' if lg=='en' else ''}vizitka/"><span>{e(t['card'])}</span><i class="ax" aria-hidden="true">→</i></a></p></div>
+  <div>{K(5)}<h2>{e(t['cT'])}</h2><p class="lead">{e(t['cL'])}</p><a class="mail" href="mailto:{EMAIL}">{EMAIL}</a><p><a class="more lk" href="{b}{'en/' if lg=='en' else ''}vizitka/"><span>{e(t['card'])}</span><i class="ax" aria-hidden="true">→</i></a></p></div>
   <form id="form" action="https://formsubmit.co/{EMAIL}" data-ajax="https://formsubmit.co/ajax/{EMAIL}" method="POST" novalidate>
     <p class="msg" id="msg" role="status" hidden></p>
     <input type="hidden" name="_subject" value="{e(t['subj'])}">

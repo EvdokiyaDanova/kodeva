@@ -1,0 +1,162 @@
+/* Section "Digital solutions" (#digital): hologram of dots for the services and the see-through app screen of the project.
+   Every rule starts with #digital. Script: assets/holo.js. Texts: content/site.json (dig*, app*). */
+#digital{--h:232,190,128;--deep:#1b1915;--mute:#b3a893;--line:rgba(210,180,140,.28);color-scheme:dark;background:linear-gradient(var(--night),var(--deep) 22%,var(--deep) 86%,var(--night));padding-bottom:40px}
+#digital+.route{padding-top:clamp(56px,7vw,96px)}
+#digital h3,#digital h4{font-family:Jura,"Segoe UI",sans-serif;font-weight:400;line-height:1.15;margin:0;letter-spacing:0;text-wrap:balance}
+#digital button:focus-visible,#digital .stage:focus-visible{outline:2px solid var(--sand);outline-offset:3px}
+#digital h3{font-family:Jura,"Segoe UI",sans-serif;font-weight:400;line-height:1.15;margin:0;text-wrap:balance}
+#digital .bar{position:sticky;top:0;z-index:20;background:rgba(27,25,21,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+#digital .stage:focus-visible{outline:2px solid var(--sand);outline-offset:3px}
+#digital .stage{position:relative;height:min(620px,calc(100svh - 330px));min-height:430px;touch-action:pan-y;user-select:none;perspective:1200px}
+#digital .stage canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#digital .cone{position:absolute;left:50%;bottom:62px;transform:translateX(-50%);pointer-events:none;
+ background:linear-gradient(to top,rgba(var(--h),.34),rgba(var(--h),.07) 45%,transparent 92%);clip-path:polygon(0 0,100% 0,61% 100%,39% 100%);animation:h-breathe 5s ease-in-out infinite}
+@keyframes h-breathe{50%{opacity:.72}}
+#digital .base{position:absolute;left:50%;bottom:0;width:min(520px,86%);transform:translateX(-50%);overflow:visible;pointer-events:none}
+#digital .base ellipse{fill:none;stroke:rgb(var(--h))}
+#digital .base .r{stroke-dasharray:14 86;animation:h-run 7s linear infinite}
+@keyframes h-run{to{stroke-dashoffset:-100}}
+#digital #h-bg stop+stop{stop-color:rgb(var(--h))}
+#digital .ui{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:20px}
+#digital .ui button{width:50px;height:50px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--sand);cursor:pointer;display:grid;place-items:center;transition:background .2s,color .2s}
+#digital .ui button:hover{background:var(--sand);color:var(--night)}
+#digital .ui svg{width:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#digital .dg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:20px 50px;align-items:center}
+#digital .dg .stage{height:560px;min-height:0}
+#digital .sv{list-style:none;margin:0;padding:0}
+#digital .sv li{border-bottom:1px solid var(--line)}
+#digital .sv button{width:100%;text-align:left;background:none;border:0;color:var(--mute);font:400 21px/1.3 Jura,"Segoe UI",sans-serif;padding:17px 0;cursor:pointer;transition:color .2s}
+#digital .sv button:hover,#digital .sv button[aria-expanded=true]{color:var(--pale)}
+#digital .sv .d{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s}
+#digital .sv .d>div{overflow:hidden;visibility:hidden;transition:visibility .4s}
+#digital .sv .o .d{grid-template-rows:1fr}
+#digital .sv .o .d>div{visibility:visible}
+#digital .sv p{margin:0 0 10px;max-width:54ch;color:#d9d0c0}
+#digital .sv p.ex{color:var(--sand);padding-bottom:10px;font-size:15px}
+#digital #h-A{--lift:28px}
+#digital dialog #h-A{--lift:112px}
+#digital #h-A .base{bottom:var(--lift)}
+#digital #h-A .cone{bottom:calc(62px + var(--lift))}
+#digital .prj{border-top:1px solid var(--line);padding-top:60px}
+#digital .sh{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:10px 74px;align-items:center}
+#digital .sh .stage{height:min(640px,calc(100svh - 90px));min-height:470px;cursor:grab;perspective-origin:50% calc(50% - 46px)}
+#digital .stage.drag{cursor:grabbing!important}
+#digital .cone{transition:opacity .3s}
+#digital .pic{position:absolute;left:50%;top:calc(50% - 46px);width:1120px;height:700px;transform-style:preserve-3d;opacity:0;transition:opacity .45s;}
+#digital .pic.on{opacity:1}
+#digital .pic.mv,#digital .pic.mv .scr>*{will-change:transform}
+#digital .face{position:absolute;inset:0;transform-style:flat;}
+#digital .face,#digital .scr{transform-style:preserve-3d}
+#digital .scr{position:absolute;inset:0;font:500 15px/1.35 Manrope,"Segoe UI",sans-serif;color:#fff6e4}
+#digital .scr>*{position:absolute;transform:translateZ(var(--z,0px))}
+#digital .pl{border-radius:14px;border:1.5px solid rgba(var(--h),.8);background:linear-gradient(160deg,rgba(var(--h),.13),rgba(var(--h),.05) 45%,rgba(var(--h),.15));box-shadow:0 0 60px rgba(var(--h),.34),inset 0 0 70px rgba(var(--h),.16)}
+#digital .tb{border-radius:13px 13px 0 0;background:rgba(var(--h),.16)}
+#digital .sb{background:rgba(var(--h),.07);border-right:1px solid rgba(var(--h),.25);border-radius:0 0 0 13px}
+#digital .lg{border-radius:7px;background:linear-gradient(135deg,#ffe2ae,#c9974f)}
+#digital .mi{border-radius:10px;cursor:pointer}
+#digital .mi.a{background:rgb(var(--h));box-shadow:0 0 22px rgba(var(--h),.45)}
+#digital .mi:not(.a):hover{background:rgba(var(--h),.18)}
+#digital .mt{white-space:nowrap;pointer-events:none}
+#digital .dk{color:#2a251b!important;font-weight:600}
+#digital .bdg{border-radius:99px;background:#ee8a4a;color:#241a10;font-size:12px;font-weight:700;text-align:center;line-height:20px;pointer-events:none}
+#digital .av{border-radius:50%;background:radial-gradient(circle at 50% 38%,#ffe9cb 0 24%,transparent 25%),radial-gradient(circle at 50% 100%,#ffe9cb 0 42%,transparent 43%),#c08a55}
+#digital .tt{font:500 28px Jura,sans-serif;white-space:nowrap}
+#digital .se,#digital .inp{border-radius:9px;background:rgba(var(--h),.12);border:1px solid rgba(var(--h),.25)}
+#digital .sg{border-radius:9px;background:rgba(var(--h),.14);display:grid;grid-template-columns:1.2fr 1fr;place-items:center;font-size:13px;padding:3px}
+#digital .sg b{background:rgba(var(--h),.28);border-radius:7px;width:100%;height:100%;display:grid;place-items:center;font-weight:600}
+#digital .sg span{opacity:.7}
+#digital .px,#digital .rw,#digital .ev{border-radius:11px;border:1px solid rgba(var(--h),.42);background:rgba(var(--h),.09)}
+#digital .rw{background:rgba(var(--h),.12)}
+#digital .ev{background:rgba(var(--h),.17)}
+#digital .hi{border-color:rgb(var(--h));background:rgba(var(--h),.36);box-shadow:0 0 28px rgba(var(--h),.5)}
+#digital .cl{background:rgba(var(--h),.05);border-radius:9px}
+#digital .cl.td{background:rgba(var(--h),.17)}
+#digital .dy{text-align:center;font-size:14px;color:#d9ccb2}
+#digital .dy.on{color:rgb(var(--h));font-weight:700}
+#digital .hr{font-size:13px;color:#c4b699;text-align:right}
+#digital .gl2,#digital .fl{background:rgba(var(--h),.2)}
+#digital .gl3{background:rgba(var(--h),.4)}
+#digital .ev{border-left:4px solid #7fc095;cursor:pointer}
+#digital .ev.b{border-left-color:#83aede}
+#digital .ev.o{border-left-color:#ee8a4a}
+#digital .ev.w{border-left-color:#9a917f}
+#digital .tm{font-size:13px;font-weight:700}
+#digital .now{background:#ee8a4a;box-shadow:0 0 10px #ee8a4a}
+#digital .th{font-size:13px;color:#c4b699}
+#digital .th span{position:absolute}
+#digital .chip{border-radius:99px;font-size:13px;font-weight:600;display:grid;place-items:center}
+#digital .chip.g{background:#2f5a40;color:#c6f0d2}
+#digital .chip.b{background:#304a69;color:#cfe3ff}
+#digital .chip.o{background:#7a4422;color:#ffdcc2}
+#digital .pg{border-radius:9px;background:rgba(255,246,228,.16);overflow:hidden}
+#digital .pg i{display:block;height:100%;border-radius:9px;background:rgb(var(--h));transform-origin:0 50%;animation:h-gx .9s .25s cubic-bezier(.2,.8,.2,1) both}
+#digital .ck{border-radius:6px;border:1.5px solid rgba(var(--h),.7);display:grid;place-items:center;font-size:14px;font-weight:700}
+#digital .ck.ok{background:#7fc095;border-color:#7fc095;color:#1c2b20}
+#digital .bb{border-radius:4px 12px 12px;background:rgba(var(--h),.18)}
+#digital .bl{filter:blur(3.6px);overflow:hidden;white-space:nowrap;opacity:.95;pointer-events:none}
+#digital .bl.s{font-size:13.5px;opacity:.72}
+#digital .bl.xl{font-size:38px;font-weight:600;filter:blur(7px)}
+#digital .im{border-radius:7px;overflow:hidden;pointer-events:none;opacity:.82}
+#digital .im svg{width:100%;height:100%;display:block}
+#digital .bt{border-radius:10px;display:grid;place-items:center;font-weight:600;font-size:16px;cursor:pointer}
+#digital .bt.y{background:rgba(var(--h),.92);color:#2a251b;box-shadow:0 0 20px rgba(var(--h),.4)}
+#digital .bt.y:hover{background:#ffdca3}
+#digital .bt.n{border:1.5px solid rgba(var(--h),.7);background:rgba(var(--h),.12)}
+#digital .hdot{border-radius:50%;background:#7fc095;box-shadow:0 0 12px #7fc095}
+#digital .hdot.w,#digital .hdot.o{background:#ee8a4a;box-shadow:0 0 16px #ee8a4a}
+#digital .hdot.b{background:#83aede;box-shadow:none}
+#digital .scr svg.ln{overflow:visible;fill:none;stroke:rgb(var(--h));stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+#digital .scr svg.dk{stroke:#2a251b}
+#digital .scr svg.dn{stroke-linecap:butt}
+#digital .bar3{transform-style:preserve-3d;transform-origin:50% 100%;animation:h-gy .9s calc(.15s + var(--i)*.06s) cubic-bezier(.2,.8,.2,1) both}
+#digital .bar3 i{position:absolute;opacity:.72;background:linear-gradient(#f3cf97,rgba(201,151,79,.55));border:1px solid #fff0d2}
+#digital .bar3 .l,#digital .bar3 .r{background:linear-gradient(#a87d43,#7c5a2e)}
+#digital .bar3 .t{background:#ffe9c2}
+@keyframes h-gx{from{transform:scaleX(0)}}
+@keyframes h-gy{from{transform:translateZ(var(--z)) scaleY(.02)}to{transform:translateZ(var(--z))}}
+#digital .scr>.ln2{pointer-events:none;border-radius:14px}
+#digital .ln2{background:repeating-linear-gradient(0deg,rgba(14,12,8,.3) 0 2px,transparent 2px 6px)}
+#digital .q *,#digital .q *::after{animation:none!important}
+#digital .net{border-radius:5px;background:rgba(var(--h),.24);color:#fff3dc;font:700 11px/17px Manrope,sans-serif;text-align:center}
+#digital .in0{position:absolute;transform:none!important}
+#digital .tools{position:absolute;right:-44px;top:10px;display:flex;flex-direction:column;gap:10px;z-index:3}
+#digital .tools button,#digital .nav2 button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:rgba(27,25,21,.85);color:var(--sand);display:grid;place-items:center;cursor:pointer;transition:background .2s,color .2s}
+#digital .tools button:hover,#digital .nav2 button:hover{background:var(--sand);color:var(--night)}
+#digital .tools svg,#digital .nav2 svg{width:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#digital .tip{position:absolute;left:0;right:0;bottom:-4px;text-align:center;color:var(--mute);font-size:14px;pointer-events:none}
+#digital .ben h4{font:400 24px Jura,sans-serif;margin:0 0 14px}
+#digital .dcta{margin:26px 0 0;color:var(--sand)}
+#digital .prj{margin-top:72px;padding-top:44px;border-top:1px solid var(--line)}
+#digital .phd{margin-bottom:26px}
+#digital .phd h3{font-size:32px;line-height:1.2;margin:0 0 12px}
+#digital .phd p{margin:0;max-width:68ch}
+#digital .tst{display:inline-block;border:1px solid var(--sand);color:var(--sand);border-radius:99px;padding:4px 14px;font-size:14px;margin-bottom:16px}
+#digital .ben dt{font:600 18px Manrope,sans-serif;color:var(--sand);margin:0 0 4px}
+#digital .ben{margin-top:64px}
+#digital .ben dl{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px}
+#digital .ben dl>div{border-top:1px solid var(--line);padding:18px 0 24px}
+#digital .ben dd{margin:0;max-width:40ch}
+#digital .tx{min-height:200px}
+#digital .tx h4{font:400 28px/1.2 Jura,sans-serif;margin:0 0 14px}
+#digital .tx p{margin:0;max-width:44ch}
+#digital .nav2{display:flex;align-items:center;gap:16px}
+#digital .nav2 span{font:400 18px Jura,sans-serif;min-width:62px;text-align:center}
+#digital dialog{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:radial-gradient(circle at 50% 40%,#37322a,#131210 75%);color:var(--pale);overflow:hidden}
+#digital dialog .stage{height:100%;touch-action:none;cursor:grab}
+#digital dialog .tools{right:max(18px,env(safe-area-inset-right));top:18px}
+#digital dialog .tip{bottom:18px}
+#digital dialog .nav2{position:absolute;left:50%;bottom:48px;transform:translateX(-50%);z-index:3}
+#digital dialog .nav2 span,#digital dialog .dt{text-shadow:0 0 12px #131210,0 0 4px #131210}
+#digital dialog .dt{position:absolute;left:24px;top:24px;font:400 24px Jura,sans-serif;z-index:3;pointer-events:none}
+@media(max-width:860px){#digital .ben dl{grid-template-columns:minmax(0,1fr)!important}#digital .ben{margin-top:40px}#digital .prj{margin-top:44px;padding-top:32px}#digital .phd h3{font-size:27px}#digital .dg,#digital .sh{grid-template-columns:minmax(0,1fr)}#digital .stage{min-height:0}#digital .dg .stage{height:360px;order:-1}#digital .sh .stage{height:430px;min-height:0;margin-inline:-6px}#digital .tx{min-height:176px}#digital .tools{top:0;flex-direction:row;right:6px}#digital .tools button{width:44px;height:44px}#digital dialog .tools{top:14px;right:12px}#digital dialog .dt{top:70px;left:0;right:0;text-align:center}}
+@media(prefers-reduced-motion:reduce){#digital *::before,#digital *::after{animation:none!important;transition:none!important}}
+#digital .head{margin-bottom:20px}
+@media(min-width:861px){#digital .dg .stage{height:clamp(380px,calc(100svh - 350px),560px)}}
+@media(max-width:860px){#digital .prj{margin-top:44px;padding-top:32px}}
+html.a11y-contrast #digital .dk,html.a11y-contrast #digital .bt.y,html.a11y-contrast #digital .bdg{color:#000!important}
+#digital .dcta a{color:inherit;text-underline-offset:4px}
+/* desktop: heading, list and dots fit one screen */
+@media(min-width:1000px){#digital{padding-top:clamp(96px,14svh,150px)}#digital .head{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);margin-bottom:12px}#digital .head h2{font-size:clamp(32px,3.2vw,44px)}#digital .sv button{padding:13px 0}}
+/* the app screen is 1120px wide before the script scales it: keep it small until then, so a phone page never gets wider than the screen */
+#digital{overflow-x:clip}
+#digital .pic{transform:translate(-50%,-50%) scale(.25)}
