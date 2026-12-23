@@ -62,6 +62,26 @@
    ]
   },
   {
+   "slug": "predimstvo",
+   "title_bg": "Предимство на кръстовище",
+   "title_en": "Right of Way Trainer",
+   "excerpt_bg": "Безплатен сайт за курсисти за категория B: кой минава пръв на кръстовището, пътните знаци и категориите. Със схеми, които се решават, и 267 въпроса от официалния изпитен списък.",
+   "excerpt_en": "A free website for learner drivers (category B): who goes first at a junction, road signs and licence categories. With junctions to solve and 267 questions from the official Bulgarian exam list.",
+   "body_bg": "<h3>Задачата</h3><p>Предимството на кръстовище е сред нещата, които най-лесно се объркват, когато се учат само от книга. Трябваше място, където курсистът сам решава ситуациите и веднага разбира защо е сбъркал.</p>\n<h3>Кръстовища, които се решават</h3><p>20 задачи по листовете от шофьорския курс, още ситуации с трамвай, линейка, пешеходец и велосипедист и бутон „Случайна ситуация“ на три нива. Курсистът познава вида на кръстовището, открива скрития знак и пуска колите по ред.</p>\n<h3>Грешката обяснява правилото</h3><p>При грешен ред схемата показва кой има предимство, кой пропуска и къде се срещат пътищата им. До нея стои обяснение с члена от закона.</p>\n<h3>Знаци, предимство и категории</h3><p>267 въпроса от официалния списък на ИААА: 238 за знаци и предимство и 29 за категориите. Има пробен изпит от 20 въпроса за 18 минути, преговор само на сгрешените и кратка теория към всяка тема.</p>\n<h3>За курсиста и за учителя</h3><p>С профил напредъкът се пази на всяко устройство. Учителят вижда как се справят курсистите, отговаря на въпросите им и може да поправи верен отговор, като всяка поправка се пази с дата и причина.</p>\n<p class=\"note\">Сайтът е учебно помагало и не замества инструктора и официалните текстове на закона.</p>",
+   "body_en": "<h3>The brief</h3><p>Right of way is one of the easiest things to get wrong when you learn it only from a book. Learners needed a place to work through the situations themselves and see at once why an answer was wrong.</p>\n<h3>Junctions you solve</h3><p>20 tasks based on the driving course worksheets, more situations with a tram, an ambulance, a pedestrian and a cyclist, and a \"Random situation\" button with three levels. The learner names the type of junction, finds the hidden sign and lets the cars go in the right order.</p>\n<h3>Mistakes explain the rule</h3><p>When the order is wrong, the drawing shows who has priority, who gives way and where their paths cross, with an explanation that cites the article of the law.</p>\n<h3>Signs, priority and categories</h3><p>267 questions from the official list of the Bulgarian road agency: 238 on signs and priority and 29 on licence categories. There is a mock exam with 20 questions in 18 minutes, a review of wrong answers only and short theory for each topic.</p>\n<h3>For the learner and the teacher</h3><p>With a profile, progress is kept on every device. The teacher sees how learners are doing, answers their questions and can correct an answer; every correction is kept with its date and reason.</p>\n<p class=\"note\">The site is in Bulgarian. It is a study aid and does not replace the instructor or the official text of the law.</p>",
+   "client": "",
+   "year": "2026",
+   "url": "https://evdokiyadanova.github.io/predimstvo/",
+   "tags": "Обучение / Learning, Интерактивни схеми / Interactive diagrams, Пробен изпит / Mock exam, Профили / Accounts, JavaScript",
+   "cover": "images/projects/predimstvo-home.jpg",
+   "gallery": [
+    "images/projects/predimstvo-sign.jpg",
+    "images/projects/predimstvo-category.jpg",
+    "images/projects/predimstvo-theory.jpg",
+    "images/projects/predimstvo-mobile.jpg"
+   ]
+  },
+  {
    "slug": "old-projects",
    "archive": true,
    "title_bg": "Стари проекти",
