@@ -29,6 +29,8 @@
 
 Google Analytics loads only after the visitor presses „Приемам“ in the cookie banner (`assets/consent.js`). The measurement id `G-...` is in `content/analytics.json`; empty means no banner and no Analytics. After changing it run `python -I tools/build.py .` and `python tools/build_card.py`.
 
-## Digital solutions section
+## Holograms
 
-The section `#digital` (dots that build a shape per service, and the client app as a see-through hologram) is built by `digital()` in `tools/build.py`. Texts: `dig*` and `app*` in `content/site.json` (edited in the admin, "Дигитални решения"). Script and styles: `assets/holo.js`, `assets/holo.css`. The words inside the app screens are Bulgarian in `holo.js`; their English is `HOLO_WORDS` in `tools/build.py`. Keep the app texts general: no names of social networks and no details of how it works.
+`#proekti` shows every project of `content/projects.json` as a see-through screen (`projects()` in `tools/build.py`): drag to turn, tap to open the project's pop-up with its slider, a gold line marks the chosen one. Per project: `kind_*` (small label), `short_*` (text beside it), `type: "app"` (filter), `thumb` and `holo` (layers: `main` + `phones`, or `tiles`). A project without `thumb`/`holo` (for example a new one from the admin) uses its main picture. `holo: {"app": true}` draws the client app from `assets/holo.js`. After changing a scene run `python -I tools/build.py .` and `python tools/build_holo.py`. The words inside the app screens are Bulgarian in `holo.js`; their English is `HOLO_WORDS`. Keep the app texts general: no names of social networks, no client name and no details of how it works.
+
+`#digital` (dots that build a shape per service) is built by `digital()`. Texts: `dig*` and `appC` in `content/site.json`. Script and styles for both: `assets/holo.js`, `assets/holo.css`.

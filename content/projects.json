@@ -26,7 +26,58 @@
     "images/projects/kadar-admin-guide.jpg",
     "images/projects/kadar-brand.jpg",
     "images/projects/kadar-cards.jpg"
-   ]
+   ],
+   "kind_bg": "Сайт",
+   "kind_en": "Website",
+   "short_bg": "Двуезичен сайт за фотограф и видеограф, в който снимките са главният герой.",
+   "short_en": "A bilingual website for a photo and video studio where the photos take centre stage.",
+   "thumb": "images/holo/kadar-media-thumb.webp",
+   "holo": {
+    "main": "images/holo/k1.webp",
+    "phones": [
+     [
+      "images/holo/kp.webp",
+      842,
+      196,
+      250,
+      432,
+      110
+     ]
+    ]
+   }
+  },
+  {
+   "slug": "social-media-app",
+   "type": "app",
+   "kind_bg": "Програма",
+   "kind_en": "App",
+   "title_bg": "Управление на социални мрежи",
+   "title_en": "Social media management",
+   "excerpt_bg": "Програма по поръчка за наш клиент. Събира графика за всички избрани социални мрежи на едно място и помага да се определи правилната стратегия при публикуване.",
+   "excerpt_en": "Custom software for our client. It brings the schedule for all chosen social networks together in one place and helps find the right publishing strategy.",
+   "short_bg": "Графикът за всички избрани социални мрежи е на едно място, а програмата помага за правилната стратегия. Екраните са илюстрация.",
+   "short_en": "The schedule for all chosen social networks is in one place, and the app helps with the right strategy. The screens are an illustration.",
+   "body_bg": "<h3>Какво прави</h3><p><b>Целият график на едно място.</b> Клиентът вижда наведнъж какво предстои във всички избрани социални мрежи, без да ги отваря една по една.</p><p><b>Последната дума е на клиента.</b> Преглежда съдържанието и решава кое да излезе.</p><p><b>Правилната стратегия.</b> Програмата му помага да избере посоката, която работи за неговия бизнес.</p>\n<h3>С какво помага на клиента</h3><ul><li><b>Всичко на едно място:</b> Един общ график за всички избрани социални мрежи и по-малко ръчна работа.</li><li><b>Стратегия:</b> Публикува с посока, вместо да гадае.</li><li><b>Направена за него:</b> Само с това, което му трябва, в неговия стил.</li></ul>\n<p class=\"note\">Екраните са илюстрация, а съдържанието в тях е замъглено.</p>",
+   "body_en": "<h3>What it does</h3><p><b>The whole schedule in one place.</b> The client sees at once what is coming up on all chosen social networks, without opening them one by one.</p><p><b>The client has the last word.</b> They review the content and decide what goes out.</p><p><b>The right strategy.</b> The app helps them choose the direction that works for their business.</p>\n<h3>How it helps the client</h3><ul><li><b>Everything in one place:</b> One shared schedule for all chosen social networks and less manual work.</li><li><b>Strategy:</b> They publish with direction instead of guessing.</li><li><b>Made for them:</b> Only what they need, in their own style.</li></ul>\n<p class=\"note\">The screens are an illustration and the content in them is blurred.</p>",
+   "client": "",
+   "year": "",
+   "url": "",
+   "tags": "",
+   "cover": "images/projects/social-app-1.webp",
+   "gallery": [
+    "images/projects/social-app-2.webp",
+    "images/projects/social-app-3.webp"
+   ],
+   "cover_en": "images/projects/social-app-en-1.webp",
+   "gallery_en": [
+    "images/projects/social-app-en-2.webp",
+    "images/projects/social-app-en-3.webp"
+   ],
+   "thumb": "images/holo/social-media-app-thumb.webp",
+   "thumb_en": "images/holo/social-media-app-thumb-en.webp",
+   "holo": {
+    "app": true
+   }
   },
   {
    "slug": "shturko",
@@ -59,7 +110,33 @@
     "images/projects/shturko-en.jpg",
     "images/projects/shturko-admin-guide.jpg",
     "images/projects/shturko-admin-promo.jpg"
-   ]
+   ],
+   "kind_bg": "Сайт и онлайн магазин",
+   "kind_en": "Website and online shop",
+   "short_bg": "Двуезична платформа за развитие на речта: магазин за карти, онлайн игри, 3D модели и добавена реалност.",
+   "short_en": "A bilingual speech development platform: a card shop, online games, 3D models and augmented reality.",
+   "thumb": "images/holo/shturko-thumb.webp",
+   "holo": {
+    "main": "images/holo/s1.webp",
+    "phones": [
+     [
+      "images/holo/sl.webp",
+      716,
+      232,
+      206,
+      440,
+      72
+     ],
+     [
+      "images/holo/sp.webp",
+      900,
+      206,
+      206,
+      440,
+      136
+     ]
+    ]
+   }
   },
   {
    "slug": "predimstvo",
@@ -79,7 +156,25 @@
     "images/projects/predimstvo-category.jpg",
     "images/projects/predimstvo-theory.jpg",
     "images/projects/predimstvo-mobile.jpg"
-   ]
+   ],
+   "kind_bg": "Сайт за обучение",
+   "kind_en": "Learning website",
+   "short_bg": "Безплатен сайт за курсисти за категория B: кой минава пръв, пътните знаци и пробен изпит.",
+   "short_en": "A free website for learner drivers (category B): who goes first, road signs and a mock exam.",
+   "thumb": "images/holo/predimstvo-thumb.webp",
+   "holo": {
+    "main": "images/holo/p1.webp",
+    "phones": [
+     [
+      "images/holo/pp.webp",
+      866,
+      200,
+      212,
+      450,
+      110
+     ]
+    ]
+   }
   },
   {
    "slug": "old-projects",
@@ -313,7 +408,22 @@
       "images/projects/old/ninja-15.jpg"
      ]
     }
-   ]
+   ],
+   "kind_bg": "Архив",
+   "kind_en": "Archive",
+   "short_bg": "Промо игри, банери и сайтове за Huawei, Honor, Pufies, Adecco и други марки.",
+   "short_en": "Promo games, banners and websites for Huawei, Honor, Pufies, Adecco and other brands.",
+   "thumb": "images/holo/old-projects-thumb.webp",
+   "holo": {
+    "tiles": [
+     "images/holo/o0.webp",
+     "images/holo/o1.webp",
+     "images/holo/o2.webp",
+     "images/holo/o3.webp",
+     "images/holo/o4.webp",
+     "images/holo/o5.webp"
+    ]
+   }
   }
  ]
 }

@@ -45,32 +45,47 @@ HOLO_WORDS = {'Ново': 'New', '+ Ново': '+ New', '30 дни': '30 days', 
               'Иван Петров': 'John Smith', 'собственик': 'owner', 'четвъртък, 19:': 'Thursday, 19:', 'Нова публикация за седмицата': 'New post for the week', 'Кратко видео с подсказка': 'Short video with a tip', 'Въпрос към читателите': 'Question to the readers',
               'Снимка от работния ден': 'Photo from the working day', 'Покана за събитие': 'Invitation to an event', 'Напомняне за края на месеца': 'Reminder for the end of the month', 'Първият ред на публикацията, който чака': 'First line of the waiting post',
               'и още един ред текст за пример': 'and one more line of sample text', 'и трети ред': 'and a third line'}
-HOLO_UI = {'bg': dict(tip='Завъртете я и вижте и отзад', tipTouch='Въртете с един пръст, приближавайте с два', tipMouse='Въртете с мишката, приближавайте с колелцето', full='Отвори на цял екран', close='Затвори',
-                      zi='Приближи', zo='Отдалечи', z0='Върни в начална позиция', pv='Предишна функция', nx='Следваща функция', stage='Холограма на програмата. Стрелките я въртят, плюс и минус я приближават.', dl='Холограма на цял екран'),
-           'en': dict(tip='Turn it and look at the back too', tipTouch='Turn with one finger, zoom with two', tipMouse='Turn with the mouse, zoom with the wheel', full='Open full screen', close='Close',
-                      zi='Zoom in', zo='Zoom out', z0='Back to the start position', pv='Previous feature', nx='Next feature', stage='Hologram of the app. Arrow keys turn it, plus and minus zoom.', dl='Full screen hologram')}
-def digital(lg, t, num):
-    u = {k: e(v) for k, v in HOLO_UI[lg].items()}
-    ring = lambda extra: '<svg class="base" viewBox="0 0 520 124" aria-hidden="true">' + extra + '<ellipse cx="260" cy="62" rx="250" ry="54" opacity=".25"/><ellipse class="r" pathLength="100" cx="260" cy="62" rx="250" ry="54" stroke-width="2.4"/><ellipse cx="260" cy="62" rx="178" ry="37" opacity=".5"/><ellipse cx="260" cy="62" rx="120" ry="28" style="fill:url(#h-bg);stroke:none"/></svg>'
-    glow = '<defs><radialGradient id="h-bg"><stop offset="0" stop-color="#fff3dc" stop-opacity=".85"/><stop offset=".35" stop-color="#e8be80" stop-opacity=".3"/><stop offset="1" stop-color="#e8be80" stop-opacity="0"/></radialGradient></defs>'
-    ico = lambda p: f'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="{p}"/></svg>'
-    li = ''.join(f'<li{" class=o" if i == 0 else ""}><button type="button" aria-expanded="{"true" if i == 0 else "false"}">{e(x["title"])}</button><div class="d"><div><p>{e(x["text"])}</p><p class="ex">{e(x["ex"])}</p></div></div></li>' for i, x in enumerate(t['dig']))
-    ben = ''.join(f'<div><dt>{e(x["title"])}</dt><dd>{e(x["text"])}</dd></div>' for x in t['appB'])
-    s0 = t['appS'][0]
-    data = dict(slides=[[x['title'], x['text']] for x in t['appS']], **{k: HOLO_UI[lg][k] for k in ('tip', 'tipTouch', 'tipMouse', 'full', 'close')})
+HOLO_UI = {'bg': dict(tip='Натиснете за проекта, влачете за завъртане', tipTouch='Въртете с един пръст, приближавайте с два', tipMouse='Въртете с мишката, приближавайте с колелцето', full='Отвори на цял екран', close='Затвори',
+                      zi='Приближи', zo='Отдалечи', z0='Върни в начална позиция', pv='Предишен проект', nx='Следващ проект', stage='Холограма на избрания проект. Enter отваря проекта, стрелките я въртят, плюс и минус я приближават.', open='Виж проекта', flt='Вид проект', all='Всички', site='Сайтове', app='Програми', dl='Холограма на цял екран'),
+           'en': dict(tip='Tap for the project, drag to turn it', tipTouch='Turn with one finger, zoom with two', tipMouse='Turn with the mouse, zoom with the wheel', full='Open full screen', close='Close',
+                      zi='Zoom in', zo='Zoom out', z0='Back to the start position', pv='Previous project', nx='Next project', stage='Hologram of the chosen project. Enter opens the project, arrow keys turn it, plus and minus zoom.', open='View project', flt='Type of project', all='All', site='Websites', app='Apps', dl='Full screen hologram')}
+_ring = lambda extra: '<svg class="base" viewBox="0 0 520 124" aria-hidden="true">' + extra + '<ellipse cx="260" cy="62" rx="250" ry="54" opacity=".25"/><ellipse class="r" pathLength="100" cx="260" cy="62" rx="250" ry="54" stroke-width="2.4"/><ellipse cx="260" cy="62" rx="178" ry="37" opacity=".5"/><ellipse cx="260" cy="62" rx="120" ry="28" style="fill:url(#h-bg);stroke:none"/></svg>'
+_glow = '<defs><radialGradient id="h-bg"><stop offset="0" stop-color="#fff3dc" stop-opacity=".85"/><stop offset=".35" stop-color="#e8be80" stop-opacity=".3"/><stop offset="1" stop-color="#e8be80" stop-opacity="0"/></radialGradient></defs>'
+_ico = lambda p: f'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="{p}"/></svg>'
+def projects(lg, t, num):
+    """Section 01: every project of content/projects.json as a hologram. A project without "holo"/"thumb" uses its main picture."""
+    u = {k: e(v) for k, v in HOLO_UI[lg].items()}; b = t['base']
+    pk = lambda p, k: p.get(k + '_' + lg) or p.get(k + '_bg') or ''
+    pic = lambda p, k: (p.get(k + '_' + lg) or p.get(k) or '')
+    path = lambda x: x if x.startswith('http') else b + x.lstrip('/')
+    S = []
+    for p in _PROJ:
+        if not p.get('slug'): continue
+        th = pic(p, 'thumb') or pic(p, 'cover') or next((x for g in p.get('groups', []) for x in g['images']), '')
+        if not th: continue
+        S.append(dict(slug=p['slug'], app=p.get('type') == 'app', kind=pk(p, 'kind') or (u['app'] if p.get('type') == 'app' else u['site']), t=pk(p, 'title'), x=pk(p, 'short') or pk(p, 'excerpt'), th=th, **({'holo': p['holo']} if p.get('holo') else {})))
+    if not S: return ''
+    row = ''.join(f'<button type="button" class="hc" aria-current="{"true" if i == 0 else "false"}"><img src="{e(path(s["th"]))}" alt="" width="440" height="275" loading="lazy"><b><span>{e(s["t"])}</span></b></button>' for i, s in enumerate(S))
+    data = dict(slides=S, **{k: HOLO_UI[lg][k] for k in ('tip', 'tipTouch', 'tipMouse', 'full', 'close')})
     if lg != 'bg': data['words'] = HOLO_WORDS
     data = _json.dumps(data, ensure_ascii=False).replace('</', '<\\/')
-    return f'''<section class="band dark wv-t" id="digital"><div class="in">
-  <div class="head"><div>{num}<h2>{e(t['digT'])}</h2></div><p class="lead">{e(t['digL'])}</p></div>
-  <div class="dg"><ul class="sv" id="h-sv">{li}</ul><div class="stage" id="h-B" aria-hidden="true"><div class="cone"></div>{ring(glow)}<canvas></canvas></div></div>
-  <div class="prj"><div class="phd"><span class="tst">{e(t['appTag'])}</span><h3>{e(t['appT'])}</h3><p>{e(t['appL'])}</p></div>
-  <div class="sh"><div id="h-home"><div class="stage" id="h-A" tabindex="0" role="group" aria-label="{u['stage']}"><div class="cone"></div>{ring('')}<canvas></canvas><div class="pic" id="h-pic" aria-hidden="true"></div>
-  <div class="tools"><button type="button" id="h-full" aria-label="{u['full']}">{ico('M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5')}</button><button type="button" id="h-zi" aria-label="{u['zi']}">{ico('M12 5v14M5 12h14')}</button><button type="button" id="h-zo" aria-label="{u['zo']}">{ico('M5 12h14')}</button><button type="button" id="h-z0" aria-label="{u['z0']}">{ico('M4.5 12a7.5 7.5 0 1 0 2.4-5.5L4 9M4 4v5h5')}</button></div>
+    flt = f'<div class="flt" role="group" aria-label="{u["flt"]}"><button type="button" data-v="" aria-pressed="true">{u["all"]}</button><button type="button" data-v="site" aria-pressed="false">{u["site"]}</button><button type="button" data-v="app" aria-pressed="false">{u["app"]}</button></div>' if len({s['app'] for s in S}) > 1 else ''
+    return f'''<section class="band dark wv-b" id="proekti"><div class="in">
+  <div class="head"><div>{num}<h2>{e(t['work'])}</h2></div>{flt}</div>
+  <div class="sh"><div id="h-home"><div class="stage" id="h-A" tabindex="0" role="group" aria-label="{u['stage']}"><div class="cone"></div>{_ring(_glow)}<canvas></canvas><div class="pic" id="h-pic" aria-hidden="true"></div>
+  <div class="tools"><button type="button" id="h-full" aria-label="{u['full']}">{_ico('M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5')}</button><button type="button" id="h-zi" aria-label="{u['zi']}">{_ico('M12 5v14M5 12h14')}</button><button type="button" id="h-zo" aria-label="{u['zo']}">{_ico('M5 12h14')}</button><button type="button" id="h-z0" aria-label="{u['z0']}">{_ico('M4.5 12a7.5 7.5 0 1 0 2.4-5.5L4 9M4 4v5h5')}</button></div>
   <div class="tip">{u['tip']}</div></div></div>
-  <div><div class="tx" id="h-tx" aria-live="polite"><h4>{e(s0['title'])}</h4><p>{e(s0['text'])}</p></div><div class="nav2" id="h-nav"><button type="button" id="h-pv" aria-label="{u['pv']}">{ico('M15 5L8 12L15 19')}</button><span id="h-ct">1 / {len(t['appS'])}</span><button type="button" id="h-nx" aria-label="{u['nx']}">{ico('M9 5L16 12L9 19')}</button></div></div></div>
-  <div class="ben"><h4>{e(t['appH'])}</h4><dl>{ben}</dl><p class="dcta"><a href="#kontakt">{e(t['appC'])}</a></p></div></div>
+  <div><div class="tx" id="h-tx" aria-live="polite"><span class="tst">{e(S[0]['kind'])}</span><h3>{e(S[0]['t'])}</h3><p>{e(S[0]['x'])}</p><a class="lk" href="#p-{S[0]['slug']}"><span>{u['open']}</span><i class="ax" aria-hidden="true">→</i></a></div><div class="nav2" id="h-nav"><button type="button" id="h-pv" aria-label="{u['pv']}">{_ico('M15 5L8 12L15 19')}</button><span id="h-ct">1 / {len(S)}</span><button type="button" id="h-nx" aria-label="{u['nx']}">{_ico('M9 5L16 12L9 19')}</button></div></div></div>
+  <div class="row" id="h-row">{row}</div>
   <dialog id="h-dl" aria-label="{u['dl']}"><div class="dt" id="h-dt"></div></dialog>
   <script type="application/json" id="h-data">{data}</script>
+</div></section>
+'''
+def digital(lg, t, num):
+    li = ''.join(f'<li{" class=o" if i == 0 else ""}><button type="button" aria-expanded="{"true" if i == 0 else "false"}">{e(x["title"])}</button><div class="d"><div><p>{e(x["text"])}</p><p class="ex">{e(x["ex"])}</p></div></div></li>' for i, x in enumerate(t['dig']))
+    return f'''<section class="band dark wv-t" id="digital"><div class="in">
+  <div class="head"><div>{num}<h2>{e(t['digT'])}</h2></div><p class="lead">{e(t['digL'])}</p></div>
+  <div class="dg"><div><ul class="sv" id="h-sv">{li}</ul><p class="dcta"><a href="#kontakt">{e(t['appC'])}</a></p></div><div class="stage" id="h-B" aria-hidden="true"><div class="cone"></div>{_ring('')}<canvas></canvas></div></div>
 </div></section>
 '''
 SERVICES = {'bg': ['Изработка на сайтове', 'Изработка на сайт с WordPress', 'Онлайн магазин с WooCommerce', 'Уеб дизайн и UX/UI', 'Лого дизайн', 'Брандиране и визуална идентичност',
@@ -196,13 +211,7 @@ for lg, t in T.items():
     <a class="vchip" href="{b}{'en/' if lg=='en' else ''}vizitka/"><span class="vmini"><img src="{b}assets/favicon.svg" alt=""></span><span><b>{e(t['card'])}</b><small>{e(t['cardSub'])}</small></span><i>→</i></a>
   </div>
 </section>
-<section class="band dark wv-b" id="proekti"><div class="in">
-  <div class="head"><div>{K(0)}<h2>{e(t['work'])}</h2></div></div>
-  <div class="reel" id="reel"></div>
-  <h3 class="all-h">{e(t["workAll"])}</h3>
-  <div class="grid" id="grid" aria-live="polite"></div>
-</div></section>
-<section class="band" id="uslugi"><div class="in">
+{projects(lg, t, K(0))}<section class="band" id="uslugi"><div class="in">
   <div class="head"><div>{K(1)}<h2>{e(t['svcT'])}</h2></div><p class="lead">{e(t['svcL'])}</p></div>
   <div class="svc">{svc}</div>
 </div></section>
