@@ -354,6 +354,8 @@
 		var name = form.querySelector('#f-name'), mail = form.querySelector('#f-email'), text = form.querySelector('#f-msg');
 		if (!name.value.trim() || !text.value.trim() || !mail.value.trim() || !mail.checkValidity()) return show(L.err, 'bad');
 		var btn = form.querySelector('button[type=submit]'); btn.disabled = true; show(L.sending, 'ok');
+		/* a copy for the owner's own app, so a notification comes at once; the e-mail does not depend on it */
+		try { navigator.sendBeacon('https://studio.shturko.com/form/kodeva', new FormData(form)); } catch (e) {}
 		fetch(form.getAttribute('data-ajax'), { method: 'POST', headers: { 'Accept': 'application/json' }, body: new FormData(form) })
 			.then(function (r) { return r.json().then(function (j) { return r.ok && String(j.success) === 'true'; }); })
 			.then(function (ok) { if (ok) { form.reset(); show(L.ok, 'ok'); } else show(L.fail, 'bad'); })
