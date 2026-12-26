@@ -1,346 +1,366 @@
 {
- "bg": {
-  "title": "Изработка на сайтове, WordPress, лого и брандиране | Kodevá",
-  "desc": "Изработка на сайтове и онлайн магазини с WordPress и WooCommerce, лого, брандиране, дизайн система, банери и рекламни материали. Безплатна консултация.",
-  "skip": "Към съдържанието",
-  "menu": "Меню",
-  "nav": [
-   "Проекти",
-   "Услуги",
-   "За мен",
-   "Контакт"
-  ],
-  "avail": "Свободна за нови проекти",
-  "h1": "Сайтове и онлайн решения, <b>изградени с прецизност</b>",
-  "hero": "Аз съм Евдокия Коцева. 10 години създавам дигитални проекти, а с Kodevá правя сайтове, онлайн магазини и бизнес решения за малкия и средния бизнес.",
-  "cta": "Да поговорим",
-  "cta2": "Вижте проектите",
-  "card": "Електронна визитка",
-  "cardSub": "Запазете контакта ми с едно докосване, споделете го или сканирайте QR",
-  "work": "Избрани проекти",
-  "svcT": "Какво правя",
-  "svcL": "От първата страница до работещ онлайн бизнес. Започваме с това, което ви трябва днес, и оставяме място за растеж.",
-  "svc": [
-   {
-    "title": "Уеб сайтове",
-    "text": "Сайтове на WordPress или по поръчка, които се зареждат бързо, изглеждат добре на телефон и се намират в Google."
-   },
-   {
-    "title": "Онлайн магазини",
-    "text": "Онлайн магазини с WooCommerce: каталог, количка, плащане и доставка, готови да продават."
-   },
-   {
-    "title": "Бизнес решения",
-    "text": "Онлайн записване на часове, форми, автоматични имейли и връзка между системите ви."
-   },
-   {
-    "title": "Лого и визуална идентичност",
-    "text": "Лого, брандиране, дизайн система, визитки, банери и рекламни материали, с които марката ви изглежда цялостно."
-   }
-  ],
-  "digT": "Дигитални решения за вашия бизнес",
-  "digL": "Програми, направени само за вас: за вашия компютър, вашите хора и начина, по който вече работите.",
-  "dig": [
-   {
-    "title": "Десктоп програма по поръчка",
-    "text": "Приложение за Windows, което прави точно вашата работа и нищо излишно. Стои на вашия компютър, а данните остават при вас.",
-    "ex": "Вече работи: програма за управление на социални мрежи, направена за наш клиент. Вижте я в „Проекти“ по-горе."
-   },
-   {
-    "title": "Една система вместо тетрадки и Excel",
-    "text": "Клиенти, поръчки, склад и срокове на едно място. Прехвърлям старите ви таблици, за да не започвате от нула.",
-    "ex": "Пример: цех вижда коя поръчка докъде е стигнала, без да звъни по телефона."
-   },
-   {
-    "title": "AI помощник за вашите документи",
-    "text": "Намира отговор във вашите файлове, чете оферти и имейли и подготвя чернова. Вие преглеждате и одобрявате.",
-    "ex": "Пример: „Каква цена дадохме на този клиент миналата година?“"
-   },
-   {
-    "title": "Рутината се върши сама",
-    "text": "Оферти, справки, напомняния и имейли, които сега пишете на ръка, се подготвят автоматично.",
-    "ex": "Пример: всеки понеделник справката за седмицата ви чака готова."
-   },
-   {
-    "title": "Всичко свързано",
-    "text": "Сайтът, магазинът, куриерът и вътрешната ви програма си говорят. Въвеждате нещо веднъж.",
-    "ex": "Пример: поръчка от сайта влиза сама в програмата и намалява наличността."
-   }
-  ],
-  "appC": "Вашият бизнес има друга нужда? Ще направим решение точно за нея.",
-  "procT": "Как работим",
-  "procL": "Четири ясни стъпки, без изненади. Във всеки момент знаете какво следва и колко ще струва.",
-  "proc": [
-   {
-    "title": "Разговор",
-    "text": "Изслушвам идеята, целите и бюджета ви и предлагам решение с ясна цена."
-   },
-   {
-    "title": "Дизайн",
-    "text": "Показвам как ще изглежда сайтът, преди да започна да програмирам."
-   },
-   {
-    "title": "Изработка",
-    "text": "Изграждам сайта и ви показвам напредъка. Вие одобрявате всяка част."
-   },
-   {
-    "title": "Пускане",
-    "text": "Публикувам сайта и ви показвам как да го управлявате сами."
-   }
-  ],
-  "secs": [
-   "Проекти",
-   "Услуги",
-   "Дигитални решения",
-   "Процес",
-   "За мен",
-   "Контакт"
-  ],
-  "aboutT": "За мен",
-  "years": "години опит",
-  "a1": "Фронтенд разработчик съм от 2015 г. В Ninja Berries и Develoca работих по сайтове, промо игри и HTML банери за марки като Huawei, Honor, Adecco, KIA и Pufies. В Abilitics работя по уеб проекти за клиенти на фирмата като Rimowa, Coca-Cola HBC и Hewlett Packard Enterprise.",
-  "a3": "Преди ИТ работих в логистиката. Ежедневната работа с най-различни фирми ми даде възможност да опозная потребностите на различни бизнеси и да видя, че всеки има свой ритъм и свои нужди. Създадох и ръководих отдел, изграден изцяло за един клиент, който ни повери логистиката на целия си бизнес. Затова гледам на всеки проект през очите на бизнеса, а не само през техническото задание.",
-  "a2": "Днес с Kodevá съчетавам този опит с дизайн на марки и работа директно с клиента: един човек от логото и идеята до пускането на сайта, с внимание към всеки детайл.",
-  "xpT": "Опит в ИТ",
-  "xp": [
-   {
-    "when": "2015 – 2016",
-    "title": "Ninja Berries",
-    "text": "Фронтенд разработчик: сайтове, лендинг страници и HTML банери."
-   },
-   {
-    "when": "2016 – 2017",
-    "title": "Develoca (Ninja Berries)",
-    "text": "Същият екип като Ninja Berries, с ново име. Фронтенд разработчик: WordPress, WooCommerce, промо кампании и игри за международни марки."
-   },
-   {
-    "when": "от 2017",
-    "title": "Abilitics",
-    "text": "Фронтенд разработчик: проекти за международни марки."
-   },
-   {
-    "when": "днес",
-    "title": "Kodevá",
-    "text": "Собствено студио: марки, сайтове и онлайн решения от идеята до пускането."
-   }
-  ],
-  "edT": "Образование",
-  "ed": [
-   {
-    "when": "ТУ София",
-    "title": "Технически университет – София",
-    "text": "Бакалавър по машиностроене и уредостроене, магистър по инженерна логистика."
-   },
-   {
-    "when": "СофтУни",
-    "title": "Софтуерен университет",
-    "text": "JavaScript пътека, UX и UI дизайн, QA и основи на дизайна."
-   }
-  ],
-  "skT": "Инструменти",
-  "sk": [
-   "WordPress",
-   "WooCommerce",
-   "PHP",
-   "JavaScript",
-   "HTML & CSS",
-   "SASS / LESS",
-   "Photoshop",
-   "UX / UI дизайн",
-   "Брандинг"
-  ],
-  "nameBtn": "Махни чертата",
-  "cT": "Да поговорим",
-  "cL": "Разкажете накратко за идеята си. Отговарям до един работен ден, а първата консултация е безплатна.",
-  "cardLink": "Визитка",
-  "f": [
-   "Име",
-   "Имейл",
-   "Какво ви трябва",
-   "Съобщение",
-   "Изпрати запитване"
-  ],
-  "types": [
-   "Уеб сайт",
-   "Онлайн магазин",
-   "Бизнес решение",
-   "Програма по поръчка",
-   "Лого и дизайн",
-   "Още не знам"
-  ],
-  "subj": "Запитване от сайта Kodevá",
-  "foot": "Сайтове и онлайн решения."
- },
- "en": {
-  "title": "Website design, WordPress, logo and branding | Kodevá",
-  "desc": "Websites and online shops with WordPress and WooCommerce, logo design, branding, design systems, banners and marketing materials. Free first consultation.",
-  "skip": "Skip to content",
-  "menu": "Menu",
-  "nav": [
-   "Work",
-   "Services",
-   "About",
-   "Contact"
-  ],
-  "avail": "Available for new projects",
-  "h1": "Websites and online solutions <b>built with precision</b>",
-  "hero": "I'm Evdokiya Koceva. For 10 years I have been creating digital projects, and with Kodevá (ko-de-VA) I build websites, online shops and business tools for small and medium businesses.",
-  "cta": "Let's talk",
-  "cta2": "See the work",
-  "card": "Digital business card",
-  "cardSub": "Save my contact in one tap, share it or scan the QR",
-  "work": "Selected work",
-  "svcT": "What I do",
-  "svcL": "From the first page to a working online business. We start with what you need today and leave room to grow.",
-  "svc": [
-   {
-    "title": "Websites",
-    "text": "WordPress or custom-built websites that load fast, look great on a phone and get found on Google."
-   },
-   {
-    "title": "Online shops",
-    "text": "WooCommerce online shops: catalogue, cart, payments and delivery, ready to sell."
-   },
-   {
-    "title": "Business tools",
-    "text": "Online bookings, forms, automatic emails and connecting your systems."
-   },
-   {
-    "title": "Logo and identity",
-    "text": "Logo, branding, design system, business cards, banners and marketing materials that make your brand look whole."
-   }
-  ],
-  "digT": "Digital solutions for your business",
-  "digL": "Software made only for you: for your computer, your people and the way you already work.",
-  "dig": [
-   {
-    "title": "Custom desktop software",
-    "text": "A Windows app that does exactly your job and nothing more. It lives on your computer and your data stays with you.",
-    "ex": "Already in use: a social media management app made for our client. See it in “Work” above."
-   },
-   {
-    "title": "One system instead of notebooks and Excel",
-    "text": "Clients, orders, stock and deadlines in one place. I move your old spreadsheets over, so you do not start from zero.",
-    "ex": "Example: a workshop sees how far each order has got without a phone call."
-   },
-   {
-    "title": "An AI assistant for your documents",
-    "text": "Finds the answer in your files, reads quotes and emails and prepares a draft. You review and approve.",
-    "ex": "Example: “What price did we give this client last year?”"
-   },
-   {
-    "title": "Routine work does itself",
-    "text": "Quotes, reports, reminders and emails you now write by hand are prepared automatically.",
-    "ex": "Example: every Monday the report for the week is waiting for you."
-   },
-   {
-    "title": "Everything connected",
-    "text": "Your website, shop, courier and in-house software talk to each other. You enter things once.",
-    "ex": "Example: an order from the website goes straight into the software and lowers the stock."
-   }
-  ],
-  "appC": "Does your business need something else? We will build the solution for exactly that.",
-  "procT": "How we work",
-  "procL": "Four clear steps, no surprises. You always know what comes next and what it costs.",
-  "proc": [
-   {
-    "title": "Talk",
-    "text": "I listen to your idea, goals and budget, then propose a solution with a clear price."
-   },
-   {
-    "title": "Design",
-    "text": "I show you how the site will look before any code is written."
-   },
-   {
-    "title": "Build",
-    "text": "I build the site and show you progress. You approve every part."
-   },
-   {
-    "title": "Launch",
-    "text": "I publish the site and show you how to run it yourself."
-   }
-  ],
-  "secs": [
-   "Work",
-   "Services",
-   "Digital solutions",
-   "Process",
-   "About",
-   "Contact"
-  ],
-  "aboutT": "About me",
-  "years": "years of experience",
-  "a1": "I have been a front-end developer since 2015. At Ninja Berries and Develoca I worked on websites, promo games and HTML banners for brands such as Huawei, Honor, Adecco, KIA and Pufies. At Abilitics I work on web projects for the company's clients, such as Rimowa, Coca-Cola HBC and Hewlett Packard Enterprise.",
-  "a3": "Before IT I worked in logistics. Working every day with many different companies let me learn what different businesses need and see that each has its own rhythm and its own needs. I set up and ran a department built entirely for one client, who trusted us with the logistics of their whole business. That is why I look at every project through the eyes of the business, not just the technical brief.",
-  "a2": "Today, with Kodevá, I combine that experience with brand design and work straight with the client: one person from the logo and the idea to the launch, with care for every detail.",
-  "xpT": "IT experience",
-  "xp": [
-   {
-    "when": "2015 – 2016",
-    "title": "Ninja Berries",
-    "text": "Front-end developer: websites, landing pages and HTML banners."
-   },
-   {
-    "when": "2016 – 2017",
-    "title": "Develoca (Ninja Berries)",
-    "text": "The same team as Ninja Berries under a new name. Front-end developer: WordPress, WooCommerce, promotions and games for international brands."
-   },
-   {
-    "when": "since 2017",
-    "title": "Abilitics",
-    "text": "Front-end developer: projects for international brands."
-   },
-   {
-    "when": "today",
-    "title": "Kodevá",
-    "text": "My own studio: brands, websites and online solutions from idea to launch."
-   }
-  ],
-  "edT": "Education",
-  "ed": [
-   {
-    "when": "TU Sofia",
-    "title": "Technical University of Sofia",
-    "text": "Bachelor in Mechanical and Instrument Engineering, Master in Engineering Logistics."
-   },
-   {
-    "when": "SoftUni",
-    "title": "Software University",
-    "text": "JavaScript path, UX and UI design, QA and design basics."
-   }
-  ],
-  "skT": "Tools",
-  "sk": [
-   "WordPress",
-   "WooCommerce",
-   "PHP",
-   "JavaScript",
-   "HTML & CSS",
-   "SASS / LESS",
-   "Photoshop",
-   "UX / UI design",
-   "Branding"
-  ],
-  "nameBtn": "Remove the line",
-  "cT": "Let's talk",
-  "cL": "Tell me briefly about your idea. I reply within one working day, and the first consultation is free.",
-  "cardLink": "Business card",
-  "f": [
-   "Name",
-   "Email",
-   "What do you need",
-   "Message",
-   "Send enquiry"
-  ],
-  "types": [
-   "Website",
-   "Online shop",
-   "Business tool",
-   "Custom software",
-   "Logo and design",
-   "Not sure yet"
-  ],
-  "subj": "Enquiry from the Kodevá website",
-  "foot": "Websites and online solutions."
- }
+  "bg": {
+    "title": "Изработка на сайтове, WordPress, лого и брандиране | Kodevá",
+    "desc": "Изработка на сайтове и онлайн магазини с WordPress и WooCommerce, лого, брандиране, дизайн система, банери и рекламни материали. Безплатна консултация.",
+    "skip": "Към съдържанието",
+    "menu": "Меню",
+    "nav": [
+      "Проекти",
+      "Услуги",
+      "За мен",
+      "Контакт"
+    ],
+    "avail": "Свободна за нови проекти",
+    "h1": "Сайтове и онлайн решения, <b>изградени с прецизност</b>",
+    "hero": "Аз съм Евдокия Коцева. 10 години създавам дигитални проекти, а с Kodevá правя сайтове, онлайн магазини и бизнес решения за малкия и средния бизнес.",
+    "cta": "Да поговорим",
+    "cta2": "Вижте проектите",
+    "card": "Електронна визитка",
+    "cardSub": "Запазете контакта ми с едно докосване, споделете го или сканирайте QR",
+    "work": "Избрани проекти",
+    "svcT": "Какво правя",
+    "svcL": "От първата страница до работещ онлайн бизнес. Започваме с това, което ви трябва днес, и оставяме място за растеж.",
+    "svc": [
+      {
+        "title": "Уеб сайтове",
+        "text": "Сайтове на WordPress или по поръчка, които се зареждат бързо, изглеждат добре на телефон и се намират в Google."
+      },
+      {
+        "title": "Онлайн магазини",
+        "text": "Онлайн магазини с WooCommerce: каталог, количка, плащане и доставка, готови да продават."
+      },
+      {
+        "title": "Бизнес решения",
+        "text": "Онлайн записване на часове, форми, автоматични имейли и връзка между системите ви."
+      },
+      {
+        "title": "Лого и визуална идентичност",
+        "text": "Лого, брандиране, дизайн система, визитки, банери и рекламни материали, с които марката ви изглежда цялостно."
+      }
+    ],
+    "priceT": "Информационен сайт",
+    "price": "790 €",
+    "priceL": "До 5 страници, които казват кои сте, какво правите и как да ви намерят.",
+    "priceIn": [
+      "Текст, снимки, цени и контакти",
+      "Удобен за телефон, с бутон за обаждане",
+      "Форма за запитвания",
+      "Помощ с текстовете"
+    ],
+    "priceNo": "Цената е за информационен сайт. Онлайн магазин, записване на часове, програми и други по-сложни функции се смятат отделно, според задачата.",
+    "digT": "Дигитални решения за вашия бизнес",
+    "digL": "Програми, направени само за вас: за вашия компютър, вашите хора и начина, по който вече работите.",
+    "dig": [
+      {
+        "title": "Десктоп програма по поръчка",
+        "text": "Приложение за Windows, което прави точно вашата работа и нищо излишно. Стои на вашия компютър, а данните остават при вас.",
+        "ex": "Вече работи: програма за управление на социални мрежи, направена за наш клиент. Вижте я в „Проекти“ по-горе."
+      },
+      {
+        "title": "Една система вместо тетрадки и Excel",
+        "text": "Клиенти, поръчки, склад и срокове на едно място. Прехвърлям старите ви таблици, за да не започвате от нула.",
+        "ex": "Пример: цех вижда коя поръчка докъде е стигнала, без да звъни по телефона."
+      },
+      {
+        "title": "AI помощник за вашите документи",
+        "text": "Намира отговор във вашите файлове, чете оферти и имейли и подготвя чернова. Вие преглеждате и одобрявате.",
+        "ex": "Пример: „Каква цена дадохме на този клиент миналата година?“"
+      },
+      {
+        "title": "Рутината се върши сама",
+        "text": "Оферти, справки, напомняния и имейли, които сега пишете на ръка, се подготвят автоматично.",
+        "ex": "Пример: всеки понеделник справката за седмицата ви чака готова."
+      },
+      {
+        "title": "Всичко свързано",
+        "text": "Сайтът, магазинът, куриерът и вътрешната ви програма си говорят. Въвеждате нещо веднъж.",
+        "ex": "Пример: поръчка от сайта влиза сама в програмата и намалява наличността."
+      }
+    ],
+    "appC": "Вашият бизнес има друга нужда? Ще направим решение точно за нея.",
+    "procT": "Как работим",
+    "procL": "Четири ясни стъпки, без изненади. Във всеки момент знаете какво следва и колко ще струва.",
+    "proc": [
+      {
+        "title": "Разговор",
+        "text": "Изслушвам идеята, целите и бюджета ви и предлагам решение с ясна цена."
+      },
+      {
+        "title": "Дизайн",
+        "text": "Показвам как ще изглежда сайтът, преди да започна да програмирам."
+      },
+      {
+        "title": "Изработка",
+        "text": "Изграждам сайта и ви показвам напредъка. Вие одобрявате всяка част."
+      },
+      {
+        "title": "Пускане",
+        "text": "Публикувам сайта и ви показвам как да го управлявате сами."
+      }
+    ],
+    "secs": [
+      "Проекти",
+      "Услуги",
+      "Дигитални решения",
+      "Процес",
+      "За мен",
+      "Контакт"
+    ],
+    "aboutT": "За мен",
+    "years": "години опит",
+    "a1": "Фронтенд разработчик съм от 2015 г. В Ninja Berries и Develoca работих по сайтове, промо игри и HTML банери за марки като Huawei, Honor, Adecco, KIA и Pufies. В Abilitics работя по уеб проекти за клиенти на фирмата като Rimowa, Coca-Cola HBC и Hewlett Packard Enterprise.",
+    "a3": "Преди ИТ работих в логистиката. Ежедневната работа с най-различни фирми ми даде възможност да опозная потребностите на различни бизнеси и да видя, че всеки има свой ритъм и свои нужди. Създадох и ръководих отдел, изграден изцяло за един клиент, който ни повери логистиката на целия си бизнес. Затова гледам на всеки проект през очите на бизнеса, а не само през техническото задание.",
+    "a2": "Днес с Kodevá съчетавам този опит с дизайн на марки и работа директно с клиента: един човек от логото и идеята до пускането на сайта, с внимание към всеки детайл.",
+    "xpT": "Опит в ИТ",
+    "xp": [
+      {
+        "when": "2015 – 2016",
+        "title": "Ninja Berries",
+        "text": "Фронтенд разработчик: сайтове, лендинг страници и HTML банери."
+      },
+      {
+        "when": "2016 – 2017",
+        "title": "Develoca (Ninja Berries)",
+        "text": "Същият екип като Ninja Berries, с ново име. Фронтенд разработчик: WordPress, WooCommerce, промо кампании и игри за международни марки."
+      },
+      {
+        "when": "от 2017",
+        "title": "Abilitics",
+        "text": "Фронтенд разработчик: проекти за международни марки."
+      },
+      {
+        "when": "днес",
+        "title": "Kodevá",
+        "text": "Собствено студио: марки, сайтове и онлайн решения от идеята до пускането."
+      }
+    ],
+    "edT": "Образование",
+    "ed": [
+      {
+        "when": "ТУ София",
+        "title": "Технически университет – София",
+        "text": "Бакалавър по машиностроене и уредостроене, магистър по инженерна логистика."
+      },
+      {
+        "when": "СофтУни",
+        "title": "Софтуерен университет",
+        "text": "JavaScript пътека, UX и UI дизайн, QA и основи на дизайна."
+      }
+    ],
+    "skT": "Инструменти",
+    "sk": [
+      "WordPress",
+      "WooCommerce",
+      "PHP",
+      "JavaScript",
+      "HTML & CSS",
+      "SASS / LESS",
+      "Photoshop",
+      "UX / UI дизайн",
+      "Брандинг"
+    ],
+    "nameBtn": "Махни чертата",
+    "cT": "Да поговорим",
+    "cL": "Разкажете накратко за идеята си. Отговарям до един работен ден, а първата консултация е безплатна.",
+    "cardLink": "Визитка",
+    "f": [
+      "Име",
+      "Имейл",
+      "Какво ви трябва",
+      "Съобщение",
+      "Изпрати запитване"
+    ],
+    "types": [
+      "Уеб сайт",
+      "Онлайн магазин",
+      "Бизнес решение",
+      "Програма по поръчка",
+      "Лого и дизайн",
+      "Още не знам"
+    ],
+    "subj": "Запитване от сайта Kodevá",
+    "foot": "Сайтове и онлайн решения."
+  },
+  "en": {
+    "title": "Website design, WordPress, logo and branding | Kodevá",
+    "desc": "Websites and online shops with WordPress and WooCommerce, logo design, branding, design systems, banners and marketing materials. Free first consultation.",
+    "skip": "Skip to content",
+    "menu": "Menu",
+    "nav": [
+      "Work",
+      "Services",
+      "About",
+      "Contact"
+    ],
+    "avail": "Available for new projects",
+    "h1": "Websites and online solutions <b>built with precision</b>",
+    "hero": "I'm Evdokiya Koceva. For 10 years I have been creating digital projects, and with Kodevá (ko-de-VA) I build websites, online shops and business tools for small and medium businesses.",
+    "cta": "Let's talk",
+    "cta2": "See the work",
+    "card": "Digital business card",
+    "cardSub": "Save my contact in one tap, share it or scan the QR",
+    "work": "Selected work",
+    "svcT": "What I do",
+    "svcL": "From the first page to a working online business. We start with what you need today and leave room to grow.",
+    "svc": [
+      {
+        "title": "Websites",
+        "text": "WordPress or custom-built websites that load fast, look great on a phone and get found on Google."
+      },
+      {
+        "title": "Online shops",
+        "text": "WooCommerce online shops: catalogue, cart, payments and delivery, ready to sell."
+      },
+      {
+        "title": "Business tools",
+        "text": "Online bookings, forms, automatic emails and connecting your systems."
+      },
+      {
+        "title": "Logo and identity",
+        "text": "Logo, branding, design system, business cards, banners and marketing materials that make your brand look whole."
+      }
+    ],
+    "priceT": "Information website",
+    "price": "€790",
+    "priceL": "Up to 5 pages that say who you are, what you do and how to reach you.",
+    "priceIn": [
+      "Text, photos, prices and contacts",
+      "Easy to use on a phone, with a call button",
+      "Enquiry form",
+      "Help with the texts"
+    ],
+    "priceNo": "This price is for an information website. An online shop, appointment booking, custom software and other complex features are priced separately, by task.",
+    "digT": "Digital solutions for your business",
+    "digL": "Software made only for you: for your computer, your people and the way you already work.",
+    "dig": [
+      {
+        "title": "Custom desktop software",
+        "text": "A Windows app that does exactly your job and nothing more. It lives on your computer and your data stays with you.",
+        "ex": "Already in use: a social media management app made for our client. See it in “Work” above."
+      },
+      {
+        "title": "One system instead of notebooks and Excel",
+        "text": "Clients, orders, stock and deadlines in one place. I move your old spreadsheets over, so you do not start from zero.",
+        "ex": "Example: a workshop sees how far each order has got without a phone call."
+      },
+      {
+        "title": "An AI assistant for your documents",
+        "text": "Finds the answer in your files, reads quotes and emails and prepares a draft. You review and approve.",
+        "ex": "Example: “What price did we give this client last year?”"
+      },
+      {
+        "title": "Routine work does itself",
+        "text": "Quotes, reports, reminders and emails you now write by hand are prepared automatically.",
+        "ex": "Example: every Monday the report for the week is waiting for you."
+      },
+      {
+        "title": "Everything connected",
+        "text": "Your website, shop, courier and in-house software talk to each other. You enter things once.",
+        "ex": "Example: an order from the website goes straight into the software and lowers the stock."
+      }
+    ],
+    "appC": "Does your business need something else? We will build the solution for exactly that.",
+    "procT": "How we work",
+    "procL": "Four clear steps, no surprises. You always know what comes next and what it costs.",
+    "proc": [
+      {
+        "title": "Talk",
+        "text": "I listen to your idea, goals and budget, then propose a solution with a clear price."
+      },
+      {
+        "title": "Design",
+        "text": "I show you how the site will look before any code is written."
+      },
+      {
+        "title": "Build",
+        "text": "I build the site and show you progress. You approve every part."
+      },
+      {
+        "title": "Launch",
+        "text": "I publish the site and show you how to run it yourself."
+      }
+    ],
+    "secs": [
+      "Work",
+      "Services",
+      "Digital solutions",
+      "Process",
+      "About",
+      "Contact"
+    ],
+    "aboutT": "About me",
+    "years": "years of experience",
+    "a1": "I have been a front-end developer since 2015. At Ninja Berries and Develoca I worked on websites, promo games and HTML banners for brands such as Huawei, Honor, Adecco, KIA and Pufies. At Abilitics I work on web projects for the company's clients, such as Rimowa, Coca-Cola HBC and Hewlett Packard Enterprise.",
+    "a3": "Before IT I worked in logistics. Working every day with many different companies let me learn what different businesses need and see that each has its own rhythm and its own needs. I set up and ran a department built entirely for one client, who trusted us with the logistics of their whole business. That is why I look at every project through the eyes of the business, not just the technical brief.",
+    "a2": "Today, with Kodevá, I combine that experience with brand design and work straight with the client: one person from the logo and the idea to the launch, with care for every detail.",
+    "xpT": "IT experience",
+    "xp": [
+      {
+        "when": "2015 – 2016",
+        "title": "Ninja Berries",
+        "text": "Front-end developer: websites, landing pages and HTML banners."
+      },
+      {
+        "when": "2016 – 2017",
+        "title": "Develoca (Ninja Berries)",
+        "text": "The same team as Ninja Berries under a new name. Front-end developer: WordPress, WooCommerce, promotions and games for international brands."
+      },
+      {
+        "when": "since 2017",
+        "title": "Abilitics",
+        "text": "Front-end developer: projects for international brands."
+      },
+      {
+        "when": "today",
+        "title": "Kodevá",
+        "text": "My own studio: brands, websites and online solutions from idea to launch."
+      }
+    ],
+    "edT": "Education",
+    "ed": [
+      {
+        "when": "TU Sofia",
+        "title": "Technical University of Sofia",
+        "text": "Bachelor in Mechanical and Instrument Engineering, Master in Engineering Logistics."
+      },
+      {
+        "when": "SoftUni",
+        "title": "Software University",
+        "text": "JavaScript path, UX and UI design, QA and design basics."
+      }
+    ],
+    "skT": "Tools",
+    "sk": [
+      "WordPress",
+      "WooCommerce",
+      "PHP",
+      "JavaScript",
+      "HTML & CSS",
+      "SASS / LESS",
+      "Photoshop",
+      "UX / UI design",
+      "Branding"
+    ],
+    "nameBtn": "Remove the line",
+    "cT": "Let's talk",
+    "cL": "Tell me briefly about your idea. I reply within one working day, and the first consultation is free.",
+    "cardLink": "Business card",
+    "f": [
+      "Name",
+      "Email",
+      "What do you need",
+      "Message",
+      "Send enquiry"
+    ],
+    "types": [
+      "Website",
+      "Online shop",
+      "Business tool",
+      "Custom software",
+      "Logo and design",
+      "Not sure yet"
+    ],
+    "subj": "Enquiry from the Kodevá website",
+    "foot": "Websites and online solutions."
+  }
 }

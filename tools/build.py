@@ -7,11 +7,20 @@ def ver(n):
     return hashlib.md5(open(p,'rb').read().replace(b'\r\n', b'\n')).hexdigest()[:8]  # same id on Windows and on GitHub (line endings)
 out = sys.argv[1]
 EMAIL = 'kodeva.info@gmail.com'
+TEL, PHONE_TEXT = '+359898631482', '0898 631 482'
 SITE = 'https://evdokiyadanova.github.io/kodeva/'
 # Site texts live in content/site.json (edited in the admin at /admin/). Only fixed per-language settings stay here.
 import json as _json
 _SITE = _json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'content', 'site.json'), encoding='utf-8'))
 _FIX = {'bg': dict(other='en/', otherLabel='EN', base='', path=''), 'en': dict(other='../', otherLabel='BG', base='../', path='en/')}
+
+def price(t):
+    """Цената на информационния сайт. Празно поле „Цена“ в админа скрива блока."""
+    if not t.get('price'): return ''
+    rows = ''.join(f'<li>{e(x)}</li>' for x in t['priceIn'])
+    return f'<div class="price"><div><h3>{e(t["priceT"])}</h3><b>{e(t["price"])}</b><p>{e(t["priceL"])}</p></div><div><ul>{rows}</ul><p class="no">{e(t["priceNo"])}</p><a class="btn f" href="#kontakt">{e(t["cta"])}</a></div></div>\n'
+
+
 def _tx(lg):
     t = dict(_SITE[lg], **_FIX[lg])
     t['svc'] = [(x['title'], x['text']) for x in t['svc']]; t['proc'] = [(x['title'], x['text']) for x in t['proc']]
@@ -214,7 +223,7 @@ for lg, t in T.items():
 {projects(lg, t, K(0))}<section class="band" id="uslugi"><div class="in">
   <div class="head"><div>{K(1)}<h2>{e(t['svcT'])}</h2></div><p class="lead">{e(t['svcL'])}</p></div>
   <div class="svc">{svc}</div>
-</div></section>
+{price(t)}</div></section>
 {digital(lg, t, K(2))}<section class="band dark route wv-b"><div class="in">
   <div class="head"><div>{K(3)}<h2>{e(t['procT'])}</h2></div><p class="lead">{e(t['procL'])}</p></div>
   <ol class="steps">{proc}</ol>
@@ -232,7 +241,7 @@ for lg, t in T.items():
   </div>
 </div></section>
 <section class="band dark contact wv-t" id="kontakt"><div class="in">
-  <div>{K(5)}<h2>{e(t['cT'])}</h2><p class="lead">{e(t['cL'])}</p><a class="mail" href="mailto:{EMAIL}">{EMAIL}</a><p><a class="more lk" href="{b}{'en/' if lg=='en' else ''}vizitka/"><span>{e(t['card'])}</span><i class="ax" aria-hidden="true">→</i></a></p></div>
+  <div>{K(5)}<h2>{e(t['cT'])}</h2><p class="lead">{e(t['cL'])}</p><a class="mail" href="mailto:{EMAIL}">{EMAIL}</a><br><a class="mail" href="tel:{TEL}">{PHONE_TEXT}</a><p><a class="more lk" href="{b}{'en/' if lg=='en' else ''}vizitka/"><span>{e(t['card'])}</span><i class="ax" aria-hidden="true">→</i></a></p></div>
   <form id="form" action="https://formsubmit.co/{EMAIL}" data-ajax="https://formsubmit.co/ajax/{EMAIL}" method="POST" novalidate>
     <p class="msg" id="msg" role="status" hidden></p>
     <input type="hidden" name="_subject" value="{e(t['subj'])}">
